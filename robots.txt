@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://draculaclub.sbs/sitemap.xml
+# LLMs knowledge compendium
+# https://draculaclub.sbs/llms.txt
+# https://draculaclub.sbs/llms-full.txt

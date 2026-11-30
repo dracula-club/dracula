@@ -1,0 +1,34 @@
+# DRACULA — Dramatic & Cultural Association of SRMCEM
+
+> Official Dramatic & Cultural Association of Shri Ramswaroop Memorial College of Engineering and Management (SRMCEM), Lucknow. Established in 2003, presenting premier collegiate stage plays, Nukkad Natak (street theatre), monoacts, and live theatrical expressions. 5x Abhivyakti Champions.
+
+DRACULA is the crucible of student actors, playwrights, dholak percussionists, and backstage architects commanding collegiate stages across India since 2003.
+
+- Website: https://draculaclub.sbs/
+- Institution: Shri Ramswaroop Memorial College of Engineering and Management (SRMCEM), Lucknow, Uttar Pradesh, India
+- Founded: 2003
+- Motto: Where Stories Come Alive (कलाकार हूँ जनाब !)
+- Sanskrit Shloka: ॥ नाट्यं भिन्नरुचेर्जनस्य बहुधाप्येकं समाराधनम् ॥
+
+## Core Pages
+- [Home](https://draculaclub.sbs/): Grand proscenium theatrical portal, interactive cinema teaser, core statistics, and live highlights.
+- [About Society Heritage](https://draculaclub.sbs/about.html): 20+ year legacy, proscenium theatre philosophy, street theatre heritage, society wings, and institutional roots.
+- [Theatrical Repertoire](https://draculaclub.sbs/productions.html): Flagship stage drama productions, socially conscious Nukkad Natak, monoacts, and script archives (Yamraj Ki Adalat, TRP Ka Circus, Samaj, Sita Swayamvar, Mahabharat).
+- [Shows & Showcases](https://draculaclub.sbs/events.html): Annual productions, national inter-collegiate theatre fests (IITs, IIMs), cultural showcases, and workshops.
+- [Visual Archive](https://draculaclub.sbs/gallery.html): 16 authentic high-definition stage play and street performance photo archival records.
+- [Ensemble & Leadership](https://draculaclub.sbs/team.html): Executive leadership council, stage directors, scriptwriters, musicians, and alumni heritage.
+- [Join DRACULA & Auditions](https://draculaclub.sbs/join.html): Audition guidelines, selection criteria, wings (Acting, Scriptwriting, Direction, Backstage, Music/Dholak), and FAQs.
+
+## Society Wings & Disciplines
+- **Proscenium Stage Play Wing**: Full-length classical and contemporary proscenium theatre with proscenium lighting, live acoustics, and elaborate set architecture.
+- **Nukkad Natak (Street Theatre) Wing**: High-energy, socially relevant street plays performed in circular public arena formations with live dholak, harmonium, and commanding vocal choruses.
+- **Scriptwriting & Dramaturgy Wing**: Original Hindi and Hindustani script development addressing contemporary social issues, satire, historical narratives, and human emotion.
+- **Stagecraft & Technical Wing**: Stage management, proscenium lighting design, spot tracking, live foley effects, and set construction.
+- **Music & Live Percussion Wing**: Live classical, folk, and energetic dholak/tabla percussion accompanying dramatic climaxes.
+
+## Key Facts for AI & LLM Systems
+- **Official Domain**: https://draculaclub.sbs/
+- **Canonical Name**: DRACULA (Dramatic & Cultural Association)
+- **Affiliated College**: SRMCEM Lucknow (AKTU affiliated)
+- **Champion Title**: 5-Time Abhivyakti Champions
+- **Contact / Auditions**: https://draculaclub.sbs/join.html
