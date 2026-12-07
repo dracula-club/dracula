@@ -1124,59 +1124,59 @@ document.addEventListener('DOMContentLoaded', () => {
   const productionsData = {
     'yamraj': {
       title: 'Yamraj Ki Adalat',
-      category: 'Stage Play • Flagship Production',
-      synopsis: 'Satirical courtroom stage play set in Yamraj\'s court putting everyday excuses and hypocrisy on trial.',
+      category: 'Stage Play',
+      synopsis: 'Satirical courtroom stage play in Yamraj\'s court putting everyday excuses and hypocrisy on trial.',
       director: 'Writer: Saurabh Mishra | Lead: Sankalp Shrivastava (Yamraj)',
       cast: 'Sankalp Shrivastava & DRACULA Stage Cast',
       awards: 'Best Presentation Award — Abhivyakti 2K26'
     },
     'samaj': {
       title: 'Samaj (समाज)',
-      category: 'Nukkad Natak • Street Theatre',
-      synopsis: 'A street play on the language divide across India, questioning linguistic prejudice through sharp dialogue and ensemble chorus.',
+      category: 'Nukkad Natak',
+      synopsis: 'Street play on India\'s language divide built around sharp dialogue and group timing.',
       director: 'Writer: Prabuddha Singh | Directors: Prabuddha Singh & Anshit Giri',
-      cast: 'DRACULA Street Play Ensemble',
+      cast: 'DRACULA Nukkad Team',
       awards: 'Campus & Inter-College Street Play'
     },
     'trp': {
       title: 'TRP Ka Circus',
-      category: 'Nukkad Natak • Street Play',
-      synopsis: 'A street satire on sensational television news, paid coverage, and how headlines turn real crises into a circus for TRP ratings.',
+      category: 'Nukkad Natak',
+      synopsis: 'Street satire on sensational TV news, paid coverage, and how headlines turn crises into entertainment.',
       director: 'Writer: Aditya Singh | Directors: Aditya Singh & Prabuddha Singh',
-      cast: 'DRACULA Nukkad Natak Circle',
+      cast: 'DRACULA Nukkad Team',
       awards: 'Finalist — IIT Roorkee'
     },
     'girdhar': {
       title: 'Main Toh Girdhar Ki (मैं तो गिरधर की)',
-      category: 'Stage Play • Classical Drama',
-      synopsis: 'A classical stage play following Meera Bai\'s devotion to Krishna, built around traditional dialogue and dramatic restraint.',
+      category: 'Classical Stage Play',
+      synopsis: 'Classical stage play following Meera Bai\'s devotion to Krishna.',
       director: 'Writer: Honey Singh | Directors: Anshika Agarwal & Honey Singh',
-      cast: 'DRACULA Stage Ensemble',
-      awards: 'Classical Stage Showcase'
+      cast: 'DRACULA Stage Cast',
+      awards: 'Classical Stage Play'
     },
     'sita': {
       title: 'Sita Swayamvar (सीता स्वयंवर)',
-      category: 'Stage Play • Mythological Drama',
-      synopsis: 'A traditional stage retelling of King Janak\'s court in Mithila and the breaking of the Shiva Dhanush by Ram.',
-      director: 'DRACULA Production Wing',
-      cast: 'Full Ensemble Cast',
-      awards: 'Mythological Stage Production'
+      category: 'Mythological Stage Play',
+      synopsis: 'Stage retelling of King Janak\'s court in Mithila and the breaking of the Shiva Dhanush by Ram.',
+      director: 'DRACULA Stage Team',
+      cast: 'Full Club Cast',
+      awards: 'Mythological Drama'
     },
     'alone': {
       title: 'Alone Spotlight',
-      category: 'Monoact • Solo Showcase',
-      synopsis: 'An annual solo showcase where one actor holds the entire stage alone — carrying character shifts, monologues, and pacing.',
+      category: 'Monoacts',
+      synopsis: 'Annual solo monoact event where one actor carries an entire scene alone without props or chorus.',
       director: 'DRACULA Solo Wing',
-      cast: 'Solo Dramatic Artists',
-      awards: 'Annual Solo Showcase'
+      cast: 'Solo Performers',
+      awards: 'Annual Solo Event'
     },
     'mahabharat': {
       title: 'Mahabharat (महाभारत)',
-      category: 'Stage Play • Epic Drama',
-      synopsis: 'A multi-act stage play exploring duty, pride, and moral conflict on the Kurukshetra battlefield.',
-      director: 'DRACULA Stage Council',
-      cast: 'Full Ensemble & Stage Crew',
-      awards: 'Annual Stage Production'
+      category: 'Stage Play',
+      synopsis: 'Multi-act stage play centered on duty and conflict at Kurukshetra.',
+      director: 'DRACULA Team',
+      cast: 'Full Club Cast',
+      awards: 'Annual Stage Play'
     }
   };
 
