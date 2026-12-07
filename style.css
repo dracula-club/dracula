@@ -959,7 +959,7 @@ html.dracula-skip-intro .intro-overlay {
   background-image: 
     linear-gradient(90deg, rgba(7, 5, 8, 0.95) 0%, rgba(7, 5, 8, 0.75) 45%, rgba(7, 5, 8, 0.45) 100%),
     linear-gradient(0deg, rgba(7, 5, 8, 0.9) 0%, transparent 60%),
-    url('images/hero/hero-bg.webp');
+    url('images/hero/hero-bg.webp?v=20261207f');
   background-size: cover;
   background-position: center right;
   z-index: 1;
@@ -2763,7 +2763,7 @@ html.dracula-skip-intro .intro-overlay {
   background: 
     radial-gradient(ellipse at 50% 20%, rgba(184, 29, 40, 0.28) 0%, rgba(7, 4, 8, 0.88) 60%, #070408 100%),
     linear-gradient(180deg, rgba(8, 4, 8, 0.95) 0%, rgba(20, 6, 14, 0.85) 50%, #070408 100%),
-    url('images/hero/grand-theatre.jpg') center/cover no-repeat;
+    url('images/hero/grand-theatre.jpg?v=20261207f') center/cover no-repeat;
   border-top: 1px solid var(--drac-line-gold);
   border-bottom: 2px solid var(--drac-gold);
   box-shadow: inset 0 20px 60px rgba(0, 0, 0, 0.95), inset 0 -20px 60px rgba(0, 0, 0, 0.95);
@@ -3312,22 +3312,22 @@ html.dracula-skip-intro .intro-overlay {
 
 /* Subpage Theatrical Hero Backgrounds */
 .page-hero.bg-theatre {
-  background-image: url('images/hero/grand-theatre.jpg');
+  background-image: url('images/hero/grand-theatre.jpg?v=20261207f');
 }
 .page-hero.bg-stage {
-  background-image: url('images/hero/stage-banner.jpg');
+  background-image: url('images/hero/stage-banner.jpg?v=20261207f');
 }
 .page-hero.bg-cinema {
-  background-image: url('images/hero/cinema-bg.webp');
+  background-image: url('images/hero/cinema-bg.webp?v=20261207f');
 }
 .page-hero.bg-events {
-  background-image: url('images/hero/50939e9a-6bd7-4464-b63c-d74ac0a764f6.jpg');
+  background-image: url('images/hero/50939e9a-6bd7-4464-b63c-d74ac0a764f6.jpg?v=20261207f');
 }
 .page-hero.bg-gallery {
-  background-image: url('images/hero/8ce85d51-8475-403e-9807-4c2df10b158e.jpg');
+  background-image: url('images/hero/8ce85d51-8475-403e-9807-4c2df10b158e.jpg?v=20261207f');
 }
 .page-hero.bg-join {
-  background-image: url('images/hero/b57f4685-6108-4a71-a0fe-9a247717fcbe.jpg');
+  background-image: url('images/hero/b57f4685-6108-4a71-a0fe-9a247717fcbe.jpg?v=20261207f');
 }
 
 .breadcrumb {

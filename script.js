@@ -608,22 +608,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Complete archive of the 16 authentic club photographs
   const galleryPhotos = [
-    'images/gallery/photo-01.jpg',
-    'images/gallery/photo-02.jpg?v=20261102k',
-    'images/gallery/photo-03.jpg',
-    'images/gallery/photo-04.jpg',
-    'images/gallery/photo-05.jpg',
-    'images/gallery/photo-06.jpg',
-    'images/gallery/photo-07.jpg',
-    'images/gallery/photo-08.jpg',
-    'images/gallery/photo-09.jpg',
-    'images/gallery/photo-10.jpg',
-    'images/gallery/photo-11.jpg',
-    'images/gallery/photo-12.jpg?v=20261102k',
-    'images/gallery/photo-13.jpg',
-    'images/gallery/photo-14.jpg',
-    'images/gallery/photo-15.jpg',
-    'images/gallery/photo-16.jpg?v=20261102k'
+    'images/gallery/photo-01.jpg?v=20261207f',
+    'images/gallery/photo-02.jpg?v=20261207f',
+    'images/gallery/photo-03.jpg?v=20261207f',
+    'images/gallery/photo-04.jpg?v=20261207f',
+    'images/gallery/photo-05.jpg?v=20261207f',
+    'images/gallery/photo-06.jpg?v=20261207f',
+    'images/gallery/photo-07.jpg?v=20261207f',
+    'images/gallery/photo-08.jpg?v=20261207f',
+    'images/gallery/photo-09.jpg?v=20261207f',
+    'images/gallery/photo-10.jpg?v=20261207f',
+    'images/gallery/photo-11.jpg?v=20261207f',
+    'images/gallery/photo-12.jpg?v=20261207f',
+    'images/gallery/photo-13.jpg?v=20261207f',
+    'images/gallery/photo-14.jpg?v=20261207f',
+    'images/gallery/photo-15.jpg?v=20261207f',
+    'images/gallery/photo-16.jpg?v=20261207f'
   ];
 
   // Official verified descriptions for all 16 gallery photos
@@ -694,18 +694,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   ];
 
-  // Preload all 16 authentic photos into browser cache in the background
-  function preloadAllGalleryPhotos() {
-    galleryPhotos.forEach((src) => {
-      const pImg = new Image();
-      pImg.src = src;
-    });
-  }
-
-  if (window.requestIdleCallback) {
-    window.requestIdleCallback(preloadAllGalleryPhotos);
-  } else {
-    setTimeout(preloadAllGalleryPhotos, 150);
+  // Preload only the single adjacent photo when browsing gallery/lightbox
+  const preloadedPhotoUrls = new Set();
+  function preloadPhotoAt(index) {
+    const src = galleryPhotos[(index + galleryPhotos.length) % galleryPhotos.length];
+    if (!src || preloadedPhotoUrls.has(src)) return;
+    preloadedPhotoUrls.add(src);
+    const pImg = new Image();
+    pImg.decoding = 'async';
+    pImg.src = src;
   }
 
   let currentPhotoIndex = 0;
@@ -719,7 +716,7 @@ document.addEventListener('DOMContentLoaded', () => {
       thumb.className = `lightbox-thumb-btn ${idx === currentPhotoIndex ? 'active' : ''}`;
       thumb.setAttribute('type', 'button');
       thumb.setAttribute('aria-label', `View Archive Still ${idx + 1}`);
-      thumb.innerHTML = `<img src="${src}" alt="Still ${idx + 1}">`;
+      thumb.innerHTML = `<img src="${src}" alt="Still ${idx + 1}" loading="lazy" decoding="async">`;
       thumb.addEventListener('click', (e) => {
         e.stopPropagation();
         playTheatricalClick();
@@ -755,7 +752,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateLightbox(fallbackSrc) {
     if (!lightboxImg) return;
 
-    const targetSrc = galleryPhotos[currentPhotoIndex] || fallbackSrc || 'images/gallery/photo-01.jpg';
+    const targetSrc = galleryPhotos[currentPhotoIndex] || fallbackSrc || 'images/gallery/photo-01.jpg?v=20261207f';
+    preloadPhotoAt(currentPhotoIndex + 1);
 
     // Show gold stage loading spinner
     if (lightboxSpinner) lightboxSpinner.classList.add('visible');
@@ -817,6 +815,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!lightboxOverlay) return;
     lightboxOverlay.classList.remove('active');
     document.body.style.overflow = '';
+    if (lightboxImg) lightboxImg.removeAttribute('src');
   }
 
   function showPrevPhoto() {
@@ -934,7 +933,7 @@ document.addEventListener('DOMContentLoaded', () => {
         thumb.setAttribute('type', 'button');
         thumb.setAttribute('aria-label', `Spotlight Still ${idx + 1}`);
         thumb.innerHTML = `
-          <img src="${src}" alt="Still ${idx + 1}" loading="lazy">
+          <img src="${src}" alt="Still ${idx + 1}" loading="lazy" decoding="async">
           <span class="thumb-index-tag">${String(idx + 1).padStart(2, '0')}</span>
         `;
         thumb.addEventListener('click', (e) => {
@@ -948,6 +947,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function setSpotlightIndex(index, userTriggered = false) {
       spotlightIndex = (index + galleryPhotos.length) % galleryPhotos.length;
+      preloadPhotoAt(spotlightIndex + 1);
 
       // Update ambient backdrop
       const spotlightAmbientBlur = document.getElementById('spotlightAmbientBlur');
