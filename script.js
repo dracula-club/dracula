@@ -626,71 +626,71 @@ document.addEventListener('DOMContentLoaded', () => {
     'images/gallery/photo-16.jpg?v=20261102k'
   ];
 
-  // Official verified descriptions for all 16 archival stills
+  // Official verified descriptions for all 16 gallery photos
   const GALLERY_STILLS = [
     {
       title: "IIT Roorkee Act",
-      desc: "A glimpse of DRACULA's theatrical performance at IIT Roorkee."
+      desc: "DRACULA Nukkad Natak team performing at IIT Roorkee."
     },
     {
       title: "OJAS",
-      desc: "A memorable moment from our cultural participation at OJAS."
+      desc: "Group stage moment during our participation at OJAS."
     },
     {
-      title: "IIT Roorkee — DRACULA Nukkad Team",
-      desc: "The DRACULA team representing its street theatre spirit at IIT Roorkee."
+      title: "IIT Roorkee — Nukkad Team",
+      desc: "Student cast performing street theatre at IIT Roorkee."
     },
     {
-      title: "A Moment of Appreciation",
-      desc: "A proud moment as the SRMCEM Director appreciates DRACULA's performance."
+      title: "Faculty Appreciation",
+      desc: "SRMCEM Director congratulating the DRACULA team after a show."
     },
     {
-      title: "Mai Toh Girdhar Ki — Meera & Krishna",
-      desc: "A beautiful theatrical portrayal of Meera Bai's unconditional love and devotion towards Lord Krishna."
+      title: "Main Toh Girdhar Ki",
+      desc: "Stage scene depicting Meera Bai and Krishna."
     },
     {
       title: "Sita Swayamvar",
-      desc: "A glimpse into DRACULA's mythological stage production."
+      desc: "Cast on stage during Sita Swayamvar."
     },
     {
-      title: "Celebrating Victory — Team DRACULA",
-      desc: "The team celebrating a memorable achievement together."
+      title: "Fest Win Celebration",
+      desc: "Team DRACULA celebrating together after a college fest."
     },
     {
-      title: "The Divine Krishna",
-      desc: "A glimpse of an actor portraying Lord Krishna in our stage production."
+      title: "Krishna Scene",
+      desc: "Character performance as Krishna during a stage play."
     },
     {
-      title: "Ad-Mad Show — A Moment of Recognition",
+      title: "Ad-Mad Show",
       desc: "Mayur receiving a certificate during the Ad-Mad Show."
     },
     {
-      title: "Sita Swayamvar — On Stage",
-      desc: "A memorable scene from our theatrical presentation of Sita Swayamvar."
+      title: "Sita Swayamvar — Stage Scene",
+      desc: "Full costume scene from Sita Swayamvar."
     },
     {
       title: "Beyond the Stage",
-      desc: "Rehearsal breaks, travel, and behind-the-scenes moments with the troupe."
+      desc: "Travel and downtime with the team between festival rounds."
     },
     {
       title: "DRACULA Alumni — IIT Kanpur",
-      desc: "Senior members representing DRACULA at IIT Kanpur for Nukkad Natak."
+      desc: "Senior club members representing SRMCEM at IIT Kanpur."
     },
     {
       title: "Yamraj Ki Adalat — Full Cast",
-      desc: "The stage cast and crew behind Yamraj Ki Adalat at Abhivyakti."
+      desc: "Cast and crew behind Yamraj Ki Adalat at Abhivyakti."
     },
     {
-      title: "The DRACULA Ensemble",
-      desc: "Team members gathered between festival performances."
+      title: "Team DRACULA",
+      desc: "Members gathered between college fest rounds."
     },
     {
-      title: "IIT Kanpur — DRACULA Nukkad Team",
-      desc: "Our Nukkad Natak team representing DRACULA at IIT Kanpur."
+      title: "IIT Kanpur — Nukkad Team",
+      desc: "Nukkad Natak team representing DRACULA at IIT Kanpur."
     },
     {
-      title: "The Neta Ji — Character Performance",
-      desc: "Mayur portraying the character of Netaji in a DRACULA theatrical production."
+      title: "Netaji Character Act",
+      desc: "Mayur performing as Netaji during a stage production."
     }
   ];
 
@@ -791,7 +791,7 @@ document.addEventListener('DOMContentLoaded', () => {
       };
       lightboxCaption.innerHTML = `
         <div class="lightbox-caption-pill">
-          <span class="lightbox-counter">Still ${currentNum} / ${totalNum}</span>
+          <span class="lightbox-counter">Photo ${currentNum} / ${totalNum}</span>
           <span class="lightbox-society">${still.title}</span>
           <span class="lightbox-cue">${still.desc}</span>
         </div>
@@ -973,7 +973,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Update counter and authentic title & subtitle
       if (spotlightFrameCounter) {
-        spotlightFrameCounter.textContent = `Still ${String(spotlightIndex + 1).padStart(2, '0')} / ${String(galleryPhotos.length).padStart(2, '0')}`;
+        spotlightFrameCounter.textContent = `Photo ${String(spotlightIndex + 1).padStart(2, '0')} / ${String(galleryPhotos.length).padStart(2, '0')}`;
       }
       const still = GALLERY_STILLS[spotlightIndex] || {
         title: "DRACULA Theatrical Archive",

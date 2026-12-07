@@ -2913,6 +2913,76 @@ html.dracula-skip-intro .intro-overlay {
   animation: none;
 }
 
+/* Compact Subpage Audition CTA Strip */
+.compact-join-strip {
+  padding: clamp(28px, 4.5vw, 48px) clamp(16px, 4vw, 48px);
+  border-top: 1px solid var(--drac-line-gold);
+  border-bottom: 1px solid var(--drac-line);
+  background: linear-gradient(180deg, rgba(20, 8, 15, 0.94) 0%, rgba(12, 6, 12, 0.98) 100%);
+}
+
+.compact-join-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  flex-wrap: wrap;
+  padding: clamp(20px, 3vw, 30px) clamp(18px, 3vw, 32px);
+  background: rgba(18, 10, 18, 0.88);
+  border: 1px solid var(--drac-line-gold);
+  border-left: 3px solid var(--drac-crimson-vivid);
+  border-radius: 6px;
+}
+
+.compact-join-copy {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.compact-join-copy h2 {
+  font-family: var(--font-cinzel);
+  font-size: clamp(20px, 2.4vw, 26px);
+  color: var(--drac-text-primary);
+  margin: 4px 0 6px;
+  line-height: 1.25;
+}
+
+.compact-join-copy p {
+  font-size: 13.5px;
+  color: var(--drac-text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.compact-join-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.alumni-secretaries-grid .team-person-details,
+.alumni-grid .team-person-details {
+  justify-content: flex-start;
+}
+
+@media (max-width: 768px) {
+  .compact-join-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .compact-join-actions,
+  .compact-join-actions .btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
 @keyframes beaconGlow {
   0%, 100% { transform: scale(1); opacity: 1; }
   50% { transform: scale(1.35); opacity: 0.6; }
