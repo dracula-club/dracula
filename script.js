@@ -608,22 +608,41 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Complete archive of the 16 authentic club photographs
   const galleryPhotos = [
-    'images/gallery/photo-01.jpg?v=20261207f',
-    'images/gallery/photo-02.jpg?v=20261207f',
-    'images/gallery/photo-03.jpg?v=20261207f',
-    'images/gallery/photo-04.jpg?v=20261207f',
-    'images/gallery/photo-05.jpg?v=20261207f',
-    'images/gallery/photo-06.jpg?v=20261207f',
-    'images/gallery/photo-07.jpg?v=20261207f',
-    'images/gallery/photo-08.jpg?v=20261207f',
-    'images/gallery/photo-09.jpg?v=20261207f',
-    'images/gallery/photo-10.jpg?v=20261207f',
-    'images/gallery/photo-11.jpg?v=20261207f',
-    'images/gallery/photo-12.jpg?v=20261207f',
-    'images/gallery/photo-13.jpg?v=20261207f',
-    'images/gallery/photo-14.jpg?v=20261207f',
-    'images/gallery/photo-15.jpg?v=20261207f',
-    'images/gallery/photo-16.jpg?v=20261207f'
+    'images/gallery/photo-01.webp?v=20261207g',
+    'images/gallery/photo-02.webp?v=20261207g',
+    'images/gallery/photo-03.webp?v=20261207g',
+    'images/gallery/photo-04.webp?v=20261207g',
+    'images/gallery/photo-05.webp?v=20261207g',
+    'images/gallery/photo-06.webp?v=20261207g',
+    'images/gallery/photo-07.webp?v=20261207g',
+    'images/gallery/photo-08.webp?v=20261207g',
+    'images/gallery/photo-09.webp?v=20261207g',
+    'images/gallery/photo-10.webp?v=20261207g',
+    'images/gallery/photo-11.webp?v=20261207g',
+    'images/gallery/photo-12.webp?v=20261207g',
+    'images/gallery/photo-13.webp?v=20261207g',
+    'images/gallery/photo-14.webp?v=20261207g',
+    'images/gallery/photo-15.webp?v=20261207g',
+    'images/gallery/photo-16.webp?v=20261207g'
+  ];
+
+  const galleryThumbs = [
+    'images/gallery/thumbs/photo-01.webp?v=20261207g',
+    'images/gallery/thumbs/photo-02.webp?v=20261207g',
+    'images/gallery/thumbs/photo-03.webp?v=20261207g',
+    'images/gallery/thumbs/photo-04.webp?v=20261207g',
+    'images/gallery/thumbs/photo-05.webp?v=20261207g',
+    'images/gallery/thumbs/photo-06.webp?v=20261207g',
+    'images/gallery/thumbs/photo-07.webp?v=20261207g',
+    'images/gallery/thumbs/photo-08.webp?v=20261207g',
+    'images/gallery/thumbs/photo-09.webp?v=20261207g',
+    'images/gallery/thumbs/photo-10.webp?v=20261207g',
+    'images/gallery/thumbs/photo-11.webp?v=20261207g',
+    'images/gallery/thumbs/photo-12.webp?v=20261207g',
+    'images/gallery/thumbs/photo-13.webp?v=20261207g',
+    'images/gallery/thumbs/photo-14.webp?v=20261207g',
+    'images/gallery/thumbs/photo-15.webp?v=20261207g',
+    'images/gallery/thumbs/photo-16.webp?v=20261207g'
   ];
 
   // Official verified descriptions for all 16 gallery photos
@@ -716,7 +735,7 @@ document.addEventListener('DOMContentLoaded', () => {
       thumb.className = `lightbox-thumb-btn ${idx === currentPhotoIndex ? 'active' : ''}`;
       thumb.setAttribute('type', 'button');
       thumb.setAttribute('aria-label', `View Archive Still ${idx + 1}`);
-      thumb.innerHTML = `<img src="${src}" alt="Still ${idx + 1}" loading="lazy" decoding="async">`;
+      thumb.innerHTML = `<img src="${galleryThumbs[idx] || src}" alt="Still ${idx + 1}" loading="lazy" decoding="async">`;
       thumb.addEventListener('click', (e) => {
         e.stopPropagation();
         playTheatricalClick();
@@ -752,7 +771,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateLightbox(fallbackSrc) {
     if (!lightboxImg) return;
 
-    const targetSrc = galleryPhotos[currentPhotoIndex] || fallbackSrc || 'images/gallery/photo-01.jpg?v=20261207f';
+    const targetSrc = galleryPhotos[currentPhotoIndex] || fallbackSrc || 'images/gallery/photo-01.webp?v=20261207g';
     preloadPhotoAt(currentPhotoIndex + 1);
 
     // Show gold stage loading spinner
@@ -933,7 +952,7 @@ document.addEventListener('DOMContentLoaded', () => {
         thumb.setAttribute('type', 'button');
         thumb.setAttribute('aria-label', `Spotlight Still ${idx + 1}`);
         thumb.innerHTML = `
-          <img src="${src}" alt="Still ${idx + 1}" loading="lazy" decoding="async">
+          <img src="${galleryThumbs[idx] || src}" alt="Still ${idx + 1}" loading="lazy" decoding="async">
           <span class="thumb-index-tag">${String(idx + 1).padStart(2, '0')}</span>
         `;
         thumb.addEventListener('click', (e) => {
