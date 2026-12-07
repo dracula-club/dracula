@@ -71,10 +71,6 @@ html {
 
 body {
   background-color: var(--drac-bg);
-  background-image: 
-    radial-gradient(circle at 50% 0%, rgba(54, 19, 38, 0.28) 0%, transparent 60%),
-    radial-gradient(circle at 85% 30%, rgba(184, 29, 40, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 15% 75%, rgba(197, 160, 89, 0.05) 0%, transparent 45%);
   color: var(--drac-text-primary);
   font-family: var(--font-inter);
   overflow-x: clip;
@@ -412,24 +408,16 @@ html.dracula-skip-intro .intro-overlay {
 }
 
 .intro-proscenium-frame {
-  border: 2px solid var(--drac-gold);
-  outline: 1px solid rgba(197, 160, 89, 0.35);
-  outline-offset: -7px;
+  border: 1px solid var(--drac-line-gold);
   padding: 48px 40px;
-  background: radial-gradient(circle at center, #260918 0%, #0d040a 100%);
+  background: #120b15;
   border-radius: 6px;
-  box-shadow: 0 0 80px rgba(0, 0, 0, 0.98), 0 0 40px rgba(217, 31, 43, 0.25), inset 0 0 45px rgba(229, 185, 105, 0.1);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
   position: relative;
-  animation: introFrameBreathe 4s ease-in-out infinite alternate;
-}
-
-@keyframes introFrameBreathe {
-  0% { transform: translateY(0) scale(1); box-shadow: 0 0 80px rgba(0, 0, 0, 0.98), 0 0 35px rgba(217, 31, 43, 0.25); }
-  100% { transform: translateY(-4px) scale(1.008); box-shadow: 0 10px 90px rgba(0, 0, 0, 0.98), 0 0 55px rgba(229, 185, 105, 0.35); }
 }
 
 .intro-proscenium-frame::before {
-  content: '✦ THEATRE PROSCENIUM ✦';
+  content: 'SRMCEM • Est. 2003';
   position: absolute;
   top: -11px;
   left: 50%;
@@ -437,69 +425,58 @@ html.dracula-skip-intro .intro-overlay {
   color: var(--drac-gold-bright);
   font-family: var(--font-mono);
   font-size: 10px;
-  letter-spacing: 3px;
+  letter-spacing: 0.6px;
   background: #0d0408;
-  padding: 2px 14px;
+  padding: 2px 12px;
   border: 1px solid var(--drac-line-gold);
-  border-radius: 20px;
+  border-radius: 4px;
 }
 
 .intro-proscenium-frame::after {
-  content: 'EST. 2003 • SRMCEM';
+  content: 'Dramatic & Cultural Association';
   position: absolute;
   bottom: -11px;
   left: 50%;
   transform: translateX(-50%);
   color: var(--drac-gold);
   font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 2.5px;
+  font-size: 10px;
+  letter-spacing: 0.5px;
   background: #0d0408;
-  padding: 2px 14px;
+  padding: 2px 12px;
   border: 1px solid var(--drac-line-gold);
-  border-radius: 20px;
+  border-radius: 4px;
 }
 
 .intro-blood-a {
   color: var(--drac-crimson-vivid) !important;
   display: inline-block;
-  text-shadow: 0 0 25px rgba(255, 45, 60, 0.8), 0 0 50px rgba(217, 31, 43, 0.6);
-  animation: bloodGlow 3s ease-in-out infinite alternate;
-}
-
-@keyframes bloodGlow {
-  0% { transform: scale(1); text-shadow: 0 0 20px rgba(255, 45, 60, 0.6); }
-  100% { transform: scale(1.04); text-shadow: 0 0 40px rgba(255, 45, 60, 1), 0 0 70px rgba(217, 31, 43, 0.8); }
 }
 
 .btn-cue-dot {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   background: var(--drac-gold-bright);
   border-radius: 50%;
   display: inline-block;
-  box-shadow: 0 0 8px var(--drac-gold-bright);
-  animation: beaconPulse 1.4s infinite ease-in-out;
 }
 
 .intro-presents {
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 4px;
+  letter-spacing: 0.8px;
   color: var(--drac-gold);
-  text-transform: uppercase;
   margin-bottom: 12px;
 }
 
 .intro-title {
   font-family: var(--font-cinzel);
-  font-size: clamp(40px, 8vw, 84px);
-  letter-spacing: clamp(6px, 1.5vw, 14px);
-  font-weight: 900;
+  font-size: clamp(40px, 8vw, 76px);
+  letter-spacing: clamp(3px, 1vw, 8px);
+  font-weight: 600;
   color: var(--drac-text-primary);
   line-height: 1;
   margin-bottom: 10px;
-  text-shadow: 0 0 35px rgba(217, 31, 43, 0.4);
 }
 
 .intro-title span {
@@ -509,10 +486,9 @@ html.dracula-skip-intro .intro-overlay {
 .intro-tagline {
   font-family: var(--font-cinzel);
   font-size: clamp(14px, 2.2vw, 22px);
-  letter-spacing: 2.5px;
+  letter-spacing: 0.8px;
   color: var(--drac-text-secondary);
   margin-bottom: 24px;
-  text-transform: uppercase;
 }
 
 .intro-act-text {
@@ -537,24 +513,21 @@ html.dracula-skip-intro .intro-overlay {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 14px 34px;
-  background: linear-gradient(135deg, var(--drac-crimson) 0%, #85121b 100%);
+  padding: 14px 30px;
+  background: var(--drac-crimson);
   border: 1px solid var(--drac-crimson-vivid);
   color: #fff;
   font-family: var(--font-mono);
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  border-radius: 3px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  border-radius: 4px;
   cursor: pointer;
   transition: var(--transition-smooth);
-  box-shadow: 0 6px 24px rgba(184, 29, 40, 0.4);
 }
 
 .intro-btn:hover {
   background: var(--drac-crimson-vivid);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 32px rgba(217, 31, 43, 0.6);
 }
 
 /* Animated Theatrical Button Sheen Sweep */
@@ -824,31 +797,13 @@ html.dracula-skip-intro .intro-overlay {
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, 
-    transparent 0%, 
-    var(--drac-gold) 20%, 
-    var(--drac-crimson-vivid) 50%, 
-    var(--drac-gold) 80%, 
-    transparent 100%
-  );
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(197, 160, 89, 0.35) 50%, transparent 100%);
   z-index: 10;
-  box-shadow: 0 0 16px rgba(229, 185, 105, 0.45);
 }
 
 .stage-spotlight-follower {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-  background: radial-gradient(
-    circle 420px at var(--spotlight-x, 50%) var(--spotlight-y, 45%),
-    rgba(229, 185, 105, 0.12) 0%,
-    rgba(217, 31, 43, 0.05) 45%,
-    transparent 80%
-  );
-  transition: opacity 0.35s ease;
-  mix-blend-mode: screen;
+  display: none;
 }
 
 /* Next Show Banner */
@@ -1184,13 +1139,10 @@ html.dracula-skip-intro .intro-overlay {
    ======================================================== */
 .royal-about-showcase {
   position: relative;
-  background: 
-    radial-gradient(circle at 10% 20%, rgba(184, 29, 40, 0.14) 0%, transparent 50%),
-    radial-gradient(circle at 90% 80%, rgba(197, 160, 89, 0.08) 0%, transparent 50%),
-    #0c0810;
+  background: #0c0810;
   border-top: 1px solid var(--drac-line-gold);
   border-bottom: 1px solid var(--drac-line);
-  padding: 100px 48px;
+  padding: 88px 48px;
   overflow: hidden;
 }
 
@@ -1257,20 +1209,18 @@ html.dracula-skip-intro .intro-overlay {
 
 /* LEFT: PROSCENIUM STAGEPORTAL CARD */
 .royal-stageportal-card {
-  background: linear-gradient(145deg, #160f1c 0%, #0d0711 100%);
-  border: 1px solid var(--drac-line-gold);
+  background: #140e19;
+  border: 1px solid var(--drac-line);
   border-radius: 6px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.9), inset 0 0 25px rgba(197, 160, 89, 0.05);
   position: relative;
-  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+  transition: border-color 0.2s var(--ease-ui);
 }
 
 .royal-stageportal-card:hover {
-  border-color: var(--drac-gold);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.8);
+  border-color: var(--drac-line-gold);
 }
 
 .stageportal-img-wrap {
@@ -1285,40 +1235,31 @@ html.dracula-skip-intro .intro-overlay {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
-  filter: contrast(1.06) brightness(0.92);
-}
-
-.royal-stageportal-card:hover .stageportal-img {
-  transform: scale(1.06);
-  filter: contrast(1.1) brightness(1);
+  filter: contrast(1.03) brightness(0.95);
 }
 
 .stageportal-vignette {
   position: absolute;
   inset: 0;
-  background: 
-    linear-gradient(0deg, #160f1c 0%, rgba(22, 15, 28, 0.4) 40%, transparent 100%),
-    radial-gradient(circle at center, transparent 35%, rgba(0,0,0,0.85) 100%);
+  background: linear-gradient(0deg, #140e19 0%, rgba(20, 14, 25, 0.35) 45%, transparent 100%);
   pointer-events: none;
 }
 
 .stageportal-badge {
   position: absolute;
-  top: 18px;
-  left: 18px;
+  top: 16px;
+  left: 16px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(10, 4, 8, 0.85);
-  border: 1px solid var(--drac-line-gold);
-  padding: 6px 14px;
-  border-radius: 20px;
+  background: rgba(12, 8, 14, 0.92);
+  border: 1px solid var(--drac-line);
+  padding: 5px 12px;
+  border-radius: 4px;
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 1.5px;
+  letter-spacing: 0.4px;
   color: var(--drac-gold-bright);
-  backdrop-filter: blur(8px);
 }
 
 .stageportal-badge .live-dot {
@@ -1401,26 +1342,23 @@ html.dracula-skip-intro .intro-overlay {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  background: linear-gradient(135deg, rgba(184, 29, 40, 0.25) 0%, rgba(26, 12, 22, 0.6) 100%);
+  background: rgba(184, 29, 40, 0.16);
   border: 1px solid var(--drac-line-accent);
-  border-radius: 3px;
-  padding: 14px 22px;
+  border-radius: 4px;
+  padding: 12px 20px;
   color: var(--drac-text-primary);
   font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: 1.5px;
+  font-size: 12px;
+  letter-spacing: 0.4px;
   text-decoration: none;
-  text-transform: uppercase;
   margin-top: auto;
-  transition: all 0.3s ease;
+  transition: var(--transition-smooth);
 }
 
 .royal-cta-btn:hover {
   background: var(--drac-crimson);
   border-color: var(--drac-crimson-vivid);
   color: #fff;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(217, 31, 43, 0.5);
 }
 
 .royal-cta-btn .btn-arrow {
@@ -1631,20 +1569,15 @@ html.dracula-skip-intro .intro-overlay {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.featured-prod-hero:hover .featured-prod-img-wrap img {
-  transform: scale(1.04);
 }
 
 .featured-prod-content {
-  padding: 44px 38px;
+  padding: 40px 36px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   border-left: 1px solid var(--drac-line);
-  background: radial-gradient(circle at 10% 50%, rgba(184, 29, 40, 0.08) 0%, transparent 60%);
+  background: #130d17;
 }
 
 .prod-tag {
@@ -1820,12 +1753,6 @@ html.dracula-skip-intro .intro-overlay {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
-  filter: contrast(1.02);
-}
-
-.team-person-card:hover .team-person-img-wrap img {
-  transform: scale(1.04);
 }
 
 /* Individual Face Framing to prevent any squishing or cutoffs */
@@ -1844,7 +1771,7 @@ html.dracula-skip-intro .intro-overlay {
   flex-direction: column;
   justify-content: space-between;
   border-top: 1px solid var(--drac-line);
-  background: radial-gradient(circle at 50% 0%, rgba(197, 160, 89, 0.05) 0%, transparent 70%);
+  background: #130d17;
 }
 
 .team-role-eyebrow {
@@ -1928,11 +1855,6 @@ html.dracula-skip-intro .intro-overlay {
   object-fit: cover;
   object-position: center;
   display: block;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.team-ensemble-banner:hover .team-ensemble-img-wrap img {
-  transform: scale(1.03);
 }
 
 .team-ensemble-content {
@@ -2113,11 +2035,10 @@ html.dracula-skip-intro .intro-overlay {
    ======================================================== */
 .gallery-dynamic-spotlight {
   margin: 24px 0 32px;
-  background: radial-gradient(ellipse at 50% 0%, rgba(35, 14, 22, 0.75) 0%, rgba(10, 6, 11, 0.95) 100%);
-  border: 1px solid var(--drac-line-accent);
-  border-radius: 8px;
+  background: #120b16;
+  border: 1px solid var(--drac-line);
+  border-radius: 6px;
   padding: 16px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.8), 0 0 28px rgba(217, 31, 43, 0.15);
   position: relative;
   overflow: hidden;
 }
@@ -2128,8 +2049,8 @@ html.dracula-skip-intro .intro-overlay {
   top: 0;
   left: 0;
   right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--drac-crimson), var(--drac-gold), var(--drac-crimson), transparent);
+  height: 1px;
+  background: var(--drac-line-gold);
 }
 
 .spotlight-stage-deck {
@@ -2146,14 +2067,13 @@ html.dracula-skip-intro .intro-overlay {
   border-radius: 6px;
   overflow: hidden;
   border: 1px solid var(--drac-line);
-  background: #040205;
+  background: #060408;
   cursor: pointer;
-  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+  transition: border-color 0.2s var(--ease-ui);
 }
 
 .spotlight-hero-frame:hover {
   border-color: var(--drac-gold);
-  box-shadow: 0 0 30px rgba(197, 160, 89, 0.3), inset 0 0 40px rgba(0, 0, 0, 0.8);
 }
 
 .spotlight-hero-frame.spotlight-flash::after {
@@ -2185,20 +2105,14 @@ html.dracula-skip-intro .intro-overlay {
   height: 100%;
   object-fit: cover !important;
   object-position: center center !important;
-  transition: opacity 0.35s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-  filter: contrast(1.05) brightness(0.96);
+  transition: opacity 0.25s ease;
   display: block;
-}
-
-.spotlight-hero-frame:hover .spotlight-active-img {
-  transform: scale(1.025);
-  filter: contrast(1.07) brightness(1.01);
 }
 
 .spotlight-beam-overlay {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 10%, rgba(229, 185, 105, 0.1) 0%, rgba(217, 31, 43, 0.05) 50%, rgba(4, 2, 5, 0.45) 100%);
+  background: linear-gradient(to top, rgba(4, 2, 5, 0.5) 0%, transparent 45%);
   pointer-events: none;
 }
 
@@ -2208,7 +2122,7 @@ html.dracula-skip-intro .intro-overlay {
   top: 0;
   left: 0;
   right: 0;
-  height: 3px;
+  height: 2px;
   background: rgba(255, 255, 255, 0.12);
   z-index: 6;
 }
@@ -2216,8 +2130,7 @@ html.dracula-skip-intro .intro-overlay {
 .spotlight-progress-bar {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--drac-crimson), var(--drac-gold-bright));
-  box-shadow: 0 0 8px rgba(229, 185, 105, 0.8);
+  background: var(--drac-gold);
 }
 
 /* Top Strip */
@@ -2237,37 +2150,33 @@ html.dracula-skip-intro .intro-overlay {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(12, 6, 10, 0.88);
-  border: 1px solid rgba(217, 31, 43, 0.6);
+  background: rgba(12, 8, 14, 0.92);
+  border: 1px solid var(--drac-line);
   padding: 5px 12px;
-  border-radius: 20px;
+  border-radius: 4px;
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 1.5px;
+  font-size: 11px;
+  letter-spacing: 0.4px;
   color: #fff;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
 }
 
 .spotlight-beacon {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: #ff2a3b;
-  animation: none;
 }
 
 .spotlight-frame-counter {
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 2px;
+  letter-spacing: 0.4px;
+  font-variant-numeric: tabular-nums;
   color: var(--drac-gold-bright);
-  background: rgba(12, 6, 10, 0.88);
+  background: rgba(12, 8, 14, 0.92);
   border: 1px solid var(--drac-line-gold);
   padding: 5px 12px;
-  border-radius: 20px;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+  border-radius: 4px;
 }
 
 /* Bottom HUD */
@@ -2326,23 +2235,20 @@ html.dracula-skip-intro .intro-overlay {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(217, 31, 43, 0.85);
+  background: var(--drac-crimson);
   border: 1px solid var(--drac-crimson-vivid);
   color: #fff;
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 1.5px;
-  padding: 8px 16px;
-  border-radius: 20px;
+  letter-spacing: 0.4px;
+  padding: 8px 14px;
+  border-radius: 4px;
   cursor: pointer;
-  transition: all 0.25s ease;
-  box-shadow: 0 4px 14px rgba(217, 31, 43, 0.4);
+  transition: var(--transition-smooth);
 }
 
 .spotlight-btn-expand:hover {
   background: var(--drac-crimson-vivid);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(217, 31, 43, 0.6);
 }
 
 /* Controller & Filmstrip */
@@ -2373,11 +2279,11 @@ html.dracula-skip-intro .intro-overlay {
   color: var(--drac-text-primary);
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 1.5px;
-  padding: 8px 16px;
-  border-radius: 22px;
+  letter-spacing: 0.4px;
+  padding: 8px 14px;
+  border-radius: 4px;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: var(--transition-smooth);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -2413,8 +2319,7 @@ html.dracula-skip-intro .intro-overlay {
 }
 
 .spotlight-shuffle-btn:hover {
-  background: rgba(197, 160, 89, 0.2);
-  box-shadow: 0 0 16px rgba(197, 160, 89, 0.35);
+  background: rgba(197, 160, 89, 0.14);
 }
 
 /* Filmstrip */
@@ -2474,7 +2379,7 @@ html.dracula-skip-intro .intro-overlay {
   background: #000;
   cursor: pointer;
   padding: 0;
-  transition: all 0.25s ease;
+  transition: var(--transition-smooth);
 }
 
 .spotlight-strip-thumb img {
@@ -2756,17 +2661,15 @@ html.dracula-skip-intro .intro-overlay {
    CALL TO ACTION & GRAND CURTAIN CALL (PROSCENIUM STAGE)
    ======================================================== */
 .join-banner {
-  padding: 100px 48px;
+  padding: 88px 48px;
   text-align: center;
   position: relative;
   overflow: hidden;
-  background: 
-    radial-gradient(ellipse at 50% 20%, rgba(184, 29, 40, 0.28) 0%, rgba(7, 4, 8, 0.88) 60%, #070408 100%),
-    linear-gradient(180deg, rgba(8, 4, 8, 0.95) 0%, rgba(20, 6, 14, 0.85) 50%, #070408 100%),
-    url('images/hero/grand-theatre.webp?v=20261207g') center/cover no-repeat;
+  background:
+    linear-gradient(180deg, rgba(10, 7, 13, 0.88) 0%, rgba(10, 7, 13, 0.96) 100%),
+    url('images/gallery/photo-14.webp?v=20261207h') center/cover no-repeat;
   border-top: 1px solid var(--drac-line-gold);
-  border-bottom: 2px solid var(--drac-gold);
-  box-shadow: inset 0 20px 60px rgba(0, 0, 0, 0.95), inset 0 -20px 60px rgba(0, 0, 0, 0.95);
+  border-bottom: 1px solid var(--drac-line-gold);
 }
 
 .join-banner::before {
@@ -2992,14 +2895,12 @@ html.dracula-skip-intro .intro-overlay {
    THEATRICAL GRAND FOOTER (4-COLUMN RICH PLAYBILL)
    ======================================================== */
 .footer {
-  background: 
-    radial-gradient(ellipse at 50% 0%, rgba(45, 10, 22, 0.45) 0%, rgba(8, 4, 8, 0.98) 55%, #050205 100%),
-    #050205;
+  background: #07050a;
   padding: 64px 48px 32px;
   color: var(--drac-text-secondary);
   position: relative;
   overflow: hidden;
-  border-top: 1px solid var(--drac-line-gold);
+  border-top: 1px solid var(--drac-line);
 }
 
 .footer-top-strip {
@@ -3009,9 +2910,9 @@ html.dracula-skip-intro .intro-overlay {
   border-bottom: 1px solid var(--drac-line);
   font-family: var(--font-mono);
   font-size: 12px;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.4px;
   color: var(--drac-gold);
-  background: rgba(14, 6, 12, 0.6);
+  background: #0e0a12;
   border-radius: 4px;
   display: flex;
   align-items: center;
@@ -3023,7 +2924,7 @@ html.dracula-skip-intro .intro-overlay {
 .footer-strip-shloka {
   color: var(--drac-gold-bright);
   font-weight: 500;
-  letter-spacing: 1.2px;
+  letter-spacing: 0.4px;
 }
 
 .footer-strip-sep {
@@ -3033,13 +2934,13 @@ html.dracula-skip-intro .intro-overlay {
 
 .footer-strip-motto {
   color: #fff;
-  letter-spacing: 2.5px;
-  font-weight: 600;
+  letter-spacing: 0.6px;
+  font-weight: 500;
 }
 
 .footer-strip-est {
   color: var(--drac-text-muted);
-  letter-spacing: 1.5px;
+  letter-spacing: 0.4px;
 }
 
 .footer-main {
@@ -3299,9 +3200,7 @@ html.dracula-skip-intro .intro-overlay {
   content: '';
   position: absolute;
   inset: 0;
-  background: 
-    linear-gradient(180deg, rgba(8, 6, 11, 0.82) 0%, rgba(8, 6, 11, 0.95) 100%),
-    radial-gradient(ellipse at 50% 20%, rgba(217, 31, 43, 0.12) 0%, transparent 70%);
+  background: linear-gradient(180deg, rgba(10, 7, 13, 0.84) 0%, rgba(10, 7, 13, 0.96) 100%);
   z-index: 1;
 }
 
@@ -3310,24 +3209,25 @@ html.dracula-skip-intro .intro-overlay {
   z-index: 2;
 }
 
-/* Subpage Theatrical Hero Backgrounds */
+/* Subpage Backgrounds (Real DRACULA Stage & Nukkad Photography) */
 .page-hero.bg-theatre {
-  background-image: url('images/hero/grand-theatre.webp?v=20261207g');
+  background-image: url('images/hero/8ce85d51-8475-403e-9807-4c2df10b158e.webp?v=20261207h');
+  background-position: center 55%;
 }
 .page-hero.bg-stage {
-  background-image: url('images/hero/stage-banner.webp?v=20261207g');
+  background-image: url('images/gallery/photo-01.webp?v=20261207h');
 }
 .page-hero.bg-cinema {
-  background-image: url('images/hero/cinema-bg.webp?v=20261207g');
+  background-image: url('images/gallery/photo-14.webp?v=20261207h');
 }
 .page-hero.bg-events {
-  background-image: url('images/hero/50939e9a-6bd7-4464-b63c-d74ac0a764f6.webp?v=20261207g');
+  background-image: url('images/gallery/photo-02.webp?v=20261207h');
 }
 .page-hero.bg-gallery {
-  background-image: url('images/hero/8ce85d51-8475-403e-9807-4c2df10b158e.webp?v=20261207g');
+  background-image: url('images/gallery/photo-03.webp?v=20261207h');
 }
 .page-hero.bg-join {
-  background-image: url('images/hero/b57f4685-6108-4a71-a0fe-9a247717fcbe.webp?v=20261207g');
+  background-image: url('images/gallery/photo-15.webp?v=20261207h');
 }
 
 .breadcrumb {
@@ -3401,10 +3301,10 @@ html.dracula-skip-intro .intro-overlay {
   color: var(--drac-gold);
   font-family: var(--font-cinzel);
   font-size: 13px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  padding: 18px 24px;
-  border-bottom: 2px solid var(--drac-line-gold);
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--drac-line-gold);
   white-space: nowrap;
 }
 
@@ -3426,8 +3326,9 @@ html.dracula-skip-intro .intro-overlay {
 
 .schedule-sno {
   font-family: var(--font-cinzel);
-  font-size: 18px;
-  font-weight: 800;
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--drac-gold);
   width: 65px;
 }
@@ -3435,7 +3336,7 @@ html.dracula-skip-intro .intro-overlay {
 .schedule-event-title {
   font-family: var(--font-cinzel);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--drac-text-primary);
   display: block;
   margin-bottom: 4px;
@@ -3444,10 +3345,9 @@ html.dracula-skip-intro .intro-overlay {
 .schedule-event-badge {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 1px;
+  font-size: 11px;
+  letter-spacing: 0.3px;
   color: var(--drac-crimson-vivid);
-  text-transform: uppercase;
 }
 
 .schedule-date {
@@ -3545,7 +3445,8 @@ html.dracula-skip-intro .intro-overlay {
 .playbill-card-sno {
   font-family: var(--font-cinzel);
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--drac-gold);
 }
 
@@ -3863,25 +3764,22 @@ html.dracula-skip-intro .intro-overlay {
   bottom: 24px;
   right: 24px;
   z-index: 900;
-  background: rgba(14, 11, 17, 0.94);
+  background: #140f18;
   border: 1px solid var(--drac-line-gold);
   color: var(--drac-gold);
-  padding: 10px 18px;
-  border-radius: 30px;
+  padding: 10px 16px;
+  border-radius: 6px;
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 8px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(18px);
-  transition: all 0.4s var(--spring-bounce);
+  transform: translateY(12px);
+  transition: var(--transition-smooth);
 }
 
 .stage-cue-btn.visible {

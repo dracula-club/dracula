@@ -352,7 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const trailerScenes = [
-    { text: 'When the stage lights dim, the story takes over.' },
+    { text: 'DRACULA — Dramatic & Cultural Association' },
     { text: 'Student theatre at SRMCEM Lucknow since 2003' },
     { text: 'Stage Plays • Nukkad Natak • Monoacts • Cultural Acts' },
     { text: '5x Abhivyakti Champions — SRMCEM Dramatic Society' },
@@ -608,41 +608,41 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Complete archive of the 16 authentic club photographs
   const galleryPhotos = [
-    'images/gallery/photo-01.webp?v=20261207g',
-    'images/gallery/photo-02.webp?v=20261207g',
-    'images/gallery/photo-03.webp?v=20261207g',
-    'images/gallery/photo-04.webp?v=20261207g',
-    'images/gallery/photo-05.webp?v=20261207g',
-    'images/gallery/photo-06.webp?v=20261207g',
-    'images/gallery/photo-07.webp?v=20261207g',
-    'images/gallery/photo-08.webp?v=20261207g',
-    'images/gallery/photo-09.webp?v=20261207g',
-    'images/gallery/photo-10.webp?v=20261207g',
-    'images/gallery/photo-11.webp?v=20261207g',
-    'images/gallery/photo-12.webp?v=20261207g',
-    'images/gallery/photo-13.webp?v=20261207g',
-    'images/gallery/photo-14.webp?v=20261207g',
-    'images/gallery/photo-15.webp?v=20261207g',
-    'images/gallery/photo-16.webp?v=20261207g'
+    'images/gallery/photo-01.webp?v=20261207h',
+    'images/gallery/photo-02.webp?v=20261207h',
+    'images/gallery/photo-03.webp?v=20261207h',
+    'images/gallery/photo-04.webp?v=20261207h',
+    'images/gallery/photo-05.webp?v=20261207h',
+    'images/gallery/photo-06.webp?v=20261207h',
+    'images/gallery/photo-07.webp?v=20261207h',
+    'images/gallery/photo-08.webp?v=20261207h',
+    'images/gallery/photo-09.webp?v=20261207h',
+    'images/gallery/photo-10.webp?v=20261207h',
+    'images/gallery/photo-11.webp?v=20261207h',
+    'images/gallery/photo-12.webp?v=20261207h',
+    'images/gallery/photo-13.webp?v=20261207h',
+    'images/gallery/photo-14.webp?v=20261207h',
+    'images/gallery/photo-15.webp?v=20261207h',
+    'images/gallery/photo-16.webp?v=20261207h'
   ];
 
   const galleryThumbs = [
-    'images/gallery/thumbs/photo-01.webp?v=20261207g',
-    'images/gallery/thumbs/photo-02.webp?v=20261207g',
-    'images/gallery/thumbs/photo-03.webp?v=20261207g',
-    'images/gallery/thumbs/photo-04.webp?v=20261207g',
-    'images/gallery/thumbs/photo-05.webp?v=20261207g',
-    'images/gallery/thumbs/photo-06.webp?v=20261207g',
-    'images/gallery/thumbs/photo-07.webp?v=20261207g',
-    'images/gallery/thumbs/photo-08.webp?v=20261207g',
-    'images/gallery/thumbs/photo-09.webp?v=20261207g',
-    'images/gallery/thumbs/photo-10.webp?v=20261207g',
-    'images/gallery/thumbs/photo-11.webp?v=20261207g',
-    'images/gallery/thumbs/photo-12.webp?v=20261207g',
-    'images/gallery/thumbs/photo-13.webp?v=20261207g',
-    'images/gallery/thumbs/photo-14.webp?v=20261207g',
-    'images/gallery/thumbs/photo-15.webp?v=20261207g',
-    'images/gallery/thumbs/photo-16.webp?v=20261207g'
+    'images/gallery/thumbs/photo-01.webp?v=20261207h',
+    'images/gallery/thumbs/photo-02.webp?v=20261207h',
+    'images/gallery/thumbs/photo-03.webp?v=20261207h',
+    'images/gallery/thumbs/photo-04.webp?v=20261207h',
+    'images/gallery/thumbs/photo-05.webp?v=20261207h',
+    'images/gallery/thumbs/photo-06.webp?v=20261207h',
+    'images/gallery/thumbs/photo-07.webp?v=20261207h',
+    'images/gallery/thumbs/photo-08.webp?v=20261207h',
+    'images/gallery/thumbs/photo-09.webp?v=20261207h',
+    'images/gallery/thumbs/photo-10.webp?v=20261207h',
+    'images/gallery/thumbs/photo-11.webp?v=20261207h',
+    'images/gallery/thumbs/photo-12.webp?v=20261207h',
+    'images/gallery/thumbs/photo-13.webp?v=20261207h',
+    'images/gallery/thumbs/photo-14.webp?v=20261207h',
+    'images/gallery/thumbs/photo-15.webp?v=20261207h',
+    'images/gallery/thumbs/photo-16.webp?v=20261207h'
   ];
 
   // Official verified descriptions for all 16 gallery photos
@@ -771,7 +771,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateLightbox(fallbackSrc) {
     if (!lightboxImg) return;
 
-    const targetSrc = galleryPhotos[currentPhotoIndex] || fallbackSrc || 'images/gallery/photo-01.webp?v=20261207g';
+    const targetSrc = galleryPhotos[currentPhotoIndex] || fallbackSrc || 'images/gallery/photo-01.webp?v=20261207h';
     preloadPhotoAt(currentPhotoIndex + 1);
 
     // Show gold stage loading spinner
@@ -803,8 +803,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const currentNum = String(currentPhotoIndex + 1).padStart(2, '0');
       const totalNum = String(galleryPhotos.length).padStart(2, '0');
       const still = GALLERY_STILLS[currentPhotoIndex] || {
-        title: "DRACULA THEATRICAL ARCHIVE",
-        desc: "Where Stories Come Alive • SRMCEM"
+        title: "DRACULA Photo Gallery",
+        desc: "SRMCEM Lucknow"
       };
       lightboxCaption.innerHTML = `
         <div class="lightbox-caption-pill">
