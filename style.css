@@ -46,9 +46,10 @@
   --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
 
   /* Spacing & Transitions */
-  --transition-smooth: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-  --transition-cinematic: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  --spring-bounce: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-smooth: color 0.18s var(--ease-ui), background-color 0.18s var(--ease-ui), border-color 0.18s var(--ease-ui), opacity 0.18s var(--ease-ui), transform 0.18s var(--ease-ui);
+  --transition-cinematic: color 0.35s var(--ease-ui), background-color 0.35s var(--ease-ui), border-color 0.35s var(--ease-ui), opacity 0.35s var(--ease-ui), transform 0.35s var(--ease-ui);
+  --spring-bounce: var(--ease-ui);
 }
 
 /* ========================================================
@@ -65,7 +66,7 @@ html {
   font-size: 16px;
   background-color: var(--drac-black);
   color-scheme: dark;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -76,7 +77,7 @@ body {
     radial-gradient(circle at 15% 75%, rgba(197, 160, 89, 0.05) 0%, transparent 45%);
   color: var(--drac-text-primary);
   font-family: var(--font-inter);
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -149,9 +150,8 @@ img {
 /* Typography Helpers */
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 1px;
   color: var(--drac-gold);
   display: inline-block;
   margin-bottom: 10px;
@@ -168,18 +168,17 @@ img {
 
 .section-head h2 {
   font-family: var(--font-cinzel);
-  font-size: clamp(26px, 3.5vw, 38px);
+  font-size: clamp(26px, 3.4vw, 36px);
   color: var(--drac-text-primary);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.25;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.2px;
 }
 
 .text-link {
   font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.6px;
   color: var(--drac-gold);
   display: inline-flex;
   align-items: center;
@@ -193,22 +192,34 @@ img {
   border-bottom-color: var(--drac-gold);
 }
 
+.ui-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: inline-block;
+  vertical-align: middle;
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 13px 26px;
+  gap: 8px;
+  padding: 12px 22px;
   font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  border-radius: 3px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  border-radius: 4px;
   transition: var(--transition-smooth);
   cursor: pointer;
   border: 1px solid var(--drac-line-accent);
-  background: rgba(22, 14, 24, 0.85);
+  background: rgba(22, 14, 24, 0.88);
   color: var(--drac-text-primary);
 }
 
@@ -216,34 +227,38 @@ img {
   background: var(--drac-surface-card-hover);
   border-color: var(--drac-crimson);
   color: #fff;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.btn:active {
+  transform: scale(0.98);
 }
 
 .btn.primary {
-  background: linear-gradient(135deg, #a51822 0%, #7d1119 100%);
-  border-color: rgba(217, 31, 43, 0.6);
+  background: var(--drac-crimson);
+  border-color: rgba(217, 31, 43, 0.65);
   color: #ffffff;
-  box-shadow: 0 4px 18px rgba(184, 29, 40, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .btn.primary:hover {
-  background: linear-gradient(135deg, #c41e2a 0%, #94151e 100%);
+  background: var(--drac-crimson-vivid);
   border-color: var(--drac-crimson-vivid);
-  box-shadow: 0 8px 28px rgba(217, 31, 43, 0.5);
-  transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 18px rgba(0, 0, 0, 0.45);
+  transform: translateY(-1px);
 }
 
 .btn.gold {
-  background: linear-gradient(135deg, rgba(197, 160, 89, 0.18) 0%, rgba(197, 160, 89, 0.08) 100%);
-  border-color: var(--drac-gold);
+  background: rgba(197, 160, 89, 0.12);
+  border-color: var(--drac-line-gold);
   color: var(--drac-gold-bright);
 }
 
 .btn.gold:hover {
   background: var(--drac-gold);
+  border-color: var(--drac-gold);
   color: var(--drac-black);
-  box-shadow: 0 6px 22px rgba(197, 160, 89, 0.4);
 }
 
 /* ========================================================
@@ -557,24 +572,7 @@ html.dracula-skip-intro .intro-overlay {
 .royal-cta-btn::before,
 .intro-btn::before,
 .secretariat-join-btn::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -70%;
-  width: 45%;
-  height: 200%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
-  transform: rotate(25deg);
-  transition: left 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: none;
-}
-
-.btn.primary:hover::before,
-.join-pill:hover::before,
-.royal-cta-btn:hover::before,
-.intro-btn:hover::before,
-.secretariat-join-btn:hover::before {
-  left: 140%;
+  display: none !important;
 }
 
 .intro-skip-btn {
@@ -625,11 +623,11 @@ html.dracula-skip-intro .intro-overlay {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px 48px;
+  padding: 14px 40px;
   border-bottom: 1px solid var(--drac-line);
-  background: rgba(10, 8, 13, 0.92);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(10, 8, 13, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   position: sticky;
   top: 0;
   z-index: 1000;
@@ -639,55 +637,58 @@ html.dracula-skip-intro .intro-overlay {
 .brand {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
 .brand-logo-img {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   object-fit: contain;
   border-radius: 50%;
-  filter: drop-shadow(0 0 10px rgba(197, 160, 89, 0.4));
-  transition: transform 0.4s ease;
+  transition: opacity 0.2s var(--ease-ui);
 }
 
 .brand:hover .brand-logo-img {
-  transform: rotate(-6deg) scale(1.05);
+  opacity: 0.9;
 }
 
 .brand span {
   font-family: var(--font-cinzel);
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 2px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
   color: var(--drac-text-primary);
   line-height: 1.1;
+  white-space: nowrap;
 }
 
 .brand span small {
   display: block;
   font-family: var(--font-mono);
   font-size: 9px;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
   color: var(--drac-gold);
   font-weight: 500;
   margin-top: 3px;
+  white-space: nowrap;
 }
 
 .nav {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 20px;
 }
 
 .nav a {
   font-family: var(--font-inter);
   font-size: 13.5px;
   font-weight: 500;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.2px;
   color: var(--drac-text-secondary);
   position: relative;
   padding: 6px 0;
+  white-space: nowrap;
 }
 
 .nav a::after {
@@ -698,7 +699,7 @@ html.dracula-skip-intro .intro-overlay {
   width: 0;
   height: 2px;
   background: var(--drac-crimson);
-  transition: width 0.3s ease;
+  transition: width 0.2s var(--ease-ui);
 }
 
 .nav a:hover,
@@ -712,15 +713,16 @@ html.dracula-skip-intro .intro-overlay {
 }
 
 .nav a.join-pill {
-  padding: 9px 20px;
-  background: linear-gradient(135deg, var(--drac-crimson) 0%, #85121b 100%);
-  border: 1px solid var(--drac-crimson-vivid);
+  padding: 8px 16px;
+  background: var(--drac-crimson);
+  border: 1px solid rgba(217, 31, 43, 0.65);
   color: #ffffff;
-  border-radius: 3px;
+  border-radius: 4px;
   font-family: var(--font-mono);
   font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 1px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
 }
 
 .nav a.join-pill::after {
@@ -730,16 +732,19 @@ html.dracula-skip-intro .intro-overlay {
 .nav a.join-pill:hover {
   background: var(--drac-crimson-vivid);
   transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(217, 31, 43, 0.45);
 }
 
 .nav a.replay-btn {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--drac-gold);
   padding: 6px 12px;
   border: 1px solid var(--drac-line-gold);
-  border-radius: 3px;
+  border-radius: 4px;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .nav a.replay-btn::after {
@@ -752,25 +757,25 @@ html.dracula-skip-intro .intro-overlay {
 }
 
 .topbar-sound-btn {
-  background: rgba(14, 11, 17, 0.6);
+  background: rgba(14, 11, 17, 0.72);
   border: 1px solid var(--drac-line-gold);
   color: var(--drac-gold);
   font-family: var(--font-mono);
-  font-size: 11px;
-  padding: 6px 14px;
-  border-radius: 20px;
+  font-size: 11.5px;
+  padding: 6px 12px;
+  border-radius: 4px;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: var(--transition-smooth);
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  white-space: nowrap;
 }
 
 .topbar-sound-btn:hover {
-  background: rgba(229, 185, 105, 0.15);
+  background: rgba(197, 160, 89, 0.14);
   border-color: var(--drac-gold);
   color: #fff;
-  transform: translateY(-1px);
 }
 
 .sound-bars {
@@ -846,40 +851,27 @@ html.dracula-skip-intro .intro-overlay {
   mix-blend-mode: screen;
 }
 
-/* Next Curtain Call Ticker Banner */
+/* Next Show Banner */
 .next-show-banner {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  background: rgba(217, 31, 43, 0.12);
+  gap: 10px;
+  background: rgba(24, 14, 20, 0.85);
   border: 1px solid rgba(217, 31, 43, 0.35);
-  border-radius: 30px;
-  padding: 8px 18px;
-  margin-bottom: 24px;
+  border-radius: 4px;
+  padding: 6px 14px;
+  margin-bottom: 20px;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--drac-text-primary);
-  animation: bannerGlowPulse 3.5s ease-in-out infinite alternate;
-}
-
-@keyframes bannerGlowPulse {
-  0% { box-shadow: 0 0 10px rgba(217, 31, 43, 0.15); border-color: rgba(217, 31, 43, 0.35); }
-  100% { box-shadow: 0 0 24px rgba(217, 31, 43, 0.4); border-color: var(--drac-crimson-vivid); }
 }
 
 .next-show-pulse {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--drac-crimson-vivid);
-  box-shadow: 0 0 8px var(--drac-crimson-vivid);
-  animation: beaconPulse 1.6s infinite;
-}
-
-@keyframes beaconPulse {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(217, 31, 43, 0.7); }
-  70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(217, 31, 43, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(217, 31, 43, 0); }
+  flex-shrink: 0;
 }
 
 .next-show-label {
@@ -977,47 +969,46 @@ html.dracula-skip-intro .intro-overlay {
 .hero-copy {
   position: relative;
   z-index: 5;
-  padding: 80px 48px;
+  padding: 56px 48px;
   max-width: 820px;
 }
 
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 3.5px;
-  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 1px;
   color: var(--drac-gold);
-  margin-bottom: 20px;
-  padding: 6px 14px;
+  margin-bottom: 16px;
+  padding: 5px 12px;
   background: rgba(197, 160, 89, 0.08);
   border: 1px solid var(--drac-line-gold);
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 .hero h1 {
   font-family: var(--font-cinzel);
-  font-size: clamp(34px, 5.2vw, 64px);
-  font-weight: 800;
-  line-height: 1.15;
+  font-size: clamp(32px, 4.6vw, 56px);
+  font-weight: 600;
+  line-height: 1.12;
   color: var(--drac-text-primary);
-  margin-bottom: 22px;
-  letter-spacing: 0.5px;
+  margin-bottom: 18px;
+  letter-spacing: -0.01em;
 }
 
 .hero h1 span {
-  color: var(--drac-crimson-vivid);
+  color: var(--drac-gold-bright);
   display: inline-block;
 }
 
 .hero .hero-sub {
-  font-size: clamp(15px, 1.8vw, 19px);
+  font-size: clamp(15px, 1.6vw, 18px);
   color: var(--drac-text-secondary);
-  line-height: 1.7;
-  max-width: 640px;
-  margin-bottom: 36px;
+  line-height: 1.65;
+  max-width: 600px;
+  margin-bottom: 28px;
   font-weight: 400;
 }
 
@@ -1030,52 +1021,73 @@ html.dracula-skip-intro .intro-overlay {
 .hero-actions {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   flex-wrap: wrap;
+}
+
+.hero-media-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.hero-media-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--drac-gold-bright);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.25);
+  padding-bottom: 2px;
+  transition: var(--transition-smooth);
+}
+
+.hero-media-link:hover {
+  color: #fff;
+  border-bottom-color: var(--drac-gold);
 }
 
 .hero-badge-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
-  margin-top: 44px;
-  padding-top: 28px;
+  margin-top: 32px;
+  padding-top: 24px;
   border-top: 1px solid var(--drac-line-gold);
 }
 
 .hero-badge-item {
   display: flex;
   flex-direction: column;
-  background: rgba(16, 10, 18, 0.65);
+  background: rgba(16, 10, 18, 0.72);
   border: 1px solid var(--drac-line);
   padding: 12px 14px;
   border-radius: 4px;
-  backdrop-filter: blur(6px);
   position: relative;
-  transition: all 0.3s ease;
+  transition: var(--transition-smooth);
 }
 
 .hero-badge-item:hover {
-  border-color: var(--drac-gold);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8), 0 0 15px rgba(197, 160, 89, 0.2);
+  border-color: var(--drac-line-gold);
 }
 
 .hero-badge-item strong {
   font-family: var(--font-cinzel);
   font-size: 24px;
   color: var(--drac-gold-bright);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.1;
-  text-shadow: 0 0 15px rgba(229, 185, 105, 0.4);
+  font-variant-numeric: tabular-nums;
 }
 
 .hero-badge-item span {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--drac-text-secondary);
   font-family: var(--font-mono);
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
+  letter-spacing: 0.4px;
   margin-top: 4px;
 }
 
@@ -1097,26 +1109,23 @@ html.dracula-skip-intro .intro-overlay {
 .theatre-marquee-track {
   display: flex;
   align-items: center;
-  gap: 36px;
-  width: max-content;
-  white-space: nowrap;
-  animation: marqueeScroll 36s linear infinite;
-  will-change: transform;
-}
-
-.theatre-marquee-strip:hover .theatre-marquee-track {
-  animation-play-state: paused;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  width: 100%;
+  padding: 0 24px;
+  animation: none;
 }
 
 .theatre-marquee-track span {
-  font-family: var(--font-cinzel);
-  font-size: 13.5px;
-  letter-spacing: 2.5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 1px;
   color: var(--drac-gold-bright);
-  font-weight: 700;
+  font-weight: 500;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .theatre-marquee-track .star {
@@ -1143,27 +1152,7 @@ html.dracula-skip-intro .intro-overlay {
 }
 
 .card-glare {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(circle 360px at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255, 255, 255, 0.16) 0%, rgba(229, 185, 105, 0.08) 35%, transparent 70%);
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  mix-blend-mode: overlay;
-  z-index: 10;
-}
-
-.prod-card:hover .card-glare,
-.team-person-card:hover .card-glare,
-.featured-prod-hero:hover .card-glare,
-.playbill-card:hover .card-glare,
-.craft-card:hover .card-glare,
-.gallery-theatre-card:hover .card-glare,
-.milestone-item:hover .card-glare,
-.milestone-card:hover .card-glare,
-.team-ensemble-banner:hover .card-glare {
-  opacity: 1;
+  display: none !important;
 }
 
 .hero-stage-canvas {
@@ -1173,16 +1162,16 @@ html.dracula-skip-intro .intro-overlay {
   height: 100%;
   pointer-events: none;
   z-index: 2;
-  opacity: 0.85;
+  opacity: 0.92;
+  display: block;
 }
 
-/* Gold Foil Metallic Shine Effect */
+/* Solid Gold Text Emphasis */
 .shine-gold {
-  background: linear-gradient(110deg, #f5ede4 0%, #c5a059 25%, #ffffff 50%, #c5a059 75%, #f5ede4 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: shineSweep 5s linear infinite;
+  color: var(--drac-gold-bright) !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  animation: none !important;
 }
 
 @keyframes shineSweep {
@@ -1206,19 +1195,7 @@ html.dracula-skip-intro .intro-overlay {
 }
 
 .royal-section-watermark {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-family: var(--font-cinzel);
-  font-size: clamp(80px, 16vw, 240px);
-  font-weight: 900;
-  color: rgba(229, 185, 105, 0.025);
-  letter-spacing: clamp(10px, 3vw, 36px);
-  pointer-events: none;
-  user-select: none;
-  z-index: 1;
-  white-space: nowrap;
+  display: none !important;
 }
 
 .royal-about-container {
@@ -1237,30 +1214,28 @@ html.dracula-skip-intro .intro-overlay {
 .royal-crest-pill {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 3.5px;
-  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 1px;
   color: var(--drac-gold-bright);
   background: rgba(197, 160, 89, 0.08);
   border: 1px solid var(--drac-line-gold);
-  padding: 6px 18px;
-  border-radius: 30px;
+  padding: 6px 16px;
+  border-radius: 4px;
   margin-bottom: 18px;
 }
 
 .crest-sparkle {
-  color: var(--drac-crimson-vivid);
-  font-size: 13px;
+  display: none;
 }
 
 .royal-section-title {
   font-family: var(--font-cinzel);
-  font-size: clamp(32px, 4.5vw, 56px);
-  font-weight: 800;
+  font-size: clamp(30px, 4.2vw, 48px);
+  font-weight: 600;
   line-height: 1.15;
-  letter-spacing: 1px;
+  letter-spacing: 0.2px;
   color: var(--drac-text-primary);
   margin-bottom: 16px;
 }
@@ -1295,7 +1270,7 @@ html.dracula-skip-intro .intro-overlay {
 
 .royal-stageportal-card:hover {
   border-color: var(--drac-gold);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.95), 0 0 35px rgba(197, 160, 89, 0.25);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.8);
 }
 
 .stageportal-img-wrap {
@@ -1347,12 +1322,11 @@ html.dracula-skip-intro .intro-overlay {
 }
 
 .stageportal-badge .live-dot {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--drac-crimson-vivid);
-  box-shadow: 0 0 8px var(--drac-crimson-vivid);
-  animation: beaconPulse 1.5s infinite;
+  animation: none;
 }
 
 .stageportal-quote-strip {
@@ -1360,19 +1334,18 @@ html.dracula-skip-intro .intro-overlay {
   bottom: 14px;
   left: 18px;
   right: 18px;
-  background: rgba(12, 6, 11, 0.88);
+  background: rgba(12, 6, 11, 0.9);
   border-left: 3px solid var(--drac-gold);
   border-radius: 0 4px 4px 0;
   padding: 10px 14px;
-  backdrop-filter: blur(8px);
 }
 
 .stageportal-quote-strip p {
-  font-family: var(--font-cinzel);
+  font-family: var(--font-inter);
   font-size: 12.5px;
   color: var(--drac-gold-bright);
   line-height: 1.5;
-  font-style: italic;
+  font-style: normal;
 }
 
 .stageportal-body {
@@ -1400,16 +1373,16 @@ html.dracula-skip-intro .intro-overlay {
 .meta-num {
   font-family: var(--font-cinzel);
   font-size: 22px;
-  font-weight: 800;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
   color: var(--drac-gold);
   line-height: 1;
 }
 
 .meta-lbl {
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.4px;
   color: var(--drac-text-muted);
 }
 
@@ -1676,10 +1649,9 @@ html.dracula-skip-intro .intro-overlay {
 
 .prod-tag {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--drac-crimson-vivid);
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  color: #eb4a56;
   margin-bottom: 8px;
 }
 
@@ -1746,12 +1718,12 @@ html.dracula-skip-intro .intro-overlay {
 
 .prod-card:hover {
   border-color: var(--drac-crimson);
-  transform: translateY(-8px) scale(1.02) rotate(-0.5deg);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.85), 0 0 24px rgba(217, 31, 43, 0.28);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7);
 }
 
 .prod-card:nth-child(even):hover {
-  transform: translateY(-8px) scale(1.02) rotate(0.5deg);
+  transform: translateY(-2px);
 }
 
 .prod-card-img-wrap {
@@ -1765,11 +1737,8 @@ html.dracula-skip-intro .intro-overlay {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
-}
-
-.prod-card:hover .prod-card-img-wrap img {
-  transform: scale(1.05);
+  object-position: center 22%;
+  transition: opacity 0.25s var(--ease-ui);
 }
 
 .prod-card-body {
@@ -1833,8 +1802,8 @@ html.dracula-skip-intro .intro-overlay {
 
 .team-person-card:hover {
   border-color: var(--drac-gold);
-  transform: translateY(-6px);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.85), 0 0 24px rgba(197, 160, 89, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7);
 }
 
 /* Portrait Image Container: Aspect Ratio 4:5 ensures zero distortion */
@@ -1880,21 +1849,20 @@ html.dracula-skip-intro .intro-overlay {
 
 .team-role-eyebrow {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: var(--drac-crimson-vivid);
+  font-size: 11px;
+  letter-spacing: 0.8px;
+  color: #eb4a56;
   margin-bottom: 6px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .team-person-name {
   font-family: var(--font-cinzel);
   font-size: 22px;
   color: var(--drac-text-primary);
-  font-weight: 700;
+  font-weight: 600;
   margin-bottom: 4px;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.2px;
 }
 
 .team-dept-year {
@@ -1942,8 +1910,8 @@ html.dracula-skip-intro .intro-overlay {
 }
 
 .team-ensemble-banner:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.85), 0 0 26px rgba(217, 31, 43, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.72);
 }
 
 .team-ensemble-img-wrap {
@@ -2286,8 +2254,7 @@ html.dracula-skip-intro .intro-overlay {
   height: 7px;
   border-radius: 50%;
   background: #ff2a3b;
-  box-shadow: 0 0 8px #ff2a3b;
-  animation: beaconPulse 1.4s infinite;
+  animation: none;
 }
 
 .spotlight-frame-counter {
@@ -2628,8 +2595,8 @@ html.dracula-skip-intro .intro-overlay {
 
 .gallery-theatre-card:hover {
   border-color: var(--drac-gold);
-  transform: translateY(-5px);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.95), 0 0 24px rgba(197, 160, 89, 0.28);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.78);
   z-index: 2;
 }
 
@@ -2638,13 +2605,13 @@ html.dracula-skip-intro .intro-overlay {
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
-  filter: contrast(1.04) brightness(0.96);
+  transition: transform 0.35s var(--ease-ui), filter 0.25s var(--ease-ui);
+  filter: contrast(1.02) brightness(0.97);
 }
 
 .gallery-theatre-card:hover img {
-  transform: scale(1.08);
-  filter: contrast(1.08) brightness(1.02);
+  transform: scale(1.02);
+  filter: contrast(1.05) brightness(1.01);
 }
 
 .gallery-theatre-card .gallery-card-hover-cue {
@@ -2815,27 +2782,25 @@ html.dracula-skip-intro .intro-overlay {
 .join-banner-crest {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 1px;
   color: var(--drac-gold-bright);
-  padding: 6px 18px;
-  background: rgba(18, 9, 16, 0.85);
-  border: 1px solid var(--drac-gold);
-  border-radius: 20px;
-  margin-bottom: 22px;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.8);
+  padding: 6px 16px;
+  background: rgba(18, 9, 16, 0.88);
+  border: 1px solid var(--drac-line-gold);
+  border-radius: 4px;
+  margin-bottom: 20px;
 }
 
 .join-banner h2 {
   font-family: var(--font-cinzel);
-  font-size: clamp(30px, 4.8vw, 54px);
+  font-size: clamp(28px, 4.2vw, 46px);
   color: var(--drac-text-primary);
   margin-bottom: 16px;
-  letter-spacing: 1px;
-  font-weight: 800;
+  letter-spacing: 0.2px;
+  font-weight: 600;
   line-height: 1.15;
 }
 
@@ -2941,12 +2906,11 @@ html.dracula-skip-intro .intro-overlay {
 }
 
 .live-beacon-pulse {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: #34d399;
-  box-shadow: 0 0 10px #34d399;
-  animation: beaconGlow 1.8s infinite;
+  background: #4cc38a;
+  animation: none;
 }
 
 @keyframes beaconGlow {
@@ -2974,10 +2938,9 @@ html.dracula-skip-intro .intro-overlay {
   margin-bottom: 48px;
   border-bottom: 1px solid var(--drac-line);
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 2px;
+  font-size: 12px;
+  letter-spacing: 0.6px;
   color: var(--drac-gold);
-  text-transform: uppercase;
   background: rgba(14, 6, 12, 0.6);
   border-radius: 4px;
   display: flex;
@@ -3066,8 +3029,7 @@ html.dracula-skip-intro .intro-overlay {
   color: #fff;
   border-color: var(--drac-crimson-vivid);
   background: var(--drac-crimson-vivid);
-  transform: translateY(-3px) scale(1.08);
-  box-shadow: 0 6px 20px rgba(217, 31, 43, 0.55);
+  transform: translateY(-2px);
 }
 
 .footer-col {
@@ -3321,10 +3283,10 @@ html.dracula-skip-intro .intro-overlay {
 
 .page-hero h1 {
   font-family: var(--font-cinzel);
-  font-size: clamp(32px, 4.5vw, 52px);
+  font-size: clamp(30px, 4.2vw, 48px);
   color: var(--drac-text-primary);
   margin-bottom: 16px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .page-hero h1 span {
@@ -3498,9 +3460,9 @@ html.dracula-skip-intro .intro-overlay {
 }
 
 .playbill-card:hover {
-  transform: translateY(-5px) scale(1.015);
+  transform: translateY(-2px);
   border-color: var(--drac-crimson);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.85), 0 0 22px rgba(217, 31, 43, 0.22);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.7);
 }
 
 .playbill-card-header {
@@ -3569,7 +3531,8 @@ html.dracula-skip-intro .intro-overlay {
 
 .next-show-countdown .cd-sec span {
   color: #ff4d5d;
-  animation: cdSecPulse 1s ease-in-out infinite;
+  font-variant-numeric: tabular-nums;
+  animation: none;
 }
 
 @keyframes cdSecPulse {
@@ -3801,46 +3764,18 @@ html.dracula-skip-intro .intro-overlay {
    THEATRICAL SCROLL REVEAL ENGINE
    Dramatic curtain-rise easing with hardware acceleration
    ======================================================== */
-.theatre-reveal {
-  opacity: 0;
-  transform: translateY(32px);
-  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-.theatre-reveal.is-visible {
-  opacity: 1 !important;
-  transform: translateY(0) !important;
-}
-
-/* Stagger reveals for children - Never hide gallery cards or elements past 6 */
+.theatre-reveal,
 .theatre-reveal-stagger > *:not(.gallery-theatre-card) {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 1;
+  transform: none;
+  transition: none;
 }
 
+.theatre-reveal.is-visible,
 .theatre-reveal-stagger.is-visible > * {
-  opacity: 1 !important;
-  transform: translateY(0) !important;
+  opacity: 1;
+  transform: none;
 }
-
-.theatre-reveal-stagger.is-visible > *:nth-child(1) { transition-delay: 0.04s; }
-.theatre-reveal-stagger.is-visible > *:nth-child(2) { transition-delay: 0.08s; }
-.theatre-reveal-stagger.is-visible > *:nth-child(3) { transition-delay: 0.12s; }
-.theatre-reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 0.16s; }
-.theatre-reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 0.20s; }
-.theatre-reveal-stagger.is-visible > *:nth-child(6) { transition-delay: 0.24s; }
-.theatre-reveal-stagger.is-visible > *:nth-child(7) { transition-delay: 0.28s; }
-.theatre-reveal-stagger.is-visible > *:nth-child(8) { transition-delay: 0.32s; }
-.theatre-reveal-stagger.is-visible > *:nth-child(9) { transition-delay: 0.36s; }
-.theatre-reveal-stagger.is-visible > *:nth-child(10) { transition-delay: 0.40s; }
-.theatre-reveal-stagger.is-visible > *:nth-child(11) { transition-delay: 0.44s; }
-.theatre-reveal-stagger.is-visible > *:nth-child(12) { transition-delay: 0.48s; }
-.theatre-reveal-stagger.is-visible > *:nth-child(13) { transition-delay: 0.52s; }
-.theatre-reveal-stagger.is-visible > *:nth-child(14) { transition-delay: 0.56s; }
-.theatre-reveal-stagger.is-visible > *:nth-child(15) { transition-delay: 0.60s; }
-.theatre-reveal-stagger.is-visible > *:nth-child(16) { transition-delay: 0.64s; }
 
 @media (prefers-reduced-motion: reduce) {
   .theatre-reveal, .theatre-reveal-stagger > * {
@@ -3889,8 +3824,7 @@ html.dracula-skip-intro .intro-overlay {
   background: var(--drac-crimson);
   color: #fff;
   border-color: var(--drac-crimson-vivid);
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 14px 34px rgba(217, 31, 43, 0.45);
+  transform: translateY(-2px);
 }
 
 .stage-cue-btn .cue-arrow {
@@ -4154,7 +4088,6 @@ html.dracula-skip-intro .intro-overlay {
   background: var(--drac-crimson-vivid);
   border-color: var(--drac-crimson-vivid);
   color: #fff;
-  transform: rotate(90deg) scale(1.1);
 }
 
 /* Notice / Toast */
@@ -4190,13 +4123,17 @@ html.dracula-skip-intro .intro-overlay {
    ======================================================== */
 @media (max-width: 1200px) {
   .topbar {
-    padding: 14px 28px;
+    padding: 14px 20px;
   }
   .nav {
-    gap: 16px;
+    gap: 12px;
   }
   .nav a {
-    font-size: 13px;
+    font-size: 12.5px;
+  }
+  .brand span small {
+    font-size: 8.5px;
+    letter-spacing: 0.8px;
   }
   .nav a.join-pill {
     padding: 8px 14px;
@@ -4249,9 +4186,23 @@ html.dracula-skip-intro .intro-overlay {
     letter-spacing: 1.5px;
   }
   .menu {
-    display: block;
-    font-size: 26px;
-    padding: 4px 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 22px;
+    padding: 6px 10px;
+    border: 1px solid var(--drac-line-gold);
+    border-radius: 4px;
+    line-height: 1;
+  }
+  .brand {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .brand span,
+  .brand span small {
+    white-space: normal;
   }
   /* Mobile Sliding Nav Drawer (Clean on all tablets & mobile) */
   .nav {
@@ -4401,7 +4352,7 @@ html.dracula-skip-intro .intro-overlay {
 @media (max-width: 768px) {
   .site-wrapper {
     width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   .topbar {
     padding: 12px 16px;
@@ -4415,7 +4366,11 @@ html.dracula-skip-intro .intro-overlay {
   }
   .brand span small {
     font-size: 8px;
-    letter-spacing: 1.5px;
+    letter-spacing: 0.8px;
+  }
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
   }
   /* Mobile Hero Adjustments */
   .hero {
@@ -4423,12 +4378,23 @@ html.dracula-skip-intro .intro-overlay {
     padding: 16px 0 28px;
   }
   .hero-copy {
+    width: 100%;
+    min-width: 0;
     padding: 32px 18px 40px;
   }
   .hero-eyebrow {
     font-size: 10.5px;
-    letter-spacing: 2px;
-    padding: 5px 12px;
+    letter-spacing: 0.6px;
+    padding: 5px 10px;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  .featured-prod-content,
+  .prod-card-body,
+  .team-person-details,
+  .royal-stageportal-card,
+  .royal-about-editorial {
+    min-width: 0;
   }
   .hero h1 {
     font-size: clamp(28px, 7.5vw, 38px);
@@ -4452,6 +4418,26 @@ html.dracula-skip-intro .intro-overlay {
   }
   .hero-actions .btn {
     width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+  .hero-media-links {
+    gap: 10px 18px;
+    margin-top: 14px;
+  }
+  .hero-media-link {
+    min-height: 36px;
+    font-size: 12px;
+  }
+  .hero-backdrop {
+    background-position: 65% center;
+  }
+  .events-filter-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .events-filter-pill {
+    flex: 1 1 auto;
     justify-content: center;
     text-align: center;
   }
@@ -4769,8 +4755,8 @@ html.dracula-skip-intro .intro-overlay {
     font-size: 15px;
   }
   .brand span small {
-    font-size: 8px;
-    letter-spacing: 1px;
+    font-size: 8.5px;
+    letter-spacing: 0.8px;
   }
   .hero-copy {
     padding: 22px 14px 32px;
@@ -4843,7 +4829,7 @@ html.dracula-skip-intro .intro-overlay {
   .meta-num {
     font-size: 20px;
   }
-    /* Maximum Screen Real Estate on Compact Phones (<= 480px) */
+    /* Balanced Screen Spacing on Compact Phones (<= 480px) */
   .portfolio-section,
   .team-section,
   .gallery-section,
@@ -4852,13 +4838,13 @@ html.dracula-skip-intro .intro-overlay {
   .royal-about-showcase,
   .subpage-container {
     margin-top: 0 !important;
-    padding: 24px 10px 26px !important;
+    padding: 28px 14px 30px !important;
   }
   .hero-copy {
-    padding: 18px 10px 22px !important;
+    padding: 24px 16px 28px !important;
   }
   .section-head {
-    margin-bottom: 14px !important;
+    margin-bottom: 16px !important;
     gap: 8px !important;
   }
   .team-executive-grid {
@@ -4866,13 +4852,13 @@ html.dracula-skip-intro .intro-overlay {
     margin-top: 14px !important;
   }
   .team-person-details {
-    padding: 14px 10px !important;
+    padding: 16px 14px !important;
   }
   .footer {
-    padding: 28px 10px 20px !important;
+    padding: 32px 14px 22px !important;
   }
   .page-hero {
-    padding: 24px 10px !important;
+    padding: 28px 16px !important;
   }
   .page-hero h1 {
     font-size: 24px;
@@ -4963,16 +4949,7 @@ html.dracula-skip-intro .intro-overlay {
 }
 
 .team-explore-banner::before {
-  content: 'DRACULA';
-  position: absolute;
-  right: -20px;
-  bottom: -25px;
-  font-family: var(--font-cinzel);
-  font-size: 80px;
-  font-weight: 900;
-  color: rgba(229, 185, 105, 0.03);
-  letter-spacing: 6px;
-  pointer-events: none;
+  display: none !important;
 }
 
 .team-explore-content {
@@ -5086,38 +5063,18 @@ html.dracula-skip-intro .intro-overlay {
 .alumni-preview-section {
   margin-top: 40px;
   background: linear-gradient(135deg, rgba(38, 10, 20, 0.96) 0%, rgba(16, 5, 11, 0.98) 100%);
-  border: 1px solid rgba(217, 31, 43, 0.45);
+  border: 1px solid rgba(217, 31, 43, 0.35);
   border-top: 3px solid var(--drac-crimson-vivid);
   border-radius: 6px;
   padding: clamp(20px, 3.5vw, 32px) clamp(16px, 3vw, 28px);
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.8), 0 0 22px rgba(217, 31, 43, 0.2);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
   position: relative;
   overflow: hidden;
-  animation: crimsonBorderBreathe 4.5s ease-in-out infinite;
-}
-
-@keyframes crimsonBorderBreathe {
-  0%, 100% {
-    border-color: rgba(217, 31, 43, 0.45);
-    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.8), 0 0 20px rgba(217, 31, 43, 0.18);
-  }
-  50% {
-    border-color: rgba(255, 65, 80, 0.75);
-    box-shadow: 0 18px 52px rgba(0, 0, 0, 0.9), 0 0 35px rgba(217, 31, 43, 0.38);
-  }
+  animation: none;
 }
 
 .alumni-preview-section::before {
-  content: 'ALUMNI';
-  position: absolute;
-  right: -20px;
-  top: -15px;
-  font-family: var(--font-cinzel);
-  font-size: 80px;
-  font-weight: 900;
-  color: rgba(217, 31, 43, 0.05);
-  letter-spacing: 6px;
-  pointer-events: none;
+  display: none !important;
 }
 
 .alumni-preview-header {
@@ -5133,44 +5090,34 @@ html.dracula-skip-intro .intro-overlay {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(217, 31, 43, 0.16);
-  border: 1px solid rgba(217, 31, 43, 0.55);
-  color: #ff4d5d;
+  background: rgba(217, 31, 43, 0.14);
+  border: 1px solid rgba(217, 31, 43, 0.45);
+  color: #ff6b78;
   font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1.5px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
   padding: 5px 12px;
-  border-radius: 20px;
+  border-radius: 4px;
   margin-bottom: 8px;
-  animation: badgeGlowPulse 3s ease-in-out infinite;
-}
-
-@keyframes badgeGlowPulse {
-  0%, 100% {
-    box-shadow: 0 0 4px rgba(217, 31, 43, 0.25);
-    border-color: rgba(217, 31, 43, 0.55);
-  }
-  50% {
-    box-shadow: 0 0 12px rgba(255, 77, 93, 0.55);
-    border-color: rgba(255, 77, 93, 0.85);
-  }
+  animation: none;
 }
 
 .alumni-preview-title {
   font-family: var(--font-cinzel);
   font-size: clamp(22px, 2.5vw, 30px);
   color: #fff;
+  font-weight: 600;
   line-height: 1.25;
   margin-bottom: 6px;
 }
 
 .shine-crimson {
-  background: linear-gradient(135deg, #ff4d5d 0%, #d91f2b 50%, #ff808d 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--drac-crimson-vivid) !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  filter: none !important;
   display: inline-block;
-  filter: drop-shadow(0 0 16px rgba(217, 31, 43, 0.6));
 }
 
 .alumni-preview-lead {
@@ -5257,37 +5204,14 @@ html.dracula-skip-intro .intro-overlay {
   position: relative;
 }
 
-/* Light shimmer sweep reflection */
 .alumni-scroll-card::after {
-  content: '';
-  position: absolute;
-  top: -60%;
-  left: -80%;
-  width: 50%;
-  height: 220%;
-  background: linear-gradient(
-    60deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.08) 50%,
-    rgba(255, 60, 75, 0.2) 70%,
-    transparent 100%
-  );
-  transform: rotate(25deg);
-  pointer-events: none;
-  transition: transform 0.75s ease, opacity 0.4s ease;
-  opacity: 0;
-}
-
-.alumni-scroll-card:hover::after,
-.alumni-scroll-card:focus::after {
-  transform: rotate(25deg) translate(320%, 0);
-  opacity: 1;
+  display: none !important;
 }
 
 .alumni-scroll-card:hover {
-  transform: translateY(-6px) scale(1.02);
+  transform: translateY(-2px);
   border-color: var(--drac-crimson-vivid);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.85), 0 0 22px rgba(217, 31, 43, 0.4);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.7);
 }
 
 .alumni-scroll-card:active {
@@ -5321,20 +5245,18 @@ html.dracula-skip-intro .intro-overlay {
 
 .alumni-scroll-badge {
   position: absolute;
-  top: 8px;
+  bottom: 8px;
   left: 8px;
-  background: rgba(217, 31, 43, 0.9);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: #fff;
+  top: auto;
+  background: rgba(14, 6, 10, 0.88);
+  color: #f5ede4;
   font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 700;
+  font-size: 10px;
+  font-weight: 500;
   padding: 3px 8px;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  letter-spacing: 0.3px;
 }
 
 .alumni-scroll-badge.gold-badge {
@@ -5436,12 +5358,12 @@ html.dracula-skip-intro .intro-overlay {
   background: var(--drac-crimson) !important;
   border-color: var(--drac-crimson-vivid) !important;
   color: #fff !important;
-  font-weight: 600;
-  box-shadow: 0 8px 24px rgba(217, 31, 43, 0.45);
-  transition: all 0.35s ease;
+  font-weight: 500;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: var(--transition-smooth);
   position: relative;
   overflow: hidden;
-  animation: crimsonBtnPulse 3.5s ease-in-out infinite;
+  animation: none;
 }
 
 @keyframes crimsonBtnPulse {
@@ -5689,18 +5611,17 @@ html.dracula-skip-intro .intro-overlay {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(14, 8, 12, 0.7);
+  background: rgba(14, 8, 12, 0.8);
   border: 1px solid rgba(229, 185, 105, 0.35);
   padding: 5px 14px;
-  border-radius: 20px;
+  border-radius: 4px;
   font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 1.5px;
+  font-size: 10.5px;
+  letter-spacing: 0.8px;
   color: var(--drac-gold-bright);
-  text-transform: uppercase;
   margin-top: 8px;
   margin-bottom: 6px;
-  animation: pulseBgmGlow 2.5s infinite ease-in-out;
+  animation: none;
 }
 
 @keyframes pulseBgmGlow {

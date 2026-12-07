@@ -1,4 +1,4 @@
-﻿/* ========================================================
+/* ========================================================
    DRACULA — Dramatic & Cultural Association (SRMCEM)
    THEATRICAL WEB ENGINE & INTERACTIONS
    Aesthetics: Classical Proscenium Theatre • Pure Photography
@@ -352,11 +352,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const trailerScenes = [
-    { text: 'WHEN THE PROSCENIUM LIGHTS DIM... TRUTH SPEAKS.' },
-    { text: '20+ YEARS OF RAW STAGE REBELLION & ARTISTIC DISCIPLINE' },
-    { text: 'NUKKAD NATAK • PROSCENIUM PLAYS • MONOACTS • LIVE DHOLAK' },
-    { text: '5× ABHIVYAKTI CHAMPIONS — UNDISPUTED DRAMATIC FORCE' },
-    { text: 'WHERE STORIES COME ALIVE — WELCOME TO DRACULA' }
+    { text: 'When the stage lights dim, the story takes over.' },
+    { text: 'Student theatre at SRMCEM Lucknow since 2003' },
+    { text: 'Stage Plays • Nukkad Natak • Monoacts • Cultural Acts' },
+    { text: '5x Abhivyakti Champions — SRMCEM Dramatic Society' },
+    { text: 'Where Stories Come Alive — DRACULA, SRMCEM' }
   ];
 
   let sceneIdx = 0;
@@ -417,13 +417,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const navSoundBtn = document.getElementById('navSoundBtn');
 
   function updateSoundUI() {
+    const iconOn = '<svg class="ui-icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+    const iconOff = '<svg class="ui-icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
     const barsHTML = '<span class="sound-bars"><i class="bar"></i><i class="bar"></i><i class="bar"></i></span>';
     if (soundToggleBtn) {
-      soundToggleBtn.innerHTML = isSoundEnabled ? `🔊 Sound: ON ${barsHTML}` : '🔈 Sound: OFF';
+      soundToggleBtn.innerHTML = isSoundEnabled ? `${iconOn} <span>Sound: ON</span> ${barsHTML}` : `${iconOff} <span>Sound: OFF</span>`;
       soundToggleBtn.classList.toggle('sound-active', isSoundEnabled);
     }
     if (navSoundBtn) {
-      navSoundBtn.innerHTML = isSoundEnabled ? `🔊 Sound: ON ${barsHTML}` : '🔈 Sound: OFF';
+      navSoundBtn.innerHTML = isSoundEnabled ? `${iconOn} <span>Sound: ON</span> ${barsHTML}` : `${iconOff} <span>Sound: OFF</span>`;
       navSoundBtn.classList.toggle('sound-active', isSoundEnabled);
     }
   }
@@ -667,20 +669,20 @@ document.addEventListener('DOMContentLoaded', () => {
       desc: "A memorable scene from our theatrical presentation of Sita Swayamvar."
     },
     {
-      title: "Beyond the Stage — Unforgettable Moments",
-      desc: "A collection of memories, experiences, and moments that define DRACULA."
+      title: "Beyond the Stage",
+      desc: "Rehearsal breaks, travel, and behind-the-scenes moments with the troupe."
     },
     {
       title: "DRACULA Alumni — IIT Kanpur",
-      desc: "Our alumni representing DRACULA at IIT Kanpur through Nukkad Natak."
+      desc: "Senior members representing DRACULA at IIT Kanpur for Nukkad Natak."
     },
     {
-      title: "Yamraj Ki Adalat — The Cast",
-      desc: "The cast behind one of DRACULA's memorable stage productions."
+      title: "Yamraj Ki Adalat — Full Cast",
+      desc: "The stage cast and crew behind Yamraj Ki Adalat at Abhivyakti."
     },
     {
-      title: "The DRACULA Family",
-      desc: "A photograph capturing the unity, energy, and spirit of Team DRACULA."
+      title: "The DRACULA Ensemble",
+      desc: "Team members gathered between festival performances."
     },
     {
       title: "IIT Kanpur — DRACULA Nukkad Team",
@@ -789,7 +791,7 @@ document.addEventListener('DOMContentLoaded', () => {
       };
       lightboxCaption.innerHTML = `
         <div class="lightbox-caption-pill">
-          <span class="lightbox-counter">[ STILL ${currentNum} / ${totalNum} ]</span>
+          <span class="lightbox-counter">Still ${currentNum} / ${totalNum}</span>
           <span class="lightbox-society">${still.title}</span>
           <span class="lightbox-cue">${still.desc}</span>
         </div>
@@ -971,7 +973,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Update counter and authentic title & subtitle
       if (spotlightFrameCounter) {
-        spotlightFrameCounter.textContent = `STILL ${String(spotlightIndex + 1).padStart(2, '0')} / ${String(galleryPhotos.length).padStart(2, '0')}`;
+        spotlightFrameCounter.textContent = `Still ${String(spotlightIndex + 1).padStart(2, '0')} / ${String(galleryPhotos.length).padStart(2, '0')}`;
       }
       const still = GALLERY_STILLS[spotlightIndex] || {
         title: "DRACULA Theatrical Archive",
@@ -1122,59 +1124,59 @@ document.addEventListener('DOMContentLoaded', () => {
   const productionsData = {
     'yamraj': {
       title: 'Yamraj Ki Adalat',
-      category: 'Stage Play • Proscenium Production',
-      synopsis: 'A satirical proscenium courtroom drama challenging mortal vanity, societal hypocrisy, and justice in the celestial court of Yamraj.',
-      director: 'Writer: Saurabh Mishra | Performer: Sankalp Shrivastava (Yamraj)',
+      category: 'Stage Play • Flagship Production',
+      synopsis: 'Satirical courtroom stage play set in Yamraj\'s court putting everyday excuses and hypocrisy on trial.',
+      director: 'Writer: Saurabh Mishra | Lead: Sankalp Shrivastava (Yamraj)',
       cast: 'Sankalp Shrivastava & DRACULA Stage Cast',
-      awards: '🏆 Best Presentation Award — Abhivyakti 2K26'
+      awards: 'Best Presentation Award — Abhivyakti 2K26'
     },
     'samaj': {
       title: 'Samaj (समाज)',
       category: 'Nukkad Natak • Street Theatre',
-      synopsis: 'A powerful street theatre production highlighting the language divide in India, questioning linguistic discrimination and the barriers created by language. Through sharp satire, impactful dialogues, and a powerful chorus, the act delivers a message of unity in diversity.',
+      synopsis: 'A street play on the language divide across India, questioning linguistic prejudice through sharp dialogue and ensemble chorus.',
       director: 'Writer: Prabuddha Singh | Directors: Prabuddha Singh & Anshit Giri',
       cast: 'DRACULA Street Play Ensemble',
-      awards: '★ Flagship Campus Street Theatre Campaign'
+      awards: 'Campus & Inter-College Street Play'
     },
     'trp': {
       title: 'TRP Ka Circus',
       category: 'Nukkad Natak • Street Play',
-      synopsis: 'A hard-hitting street theatre production exposing the reality of sensationalism, paid news, and the culture of TRP-driven media. Through satire, sharp dialogues, and powerful performances, the act questions the credibility of modern journalism and highlights the influence of बिकाऊ मीडिया.',
+      synopsis: 'A street satire on sensational television news, paid coverage, and how headlines turn real crises into a circus for TRP ratings.',
       director: 'Writer: Aditya Singh | Directors: Aditya Singh & Prabuddha Singh',
-      cast: 'DRACULA Street Natak Circle',
-      awards: '🏆 Finalist at IIT Roorkee'
+      cast: 'DRACULA Nukkad Natak Circle',
+      awards: 'Finalist — IIT Roorkee'
     },
     'girdhar': {
       title: 'Main Toh Girdhar Ki (मैं तो गिरधर की)',
       category: 'Stage Play • Classical Drama',
-      synopsis: 'A soulful theatrical portrayal of Meera Bai\'s unconditional love and unwavering devotion towards Lord Krishna. The play captures her spiritual journey, deep faith, and the power of divine love that transcends worldly boundaries.',
+      synopsis: 'A classical stage play following Meera Bai\'s devotion to Krishna, built around traditional dialogue and dramatic restraint.',
       director: 'Writer: Honey Singh | Directors: Anshika Agarwal & Honey Singh',
-      cast: 'Proscenium Cast Ensemble',
-      awards: '★ Classical Stage Showcase'
+      cast: 'DRACULA Stage Ensemble',
+      awards: 'Classical Stage Showcase'
     },
     'sita': {
       title: 'Sita Swayamvar (सीता स्वयंवर)',
       category: 'Stage Play • Mythological Drama',
-      synopsis: 'Recreating the court of Mithila, the breaking of the divine Shiva Dhanush by Lord Rama, and classical theatrical dialogue delivery.',
+      synopsis: 'A traditional stage retelling of King Janak\'s court in Mithila and the breaking of the Shiva Dhanush by Ram.',
       director: 'DRACULA Production Wing',
-      cast: 'Full Mythological Ensemble',
-      awards: '★ Grand Classical Production'
+      cast: 'Full Ensemble Cast',
+      awards: 'Mythological Stage Production'
     },
     'alone': {
       title: 'Alone Spotlight',
       category: 'Monoact • Solo Showcase',
-      synopsis: 'An annual monoact showcase featuring powerful solo performances by DRACULA artists. Each act brings a unique story, emotion, and perspective to the spotlight, celebrating the art of solo storytelling and individual expression.',
+      synopsis: 'An annual solo showcase where one actor holds the entire stage alone — carrying character shifts, monologues, and pacing.',
       director: 'DRACULA Solo Wing',
       cast: 'Solo Dramatic Artists',
-      awards: '★ Annual Solo Showcase'
+      awards: 'Annual Solo Showcase'
     },
     'mahabharat': {
       title: 'Mahabharat (महाभारत)',
-      category: 'Stage Production • Epic Drama',
-      synopsis: 'A multi-act proscenium production staging the philosophical conflict of Dharma, duty, and destiny on the Kurukshetra battlefield.',
+      category: 'Stage Play • Epic Drama',
+      synopsis: 'A multi-act stage play exploring duty, pride, and moral conflict on the Kurukshetra battlefield.',
       director: 'DRACULA Stage Council',
-      cast: 'Full Proscenium Ensemble & Crew',
-      awards: '★ Grand Annual Production'
+      cast: 'Full Ensemble & Stage Crew',
+      awards: 'Annual Stage Production'
     }
   };
 
@@ -1335,7 +1337,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  init3DCardTiltEngine();
+  // 3D card tilt disabled for steady, grounded card hover states
 
   // ----------------------------------------------------
   // 15. GRAND PROSCENIUM DUAL VOLUMETRIC SPOTLIGHTS & STAGE HAZE ENGINE
@@ -1486,37 +1488,39 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let time = 0;
 
-    // Renders Dual Volumetric Sweeping Spotlights
     function renderSpotlights(context, w, h) {
       context.save();
       context.globalCompositeOperation = 'screen';
 
-      // Source positions of stage spotlights at proscenium ceiling
-      const spotLeftX = w * 0.12;
-      const spotLeftY = -40;
-      const spotRightX = w * 0.88;
-      const spotRightY = -40;
+      const isMobile = w < 768;
+      // Dual stage torch sources from upper proscenium corners
+      const spotLeftX = isMobile ? w * 0.08 : w * 0.14;
+      const spotLeftY = -30;
+      const spotRightX = isMobile ? w * 0.92 : w * 0.86;
+      const spotRightY = -30;
 
-      // Base sweep targets
-      let targetLeftX = w * 0.42 + Math.sin(time * 0.0012) * (w * 0.22);
-      let targetLeftY = h * 0.85 + Math.cos(time * 0.0016) * 40;
+      // Smooth responsive sweep across hero stage
+      let targetLeftX = w * 0.44 + Math.sin(time * 0.0010) * (w * (isMobile ? 0.14 : 0.18));
+      let targetLeftY = h * 0.88 + Math.cos(time * 0.0013) * 32;
 
-      let targetRightX = w * 0.58 - Math.cos(time * 0.0014) * (w * 0.22);
-      let targetRightY = h * 0.85 + Math.sin(time * 0.0015) * 40;
+      let targetRightX = w * 0.56 - Math.cos(time * 0.0011) * (w * (isMobile ? 0.14 : 0.18));
+      let targetRightY = h * 0.88 + Math.sin(time * 0.0012) * 32;
 
-      // Interactive mouse attraction
-      if (heroMouseX !== null && heroMouseY !== null) {
-        targetLeftX = targetLeftX * 0.65 + heroMouseX * 0.35;
-        targetLeftY = targetLeftY * 0.65 + heroMouseY * 0.35;
-        targetRightX = targetRightX * 0.65 + heroMouseX * 0.35;
-        targetRightY = targetRightY * 0.65 + heroMouseY * 0.35;
+      // Subtle pointer attraction on desktop
+      if (!isMobile && heroMouseX !== null && heroMouseY !== null) {
+        targetLeftX = targetLeftX * 0.72 + heroMouseX * 0.28;
+        targetLeftY = targetLeftY * 0.72 + heroMouseY * 0.28;
+        targetRightX = targetRightX * 0.72 + heroMouseX * 0.28;
+        targetRightY = targetRightY * 0.72 + heroMouseY * 0.28;
       }
 
-      // 1. Warm Golden Amber Proscenium Spotlight
-      drawConicalBeam(context, spotLeftX, spotLeftY, targetLeftX, targetLeftY, 140, 'rgba(235, 190, 95, 0.13)', 'rgba(235, 190, 95, 0)');
+      const beamSpread = isMobile ? Math.max(70, w * 0.22) : Math.max(130, w * 0.11);
 
-      // 2. Deep Dramatic Crimson Theatrical Spotlight
-      drawConicalBeam(context, spotRightX, spotRightY, targetRightX, targetRightY, 140, 'rgba(215, 25, 45, 0.11)', 'rgba(215, 25, 45, 0)');
+      // 1. Warm Golden Amber Proscenium Torch Beam
+      drawConicalBeam(context, spotLeftX, spotLeftY, targetLeftX, targetLeftY, beamSpread, 'rgba(235, 190, 95, 0.17)', 'rgba(235, 190, 95, 0)');
+
+      // 2. Deep Dramatic Crimson Theatrical Torch Beam
+      drawConicalBeam(context, spotRightX, spotRightY, targetRightX, targetRightY, beamSpread, 'rgba(220, 32, 48, 0.15)', 'rgba(220, 32, 48, 0)');
 
       context.restore();
     }
@@ -1557,19 +1561,13 @@ document.addEventListener('DOMContentLoaded', () => {
       time += 16;
       ctx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
 
-      // 1. Draw volumetric theatrical spotlights
+      // 1. Draw dual volumetric stage torch spotlights
       renderSpotlights(ctx, heroCanvas.width, heroCanvas.height);
 
-      // 2. Draw drifting rolling stage smoke/fog
+      // 2. Draw subtle stage haze
       smokePuffs.forEach(puff => {
         puff.update();
         puff.draw(ctx);
-      });
-
-      // 3. Draw golden embers rising through the light beams
-      heroParticles.forEach(p => {
-        p.update();
-        p.draw(ctx);
       });
 
       heroAnimFrame = requestAnimationFrame(render);
@@ -1679,7 +1677,7 @@ document.addEventListener('DOMContentLoaded', () => {
       alumniTrack.scrollBy({ left: 220, behavior: 'smooth' });
     });
   }
-  initNumberCounters();
+  // Static tabular figures rendered directly without artificial 0-to-year counting animation
 
   // 18. EVENTS PAGE DYNAMIC COUNTDOWN & CATEGORY FILTERING
   function initEventsPageDynamics() {

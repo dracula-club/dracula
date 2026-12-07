@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 
-  <link rel="stylesheet" href="style.css?v=20261102q">
+  <link rel="stylesheet" href="style.css?v=20261207c">
 </head>
 <body>
 
@@ -48,7 +48,7 @@
     <canvas id="trailerEmberCanvas"></canvas>
     <div class="intro-curtain left"></div>
     <div class="intro-curtain right"></div>
-    <button class="trailer-sound-toggle" id="soundToggleBtn" aria-label="Toggle Sound">🔊 Sound: ON</button>
+    <button class="trailer-sound-toggle" id="soundToggleBtn" aria-label="Toggle Sound"><svg class="ui-icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> <span>Sound: ON</span></button>
     <div class="intro-center">
       <div class="intro-presents">&bull; SRMCEM &bull; DRAMATIC AND CULTURAL ASSOCIATION PRESENTS &bull;</div>
       <h1 class="intro-title">DR<span>A</span>CULA</h1>
@@ -76,7 +76,7 @@
         <a href="team.html">Team</a>
         <a href="gallery.html">Gallery</a>
         <a href="events.html">Events</a>
-        <button class="topbar-sound-btn" id="navSoundBtn" aria-label="Toggle Sound">🔊 Sound: ON</button>
+        <button class="topbar-sound-btn" id="navSoundBtn" aria-label="Toggle Sound"><svg class="ui-icon" viewBox="0 0 24 24" style="width:14px;height:14px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> <span>Sound: ON</span></button>
         <a class="join-pill" href="https://docs.google.com/forms/d/e/1FAIpQLScNVNNVYDhJS2Orz6kTbKbEXBGYG7ORQNZbVJI6dVX08TQCDQ/viewform" target="_blank" rel="noopener">Join DRACULA ↗</a>
         <a class="replay-btn replay-intro-btn" href="index.html?replay=1" title="Replay Trailer" data-replay-teaser>↺ Teaser</a>
       </nav>
@@ -93,7 +93,7 @@
         <span class="eyebrow">Dramatic &amp; Cultural Association &bull; SRMCEM</span>
         <h1>A Legacy of Expression <span>Since 2003</span></h1>
         <p class="lead">
-          Established in 2003 at Shri Ramswaroop Memorial College of Engineering &amp; Management (SRMCEM), DRACULA has provided a defining platform for students to explore the dramatic arts, discover their voice, and participate in authentic cultural expression.
+          Founded in 2003 at SRMCEM Lucknow, DRACULA brings together student actors, writers, directors, and stage crew.
         </p>
       </section>
 
@@ -106,10 +106,10 @@
               Creativity With <span style="color:var(--drac-crimson-vivid);">Meaningful Storytelling</span>
             </h2>
             <p style="font-size:14px; color:var(--drac-text-secondary); line-height:1.85; margin-bottom:16px;">
-              As the <strong>Dramatic and Cultural Association</strong> of SRMCEM, the society embraces diverse theatrical forms, including classical proscenium stage plays, monoacts, intense monologues, and high-energy <strong>नुक्कड़ नाटक (Street Theatre)</strong>.
+              As SRMCEM&rsquo;s dramatic society, DRACULA performs stage plays, solo monoacts, and open-circle <strong>नुक्कड़ नाटक</strong> written and directed by students.
             </p>
             <p style="font-size:14px; color:var(--drac-text-secondary); line-height:1.85; margin-bottom:16px;">
-              Our work combines raw creative vision with purposeful social commentary. Whether commanding an auditorium under focused proscenium lighting or gathering hundreds in an open campus courtyard circle through street theatre, we aim to create experiences that resonate deeply beyond the performance itself.
+              Every production grows through campus practice sessions with writers, actors, directors, and stage crew.
             </p>
             <div style="border-left:3px solid var(--drac-crimson); padding:14px 20px; margin:24px 0; font-family:var(--font-cinzel); font-style:italic; color:var(--drac-text-primary); font-size:15px; background:var(--drac-crimson-subtle); border-radius:2px;">
               &ldquo;We don't just tell stories. We make them come alive.&rdquo;
@@ -121,7 +121,7 @@
             <div style="position:absolute; inset:0; background:linear-gradient(0deg, rgba(7,5,9,0.95) 0%, transparent 60%); display:flex; align-items:flex-end; padding:clamp(16px, 3vw, 28px);">
               <div>
                 <span class="eyebrow" style="font-size:10px; color:var(--drac-gold);">ESTABLISHED 2003 &bull; SRMCEM</span>
-                <h4 style="font-family:var(--font-cinzel); color:#fff; font-size:clamp(17px, 2.5vw, 20px);">23+ Years of Theatrical Excellence</h4>
+                <h4 style="font-family:var(--font-cinzel); color:#fff; font-size:clamp(17px, 2.5vw, 20px);">Student Theatre Since 2003</h4>
               </div>
             </div>
           </div>
@@ -142,45 +142,35 @@
           <div class="theatre-reveal-stagger" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap:24px; margin-top:28px;">
             <!-- Vision Card -->
             <div style="background:#110c15; border:1px solid var(--drac-line); border-top:3px solid var(--drac-gold); padding:36px 30px; border-radius:4px;">
-              <div style="font-size:28px; margin-bottom:14px;">👁️</div>
-              <span class="eyebrow" style="color:var(--drac-gold);">THE FUTURE WE ENVISION</span>
+              <div style="margin-bottom:14px;"><svg class="ui-icon" viewBox="0 0 24 24" style="width:22px;height:22px;color:var(--drac-gold);"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></div>
+              <span class="eyebrow" style="color:var(--drac-gold);">Looking Ahead</span>
               <h3 style="font-family:var(--font-cinzel); font-size:22px; color:var(--drac-text-primary); margin:6px 0 16px;">Our Vision</h3>
               <p style="font-size:14px; color:var(--drac-text-secondary); line-height:1.85;">
-               To create a vibrant and inclusive creative space where individuals can explore their artistic potential, express their thoughts, and discover the power of storytelling through theatre.
-
-We envision DRACULA as more than just a dramatic society — a community where creativity meets confidence, ideas turn into performances, and every individual gets a platform to express themselves.
-
-Through stage plays, monoacts, नुक्कड़ नाटक, and cultural performances, we aim to inspire meaningful conversations, challenge perspectives, nurture talent, and create experiences that leave a lasting impact on audiences.
-
-Our vision is to make every voice heard, every story matter, and every performance unforgettable.
+                A student-run dramatic society at SRMCEM where anyone can learn acting, writing, direction, and stagecraft and take original stories to stage.
               </p>
             </div>
 
             <!-- Mission Card -->
             <div style="background:#110c15; border:1px solid var(--drac-line); border-top:3px solid var(--drac-crimson); padding:36px 30px; border-radius:4px;">
-              <div style="font-size:28px; margin-bottom:14px;">🎯</div>
-              <span class="eyebrow" style="color:var(--drac-crimson-vivid);">OUR EVERYDAY COMMITMENT</span>
+              <div style="margin-bottom:14px;"><svg class="ui-icon" viewBox="0 0 24 24" style="width:22px;height:22px;color:var(--drac-crimson-vivid);"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+              <span class="eyebrow" style="color:var(--drac-crimson-vivid);">Day-to-Day Practice</span>
               <h3 style="font-family:var(--font-cinzel); font-size:22px; color:var(--drac-text-primary); margin:6px 0 16px;">Our Mission</h3>
               <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:12px;">
                 <li style="font-size:13.5px; color:var(--drac-text-secondary); line-height:1.6; display:flex; gap:10px;">
-                  <span style="color:var(--drac-crimson); font-weight:bold;">◈</span>
-                  <span>Encourage creativity and authentic confidence through theatre.</span>
+                  <svg class="ui-icon" viewBox="0 0 24 24" style="width:14px;height:14px;color:var(--drac-crimson-vivid);margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Auditions open across all SRMCEM branches and years.</span>
                 </li>
                 <li style="font-size:13.5px; color:var(--drac-text-secondary); line-height:1.6; display:flex; gap:10px;">
-                  <span style="color:var(--drac-crimson); font-weight:bold;">◈</span>
-                  <span>Provide equal opportunities to explore acting, scriptwriting, direction, and backstage stagecraft.</span>
+                  <svg class="ui-icon" viewBox="0 0 24 24" style="width:14px;height:14px;color:var(--drac-crimson-vivid);margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Hands-on training in acting, scriptwriting, direction, and stagecraft.</span>
                 </li>
                 <li style="font-size:13.5px; color:var(--drac-text-secondary); line-height:1.6; display:flex; gap:10px;">
-                  <span style="color:var(--drac-crimson); font-weight:bold;">◈</span>
-                  <span>Promote teamwork, discipline, and mutual artistic understanding.</span>
+                  <svg class="ui-icon" viewBox="0 0 24 24" style="width:14px;height:14px;color:var(--drac-crimson-vivid);margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Original plays on social issues, satire, and classical drama.</span>
                 </li>
                 <li style="font-size:13.5px; color:var(--drac-text-secondary); line-height:1.6; display:flex; gap:10px;">
-                  <span style="color:var(--drac-crimson); font-weight:bold;">◈</span>
-                  <span>Present stories that entertain, question, and inspire audiences.</span>
-                </li>
-                <li style="font-size:13.5px; color:var(--drac-text-secondary); line-height:1.6; display:flex; gap:10px;">
-                  <span style="color:var(--drac-crimson); font-weight:bold;">◈</span>
-                  <span>Build an inclusive community where every member can contribute, learn, and grow.</span>
+                  <svg class="ui-icon" viewBox="0 0 24 24" style="width:14px;height:14px;color:var(--drac-crimson-vivid);margin-top:3px;"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>Inter-college festival circuits across Uttar Pradesh and North India.</span>
                 </li>
               </ul>
             </div>
@@ -207,11 +197,11 @@ Our vision is to make every voice heard, every story matter, and every performan
             <div class="wing-card-content">
               <div class="wing-card-top">
                 <span class="wing-num-tag">WING 01 &bull; PROSCENIUM</span>
-                <span class="wing-icon-badge">🎭</span>
+                <span class="wing-icon-badge"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M2 10s3-3 3-8"/><path d="M22 10s-3-3-3-8"/><path d="M10 2c0 4.4-3.6 8-8 8"/><path d="M14 2c0 4.4 3.6 8 8 8"/><path d="M2 10s2 2 2 5"/><path d="M22 10s-2 2-2 5"/><path d="M8 15h8"/><path d="M2 22v-1a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1"/><path d="M14 22v-1a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1"/></svg></span>
               </div>
               <h3 class="wing-title">Stage Plays &bull; Proscenium Theatre</h3>
               <p class="wing-desc">
-                Bringing stories to life through rich character development, dialogue delivery, dramatic pacing, and classical stagecraft.
+                Full-length stage plays built around character work, dialogue, blocking, and stage lighting.
               </p>
               <div class="wing-highlight">
                 <span>Flagship:</span> <em>Yamraj Ki Adalat</em> (Abhivyakti 2K26 Winner)
@@ -227,11 +217,11 @@ Our vision is to make every voice heard, every story matter, and every performan
             <div class="wing-card-content">
               <div class="wing-card-top">
                 <span class="wing-num-tag">WING 02 &bull; STREET THEATRE</span>
-                <span class="wing-icon-badge">📢</span>
+                <span class="wing-icon-badge"><svg class="ui-icon" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
               </div>
               <h3 class="wing-title">Nukkad Natak &bull; नुक्कड़ नाटक</h3>
               <p class="wing-desc">
-                Taking theatre beyond conventional auditoriums, using public courtyards and powerful acoustic choruses to communicate social ideas.
+                Courtyard street theatre backed by ensemble chorus work, movement, and social satire.
               </p>
               <div class="wing-highlight">
                 <span>Flagship:</span> <em>Samaj</em> &amp; <em>TRP Ka Circus</em>
@@ -247,11 +237,11 @@ Our vision is to make every voice heard, every story matter, and every performan
             <div class="wing-card-content">
               <div class="wing-card-top">
                 <span class="wing-num-tag">WING 03 &bull; SOLO PERFORMANCE</span>
-                <span class="wing-icon-badge">🕯️</span>
+                <span class="wing-icon-badge"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg></span>
               </div>
               <h3 class="wing-title">Monoacts &amp; Monologues</h3>
               <p class="wing-desc">
-                Exploring individual characters, emotional depth, and nuanced psychological narratives through intimate solo performances.
+                Solo character pieces and monologues carried by a single performer.
               </p>
               <div class="wing-highlight">
                 <span>Flagship:</span> <em>Alone Spotlight</em> Solo Showcase
@@ -267,14 +257,14 @@ Our vision is to make every voice heard, every story matter, and every performan
             <div class="wing-card-content">
               <div class="wing-card-top">
                 <span class="wing-num-tag">WING 04 &bull; LIVE ENSEMBLE</span>
-                <span class="wing-icon-badge">🥁</span>
+                <span class="wing-icon-badge"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
               </div>
-              <h3 class="wing-title">Live Percussion &amp; Stagecraft</h3>
+              <h3 class="wing-title">Cultural Acts &amp; Stagecraft</h3>
               <p class="wing-desc">
-                Encouraging inter-disciplinary collaboration, creativity, live percussion rhythms, and student participation across all campus branches.
+                Scriptwriting, direction, lighting cues, sound, and backstage crew from every branch.
               </p>
               <div class="wing-highlight">
-                <span>Ensemble:</span> 40+ Actors, Musicians &amp; Crew
+                <span>Ensemble:</span> Actors, Writers &amp; Stage Crew
               </div>
             </div>
           </article>
@@ -288,18 +278,15 @@ Our vision is to make every voice heard, every story matter, and every performan
             <img src="images/gallery/photo-03.jpg" alt="DRACULA Theatrical Ensemble at SRMCEM" style="width:100%; height:clamp(240px, 35vw, 360px); object-fit:cover;">
           </div>
           <div>
-            <span class="eyebrow" style="color:var(--drac-gold);">More Than Theatre. A Collective Journey.</span>
+            <span class="eyebrow" style="color:var(--drac-gold);">Rehearsal Culture</span>
             <h2 style="font-family:var(--font-cinzel); font-size:clamp(26px, 3.2vw, 36px); color:var(--drac-text-primary); margin:8px 0 18px;">
-              The Culture of DRACULA
+              How We Work Together
             </h2>
             <p style="font-size:14px; color:var(--drac-text-secondary); line-height:1.85; margin-bottom:14px;">
-              DRACULA is a community of students brought together by their shared interest in theatre, storytelling, and creative expression.
-            </p>
-            <p style="font-size:13.5px; color:var(--drac-text-secondary); line-height:1.8; margin-bottom:14px;">
-              From stage plays and monoacts to नुक्कड़ नाटक, members contribute their unique ideas, talents, and efforts to bring different stories to life. Behind every production lies a process of learning, collaboration, preparation, and teamwork.
+              From script readings and voice warm-ups to scene blocking, seniors coach new members directly on projection and stage timing.
             </p>
             <p style="font-size:13.5px; color:var(--drac-text-secondary); line-height:1.8; margin-bottom:20px;">
-              For DRACULA, theatre is not limited to performing on stage. It is also about developing self-confidence, exploring new ideas, understanding different perspectives, and creating something meaningful together.
+              Off stage, members build props, manage costumes, and run sound and lighting checks so every act opens on cue.
             </p>
             <div style="border-left:3px solid var(--drac-gold); padding:12px 18px; background:var(--drac-gold-subtle); font-family:var(--font-cinzel); font-size:13.5px; color:var(--drac-gold-bright); letter-spacing:0.5px;">
               Different people. Different perspectives. One shared passion for theatre.
@@ -320,91 +307,76 @@ Our vision is to make every voice heard, every story matter, and every performan
 
         <div class="milestones-grid">
           <div class="milestone-card">
-            <span class="milestone-medal">♛</span>
+            <span class="milestone-medal"><svg class="ui-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span>
             <h4>5&times; Consecutive Abhivyakti Champions</h4>
-            <p>Overall dramatic championship winners across 5 editions of the prestigious Abhivyakti collegiate conclave.</p>
+            <p>Overall dramatic championship winners across five consecutive Abhivyakti fests.</p>
           </div>
 
           <div class="milestone-card">
-            <span class="milestone-medal">🏆</span>
+            <span class="milestone-medal"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
             <h4>Best Presentation Award &mdash; 2K26</h4>
-            <p>Awarded at Abhivyakti 2K26 for the proscenium stage play <em>Yamraj Ki Adalat</em> written by Saurabh Mishra.</p>
+            <p>Won Best Presentation at Abhivyakti 2K26 for <em>Yamraj Ki Adalat</em>, written by Saurabh Mishra.</p>
           </div>
 
           <div class="milestone-card">
-            <span class="milestone-medal">🏅</span>
+            <span class="milestone-medal"><svg class="ui-icon" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
             <h4>State &amp; National Circuit</h4>
-            <p>Acclaimed street play performances across premier northern India college drama circuits and cultural forums.</p>
+            <p>Street plays performed at inter-college festivals across North India, including IIT fests.</p>
           </div>
 
           <div class="milestone-card">
-            <span class="milestone-medal">🎭</span>
+            <span class="milestone-medal"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M2 10s3-3 3-8"/><path d="M22 10s-3-3-3-8"/><path d="M10 2c0 4.4-3.6 8-8 8"/><path d="M14 2c0 4.4 3.6 8 8 8"/><path d="M2 10s2 2 2 5"/><path d="M22 10s-2 2-2 5"/><path d="M8 15h8"/><path d="M2 22v-1a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1"/><path d="M14 22v-1a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1"/></svg></span>
             <h4>Winner &mdash; Best On-Stage Play</h4>
-            <p>Consistently recognized for stellar stage presence, scriptwriting, character portrayal, and proscenium direction.</p>
+            <p>Recognized across annual fests for original scripts, acting, and direction.</p>
           </div>
         </div>
       </section>
 
       <!-- THEATRICAL TICKER MARQUEE -->
-      <div class="theatre-marquee-strip" aria-hidden="true" style="border-top:1px solid var(--drac-line-gold); border-bottom:1px solid var(--drac-line);">
-        <div class="theatre-marquee-track">
-          <span><span class="star">★</span> DRACULA SRMCEM &bull; ESTABLISHED 2003</span>
-          <span><span class="star">★</span> 20+ YEARS OF DRAMATIC &amp; CULTURAL EXCELLENCE</span>
-          <span><span class="star">★</span> PROSCENIUM PLAYS &bull; NUKKAD NATAK &bull; MONOACTS</span>
-          <span><span class="star">★</span> 5× ABHIVYAKTI OVERALL DRAMATICS CHAMPIONS</span>
-          <!-- Seamless loop clone -->
-          <span><span class="star">★</span> DRACULA SRMCEM &bull; ESTABLISHED 2003</span>
-          <span><span class="star">★</span> 20+ YEARS OF DRAMATIC &amp; CULTURAL EXCELLENCE</span>
-          <span><span class="star">★</span> PROSCENIUM PLAYS &bull; NUKKAD NATAK &bull; MONOACTS</span>
-          <span><span class="star">★</span> 5× ABHIVYAKTI OVERALL DRAMATICS CHAMPIONS</span>
-        </div>
-      </div>
 
-      <!-- ========================================================
+<!-- ========================================================
            GRAND PROSCENIUM CURTAIN CALL (AUDITIONS & RECRUITMENT)
            ======================================================== -->
       <section class="join-banner">
-        <div class="join-banner-crest">
-          <span>✦</span> AUDITIONS &amp; RECRUITMENT 2026-2027 &bull; SRMCEM <span>✦</span>
-        </div>
+        <div class="join-banner-crest">Auditions 2026&ndash;27 &bull; SRMCEM Lucknow</div>
         
-        <h2>WRITE YOUR NAME IN OUR DRAMATIC HISTORY.<br><span class="shine-gold">THE AUDITORIUM AWAITS YOUR VOICE.</span></h2>
+        <h2>Auditions Open for 2026&ndash;27.<br><span class="shine-gold">Join the DRACULA Ensemble.</span></h2>
         
         <div class="join-banner-hindi">
-          &#10077; &#2325;&#2354;&#2366;&#2325;&#2366;&#2352; &#2361;&#2370;&#2305; &#2332;&#2344;&#2366;&#2348; ! &#10078;
+          &#10077; &#2325;&#2354;&#2366;&#2325;&#2366;&#2352; &#2361;&#2370;&#2305; &#2332;&#2344;&#2366;&#2348; &#10078;
         </div>
 
         <p>
-          No prior theatre or stagecraft experience required. Whether you hunger to command proscenium stage lights, roar in a high-octane street theatre circle, play live dholak percussion, choreograph lighting, or craft original scripts &mdash; DRACULA is your creative crucible at SRMCEM.
+          Auditions are open to all SRMCEM students &mdash; acting, Nukkad Natak, monoacts, direction, lights, sound, or scriptwriting. No prior experience needed.
         </p>
 
         <!-- 4 RECRUITMENT WINGS -->
         <div class="join-pillars-grid">
           <div class="join-pillar-item">
-            <span class="join-pillar-icon">🎭</span>
+            <span class="join-pillar-icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M2 10s3-3 3-8"/><path d="M22 10s-3-3-3-8"/><path d="M10 2c0 4.4-3.6 8-8 8"/><path d="M14 2c0 4.4 3.6 8 8 8"/><path d="M2 10s2 2 2 5"/><path d="M22 10s-2 2-2 5"/><path d="M8 15h8"/><path d="M2 22v-1a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1"/><path d="M14 22v-1a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1"/></svg></span>
             <div class="join-pillar-title">Stage Actors</div>
-            <div class="join-pillar-desc">Classical proscenium plays, multi-character arcs, dialogue delivery &amp; voice control.</div>
+            <div class="join-pillar-desc">Stage plays, character acting, and dialogue delivery.</div>
           </div>
           <div class="join-pillar-item">
-            <span class="join-pillar-icon">📢</span>
+            <span class="join-pillar-icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
             <div class="join-pillar-title">Street Play Ensemble</div>
-            <div class="join-pillar-desc">High-energy Nukkad Natak, social satire, rhythmic movements &amp; courtyard circles.</div>
+            <div class="join-pillar-desc">Street theatre, campus circles, and social satire.</div>
           </div>
           <div class="join-pillar-item">
-            <span class="join-pillar-icon">🥁</span>
-            <div class="join-pillar-title">Live Percussion &amp; Chorus</div>
-            <div class="join-pillar-desc">Dholak, duff, harmonium, vocal chorus chanting &amp; authentic live music accompaniment.</div>
+            <span class="join-pillar-icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></span>
+            <div class="join-pillar-title">Direction &amp; Monoacts</div>
+            <div class="join-pillar-desc">Solo monoacts, scene blocking, and ensemble direction.</div>
           </div>
           <div class="join-pillar-item">
-            <span class="join-pillar-icon">💡</span>
+            <span class="join-pillar-icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></span>
             <div class="join-pillar-title">Stagecraft &amp; Script</div>
-            <div class="join-pillar-desc">Proscenium lighting choreo, sound coordination, scriptwriting &amp; backstage architecture.</div>
+            <div class="join-pillar-desc">Lighting cues, sound mixing, props, and original scripts.</div>
           </div>
         </div>
 
         <div class="join-banner-actions">
           <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLScNVNNVYDhJS2Orz6kTbKbEXBGYG7ORQNZbVJI6dVX08TQCDQ/viewform" target="_blank" rel="noopener" style="font-size:14px; padding:16px 36px;">
-            ✦ Fill Official Audition Form ↗
+            Fill Audition Form &rarr;
           </a>
           <a class="btn" href="productions.html">
             Explore Productions Repertoire &rarr;
@@ -420,22 +392,8 @@ Our vision is to make every voice heard, every story matter, and every performan
       <!-- ========================================================
            SECONDARY THEATRICAL TICKER MARQUEE
            ======================================================== -->
-      <div class="theatre-marquee-strip" aria-hidden="true" style="border-top:1px solid var(--drac-line-gold); border-bottom:1px solid var(--drac-line);">
-        <div class="theatre-marquee-track">
-          <span><span class="star">★</span> REHEARSALS &bull; SCRIPTWRITING &bull; STAGECRAFT &bull; LIVE VOCALS</span>
-          <span><span class="star">★</span> AUDITIONS OPEN FOR ALL DEPARTMENTS</span>
-          <span><span class="star">★</span> SECRETARY: PRABUDDHA SINGH &bull; VICE SECRETARY: SANKALP SHRIVASTAVA</span>
-          <span><span class="star">★</span> NO PRIOR EXPERIENCE REQUIRED &bull; PASSION IS THE ONLY TICKET</span>
-          <span><span class="star">★</span> SHRI RAMSWAROOP MEMORIAL COLLEGE OF ENGINEERING &amp; MANAGEMENT</span>
-          <!-- Seamless loop clone -->
-          <span><span class="star">★</span> REHEARSALS &bull; SCRIPTWRITING &bull; STAGECRAFT &bull; LIVE VOCALS</span>
-          <span><span class="star">★</span> AUDITIONS OPEN FOR ALL DEPARTMENTS</span>
-          <span><span class="star">★</span> SECRETARY: PRABUDDHA SINGH &bull; VICE SECRETARY: SANKALP SHRIVASTAVA</span>
-          <span><span class="star">★</span> NO PRIOR EXPERIENCE REQUIRED &bull; PASSION IS THE ONLY TICKET</span>
-          <span><span class="star">★</span> SHRI RAMSWAROOP MEMORIAL COLLEGE OF ENGINEERING &amp; MANAGEMENT</span>
-        </div>
-      </div>
-    </main>
+
+</main>
 
     <!-- ========================================================
          THEATRICAL GRAND PLAYBILL FOOTER (4-COLUMN RICH ARCHITECTURE)
@@ -457,10 +415,10 @@ Our vision is to make every voice heard, every story matter, and every performan
             <span>DRACULA<small>DRAMATIC &amp; CULTURAL ASSOCIATION</small></span>
           </a>
           <p>
-            The Official Dramatic Society of Shri Ramswaroop Memorial College of Engineering &amp; Management (SRMCEM), Lucknow. Dedicated to proscenium theatre, high-decibel street plays (नुक्कड़ नाटक), live percussion, and authentic cultural storytelling since 2003.
+            Dramatic &amp; Cultural Association of SRMCEM Lucknow since 2003 &mdash; Stage Plays, Nukkad Natak (&#2344;&#2369;&#2325;&#2381;&#2325;&#2337;&#2364; &#2344;&#2366;&#2335;&#2325;), Monoacts, and cultural acts.
           </p>
           <div class="footer-campus-badge">
-            <span>🏛️</span> SRMCEM Tiwariganj, Faizabad Road, Lucknow
+            <svg class="ui-icon" viewBox="0 0 24 24" style="width:14px;height:14px;color:var(--drac-gold-bright);"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> SRMCEM Tiwariganj, Faizabad Road, Lucknow
           </div>
           <div class="footer-social-row">
             <a href="https://www.instagram.com/dracula__club/" target="_blank" rel="noopener" class="social-icon" title="Follow DRACULA on Instagram" aria-label="Instagram">
@@ -480,35 +438,35 @@ Our vision is to make every voice heard, every story matter, and every performan
           <h5>Theatrical Wings</h5>
           <div class="footer-wing-list">
             <a href="productions.html" class="footer-wing-item">
-              <span class="wing-icon">🎭</span>
+              <span class="wing-icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M2 10s3-3 3-8"/><path d="M22 10s-3-3-3-8"/><path d="M10 2c0 4.4-3.6 8-8 8"/><path d="M14 2c0 4.4 3.6 8 8 8"/><path d="M2 10s2 2 2 5"/><path d="M22 10s-2 2-2 5"/><path d="M8 15h8"/><path d="M2 22v-1a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1"/><path d="M14 22v-1a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1"/></svg></span>
               <div>
-                <span class="wing-name">Proscenium Stage Plays</span>
-                <span class="wing-sub">Grand Auditorium Productions</span>
+                <span class="wing-name">Stage Plays</span>
+                <span class="wing-sub">Full-Length Stage Productions</span>
               </div>
             </a>
             <a href="productions.html" class="footer-wing-item">
-              <span class="wing-icon">📢</span>
+              <span class="wing-icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
               <div>
                 <span class="wing-name">Nukkad Natak</span>
                 <span class="wing-sub">Courtyard &amp; Street Plays</span>
               </div>
             </a>
             <a href="productions.html" class="footer-wing-item">
-              <span class="wing-icon">🕯️</span>
+              <span class="wing-icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg></span>
               <div>
-                <span class="wing-name">Monoacts &amp; Dialogue</span>
-                <span class="wing-sub">Solo Psychology &amp; Expressions</span>
+                <span class="wing-name">Monoacts &amp; Monologues</span>
+                <span class="wing-sub">Solo Dramatic Performances</span>
               </div>
             </a>
             <a href="about.html" class="footer-wing-item">
-              <span class="wing-icon">🥁</span>
+              <span class="wing-icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></span>
               <div>
-                <span class="wing-name">Live Percussion &amp; Music</span>
-                <span class="wing-sub">Dholak, Vocals &amp; Choral Chants</span>
+                <span class="wing-name">Scriptwriting &amp; Stagecraft</span>
+                <span class="wing-sub">Writing, Lights, Sound &amp; Direction</span>
               </div>
             </a>
             <a href="events.html" class="footer-wing-item">
-              <span class="wing-icon">🏆</span>
+              <span class="wing-icon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
               <div>
                 <span class="wing-name">Abhivyakti Showcase</span>
                 <span class="wing-sub">Annual Flagship Festival</span>
@@ -574,7 +532,7 @@ Our vision is to make every voice heard, every story matter, and every performan
       <div class="lightbox-frame">
         <div class="lightbox-spinner" id="lightboxSpinner">
           <div class="theatre-spinner-ring"></div>
-          <span>DEVELOPING STAGE STILL...</span>
+          <span>Loading stage still...</span>
         </div>
         <img id="lightboxImg" src="" alt="DRACULA Theatrical Archive">
       </div>
@@ -593,6 +551,6 @@ Our vision is to make every voice heard, every story matter, and every performan
   </button>
 
   <div class="notice" id="notice">DRACULA — Where Stories Come Alive</div>
-  <script src="script.js?v=20261102j"></script>
+  <script src="script.js?v=20261207c"></script>
 </body>
 </html>
