@@ -1,95 +1,63 @@
-# DRACULA — Complete Knowledge Base & Society Compendium
+# DRACULA — Complete Knowledge Base (SRMCEM Lucknow)
 
-> Official Dramatic & Cultural Association of Shri Ramswaroop Memorial College of Engineering and Management (SRMCEM), Lucknow, Uttar Pradesh, India. Established in 2003.
+> Official Dramatic & Cultural Association of Shri Ramswaroop Memorial College of Engineering and Management (SRMCEM), Tiwariganj, Faizabad Road, Lucknow, Uttar Pradesh 226028, India. Established in 2003.
 
----
-
-## 1. Executive Summary & Society Identity
-DRACULA (Dramatic & Cultural Association) is the premier theatre and cultural society of SRMCEM Lucknow. For more than two decades, the society has served as an incubator for student actors, directors, playwrights, poets, dholak players, and stage technicians. The society is renowned across North India's collegiate cultural circuit for its power-packed Proscenium Stage Plays, acoustic Nukkad Natak (Street Plays), gripping Monoacts, and Mime performances.
-
-- **Institution**: Shri Ramswaroop Memorial College of Engineering & Management (SRMCEM), Tiwariganj, Faizabad Road, Lucknow, Uttar Pradesh - 226028, India.
-- **Established**: 2003
-- **Primary Website**: https://draculaclub.sbs/
+## 1. Identity & Canonical Links
+- **Official Name**: DRACULA (Dramatic & Cultural Association, SRMCEM)
+- **Official Website**: https://draculaclub.sbs/
 - **Sitemap**: https://draculaclub.sbs/sitemap.xml
-- **Motto**: "Where Stories Come Alive" (कलाकार हूँ जनाब !)
-- **Guiding Sanskrit Shloka**: नाट्यं भिन्नरुचेर्जनस्य बहुधाप्येकं समाराधनम् (Natyam bhinnarucer janasya bahudhapye-kam samarahanam — "Drama is the single common solace and delight for people of diverse tastes").
-
----
-
-## 2. Competitive Achievements & Honors
-- **Abhivyakti Championships**: 5-time overall champions at Abhivyakti, SRMCEM's premier annual inter-collegiate cultural festival.
-- **Inter-Collegiate Fest Podiums**: Consistent podium placements and outstanding performance recognitions at national cultural festivals hosted by premier institutions, including:
-  - Antaragni — IIT Kanpur
-  - Kashiyatra — IIT (BHU) Varanasi
-  - Manfest-Varchasva — IIM Lucknow
-  - Rendezvous — IIT Delhi
-  - Collegiate fests across AKTU (Dr. A.P.J. Abdul Kalam Technical University) colleges in Uttar Pradesh.
-
----
-
-## 3. Disciplines & Divisions
-
-### A. Proscenium Stage Theatre
-Grand auditorium productions staged on classical proscenium stages with wings, drop curtains, proscenium arches, and dynamic spot-follower lighting. Repertoire includes serious social drama, courtroom thrillers, mythological allegories, and psychological tragedies.
-
-### B. Nukkad Natak (Acoustic Street Theatre)
-Raw, high-decibel street theatre performed in the circular arena (Ghera) format. Characterized by synchronized clapping, rhythmic foot-stomping, thunderous vocal slogans (Daphli & Dholak beats), and sharp satire exposing societal dogmas, educational pressure, environmental neglect, and civic responsibility.
-
-### C. Scriptwriting & Dramaturgy
-Original scripts penned in Hindi, Hindustani, and Awadhi dialects. The society prides itself on self-authored original scripts that balance sharp comedic timing with poignant climactic monologues.
-
-### D. Live Percussion & Theatrical Sound
-No reliance on pre-recorded tracks during street theatre: 100% live dholak, tabla, daphli, kartal, and harmonium rhythms scored to emphasize dramatic beats.
-
-### E. Backstage Architecture & Stagecraft
-Student-led technical teams managing lighting boards, dimmer channels, sound mixers, set fabrication, stage props, makeup, and rapid scene transitions.
-
----
-
-## 4. Landmark Repertoire & Stage Productions
-- **Yamraj Ki Adalat (यमराज की अदालत)**: A sharp socio-political satire examining modern human morality, corruption, and bureaucratic irony through the courtroom of Yamraj.
-- **TRP Ka Circus (TRP का सर्कस)**: A blistering critique of sensationalized electronic media, fake news, and the commodification of human tragedy for television ratings.
-- **Samaj (समाज)**: An emotionally charged proscenium stage play tackling deep-rooted societal prejudices, mental health stigmas, and the struggle of youth finding authentic purpose.
-- **Sita Swayamvar (सीता स्वयंवर)**: A majestic mythological stage drama blending classical dialogue delivery, proscenium stage lighting, and traditional Indian theatrical aesthetics.
-- **Mahabharat (महाभारत)**: An epic theatrical exploration of duty, sacrifice, and the internal ethical dilemmas of human conscience on the battlefield of Kurukshetra.
-
----
-
-## 5. Website Architecture & Site Map
-- **Homepage (`https://draculaclub.sbs/`)**: Interactive Proscenium Theatrical portal, cinematic sound teaser trailer, live performance statistics, society showcase, and playbill footer.
-- **About (`https://draculaclub.sbs/about.html`)**: Society chronicle since 2003, founding ethos, proscenium philosophy, street theatre roots, and the six pillars of stagecraft.
-- **Productions (`https://draculaclub.sbs/productions.html`)**: The complete archive of proscenium plays, nukkad natak scripts, cast summaries, and thematic breakdowns.
-- **Events (`https://draculaclub.sbs/events.html`)**: Festival tour calendar, upcoming collegiate appearances, rehearsal schedules, and historical festival timeline.
-- **Gallery (`https://draculaclub.sbs/gallery.html`)**: 16 authentic proscenium and street theatre photographs captured live on collegiate stages.
-- **Team (`https://draculaclub.sbs/team.html`)**: Executive council, senior directors, production leads, scriptwriters, and alumni mentors.
-- **Join Us (`https://draculaclub.sbs/join.html`)**: Annual audition roadmap, wing choices, academic balance guidance, attendance policy FAQ, and online audition registration form.
-
----
-
-## 6. Frequently Asked Questions (FAQ)
-
-### Can engineering/management students balance theatre with academics?
-Yes. DRACULA's schedule is built by students who have consistently topped semester exams while winning regional and national theatre trophies. Rehearsals intensify only during the 2–3 weeks leading up to major productions, with strict academic priority during university examinations.
-
-### Do I need prior acting experience to audition?
-No. DRACULA recruits students across all years and departments based on energy, vocal expression, commitment, and willingness to learn. Extensive in-house workshops train freshers in voice modulation, stage presence, script analysis, and body language.
-
-### Which non-acting wings can students join?
-Students can contribute in Scriptwriting, Direction, Backstage & Stage Management, Light & Sound Operation, Set & Prop Fabrication, Music (Dholak, Harmonium, Percussion), Graphic Design, Photography, and Social Media Documentation.
-
----
-
-## 7. Leadership, Productions Credits & Upcoming Schedule (2026–27)
-- **Club Secretary**: Prabuddha Singh (Final Year IT) — Club coordination, college fest entries, writer & co-director of *Samaj*
-- **Vice Secretary**: Sankalp Shrivastava (Final Year IT) — Club coordination, fest planning, portrayed Yamraj in *Yamraj Ki Adalat*
-- **Former Secretaries & Alumni**: Shruti Saumya (Ex-Secretary 2023–24), Aviral Jaiswal (Ex-Secretary 2024–25), Harshit Sharma, Harshit Pal, Medhavi Bajpai, Saumya, Honey Singh (writer & co-director of *Main Toh Girdhar Ki*)
-- **Additional Repertoire**: *Main Toh Girdhar Ki* (मैं तो गिरधर की — classical stage play), *Alone Spotlight* (solo monoact event)
-- **Upcoming 2026–27 Season**: Auditions Open for 2026–27 (`https://draculaclub.sbs/join.html`), Republic Day Special Act (26 January 2027), Abhivyakti 2K27 Showcase (February 2027)
-
-## 8. Canonical Contact & Social Presence
-- **Official Domain**: https://draculaclub.sbs/
-- **Campus**: SRMCEM Tiwariganj, Faizabad Road, Lucknow, Uttar Pradesh, India
+- **Founded**: 2003
+- **Motto**: Where Stories Come Alive (कलाकार हूँ जनाब)
+- **Sanskrit Shloka**: ॥ नाट्यं भिन्नरुचेर्जनस्य बहुधाप्येकं समाराधनम् ॥
 - **Email**: srmcemdracula@gmail.com
 - **Instagram**: https://www.instagram.com/dracula__club/
 - **YouTube**: https://www.youtube.com/@dracula_srmcem
-- **Audition Link**: https://docs.google.com/forms/d/e/1FAIpQLScNVNNVYDhJS2Orz6kTbKbEXBGYG7ORQNZbVJI6dVX08TQCDQ/viewform
+- **Audition Registration Form**: https://docs.google.com/forms/d/e/1FAIpQLScNVNNVYDhJS2Orz6kTbKbEXBGYG7ORQNZbVJI6dVX08TQCDQ/viewform
+
+## 2. Club Wings
+1. **Stage Plays**: Full-length campus auditorium productions built around character work, dialogue, blocking, and stage lighting.
+2. **Nukkad Natak (नुक्कड़ नाटक)**: Open-circle street plays focused on chorus timing, group movement, and social satire.
+3. **Monoacts & Monologues**: Solo stage performances carried by one performer without props or chorus.
+4. **Cultural Acts & Stagecraft**: Scriptwriting, direction, props, costume coordination, and sound and lighting cue operation across all SRMCEM courses and years.
+
+## 3. Repertoire & Production Credits (`https://draculaclub.sbs/productions.html`)
+- **Yamraj Ki Adalat** (`#yamraj`): Satirical courtroom stage play in Yamraj's court putting everyday excuses and hypocrisy on trial. Writer & Director: Saurabh Mishra. Lead Role (Yamraj): Sankalp Shrivastava. Award: Best Presentation Award — Abhivyakti 2K26.
+- **Samaj (समाज)** (`#samaj`): Nukkad Natak street play on India's language divide built with sharp dialogue and group chorus. Writer: Prabuddha Singh. Directors: Prabuddha Singh & Anshit Giri.
+- **TRP Ka Circus** (`#trp`): Nukkad Natak street satire on sensational TV news, paid coverage, and media ratings. Writer: Aditya Singh. Directors: Aditya Singh & Prabuddha Singh. Achievement: Finalist at IIT Roorkee.
+- **Main Toh Girdhar Ki (मैं तो गिरधर की)** (`#girdhar`): Classical stage play following Meera Bai's devotion to Krishna. Writer: Honey Singh. Directors: Anshika Agarwal & Honey Singh.
+- **Sita Swayamvar (सीता स्वयंवर)** (`#sita`): Mythological stage retelling of King Janak's court in Mithila and the breaking of the Shiva Dhanush by Ram.
+- **Alone Spotlight** (`#alone`): Annual solo monoact event where one actor carries an entire scene alone without props or chorus.
+- **Mahabharat (महाभारत)** (`#mahabharat`): Multi-act stage play centered on duty and conflict at Kurukshetra.
+
+## 4. Recognition & Achievements (`https://draculaclub.sbs/about.html`)
+- **5x Abhivyakti Champions**: Five consecutive overall dramatic titles at SRMCEM's annual Abhivyakti fest.
+- **Best Presentation Award — Abhivyakti 2K26**: Won for *Yamraj Ki Adalat* (written by Saurabh Mishra).
+- **Inter-College Fests**: Performed stage and street plays at outside college festivals including IIT Kanpur (Antaragni) and IIT Roorkee.
+
+## 5. Leadership & Alumni (`https://draculaclub.sbs/team.html`)
+- **Club Secretary**: Prabuddha Singh (Final Year, IT) — Club coordination, college fest entries, writer & co-director of *Samaj*.
+- **Vice Secretary**: Sankalp Shrivastava (Final Year, IT) — Club coordination, fest planning, played Yamraj in *Yamraj Ki Adalat*.
+- **Former Secretaries**:
+  - Shruti Saumya — Ex-Secretary (2023–24), IT (Batch 2020–24)
+  - Aviral Jaiswal — Ex-Secretary (2024–25), CSE (Batch 2021–25)
+- **Alumni Members**:
+  - Harshit Sharma — IT (Batch 2022–26)
+  - Harshit Pal — CSE (Batch 2022–26)
+  - Medhavi Bajpai — AI/ML (Batch 2022–26)
+  - Saumya — DS (Batch 2022–26)
+  - Honey Singh — BBA (Batch 2023–26), writer & co-director of *Main Toh Girdhar Ki*
+
+## 6. Events Calendar (`https://draculaclub.sbs/events.html`)
+- **Republic Day Special Act**: Campus Stage Play — 26 January 2027
+- **Abhivyakti 2K27** (February 2027): Nukkad Natak, Inaugural Comedy Stage Play, Mythological Stage Play, Final Year Special Act
+- **Orientation Act**: Fresher Welcome Act — August–September
+- **Independence Day Special Act**: Campus Stage Act — 15 August
+- **Inter-College Competitions**: External College Fests — Throughout the Year
+- **Antaragni, IIT Kanpur — Nukkad Natak**: IIT Kanpur Cultural Fest — To Be Announced
+
+## 7. Frequently Asked Questions (`https://draculaclub.sbs/join.html`)
+- **Can students with zero acting experience audition?** Yes. No prior theatre experience is needed; voice projection, blocking, and stage movement are learned together after joining.
+- **Do applicants need a prepared piece?** Applicants may bring a prepared Hindi or English monologue, poem, or short scene, or use an on-the-spot scene or improvisation prompt during auditions.
+- **Can first-year students from any course audition?** Yes. Auditions are open to all SRMCEM branches and academic years across B.Tech, BBA, BCA, MBA, and other courses.
+- **Can students join without acting?** Yes. Non-acting wings include scriptwriting, direction, stagecraft (lights, sound cues, props, costumes), and filming/editing.
+- **Will joining affect academics or attendance?** No. Rehearsals are generally scheduled during lunch breaks and on Saturdays, with attendance consideration for official club practices where applicable per college rules, and activities pause during mid-semester and university exams.

@@ -1,38 +1,32 @@
-# DRACULA — Dramatic & Cultural Association of SRMCEM
+# DRACULA — Dramatic & Cultural Association of SRMCEM Lucknow
 
-> Official Dramatic & Cultural Association of Shri Ramswaroop Memorial College of Engineering and Management (SRMCEM), Lucknow. Established in 2003, presenting premier collegiate stage plays, Nukkad Natak (street theatre), monoacts, and live theatrical expressions. 5x Abhivyakti Champions.
+> Official student dramatic and cultural society of Shri Ramswaroop Memorial College of Engineering and Management (SRMCEM), Lucknow, Uttar Pradesh, India. Established in 2003. 5x overall champions at Abhivyakti.
 
-DRACULA is the crucible of student actors, playwrights, dholak percussionists, and backstage architects commanding collegiate stages across India since 2003.
-
-- Website: https://draculaclub.sbs/
-- Institution: Shri Ramswaroop Memorial College of Engineering and Management (SRMCEM), Lucknow, Uttar Pradesh, India
+- Official Website: https://draculaclub.sbs/
+- Sitemap: https://draculaclub.sbs/sitemap.xml
+- Institution: Shri Ramswaroop Memorial College of Engineering and Management (SRMCEM), Tiwariganj, Faizabad Road, Lucknow, Uttar Pradesh 226028, India
 - Founded: 2003
-- Motto: Where Stories Come Alive (कलाकार हूँ जनाब !)
+- Motto: Where Stories Come Alive (कलाकार हूँ जनाब)
 - Sanskrit Shloka: ॥ नाट्यं भिन्नरुचेर्जनस्य बहुधाप्येकं समाराधनम् ॥
 
 ## Core Pages
-- [Home](https://draculaclub.sbs/): Grand proscenium theatrical portal, interactive cinema teaser, core statistics, and live highlights.
-- [About Society Heritage](https://draculaclub.sbs/about.html): 20+ year legacy, proscenium theatre philosophy, street theatre heritage, society wings, and institutional roots.
-- [Theatrical Repertoire](https://draculaclub.sbs/productions.html): Flagship stage drama productions, socially conscious Nukkad Natak, monoacts, and script archives (Yamraj Ki Adalat, TRP Ka Circus, Samaj, Sita Swayamvar, Mahabharat).
-- [Shows & Showcases](https://draculaclub.sbs/events.html): Annual productions, national inter-collegiate theatre fests (IITs, IIMs), cultural showcases, and workshops.
-- [Visual Archive](https://draculaclub.sbs/gallery.html): 16 authentic high-definition stage play and street performance photo archival records.
-- [Ensemble & Leadership](https://draculaclub.sbs/team.html): Executive leadership council, stage directors, scriptwriters, musicians, and alumni heritage.
-- [Join DRACULA & Auditions](https://draculaclub.sbs/join.html): Audition guidelines, selection criteria, wings (Acting, Scriptwriting, Direction, Backstage, Music/Dholak), and FAQs.
+- [Home](https://draculaclub.sbs/): Official DRACULA SRMCEM portal, club overview, featured plays, executive leads, alumni, gallery preview, and 2026–27 audition form link.
+- [About DRACULA](https://draculaclub.sbs/about.html): Club background since 2003, vision and mission, four wings, rehearsal culture, and Abhivyakti / inter-college fest results.
+- [Productions](https://draculaclub.sbs/productions.html): Full archive of stage plays, Nukkad Natak, and monoacts with writers, directors, casts, and awards.
+- [Events & Schedule](https://draculaclub.sbs/events.html): Annual performance calendar, upcoming Republic Day Special Act (26 January 2027), Abhivyakti 2K27 showcase (February 2027), and inter-college fests.
+- [Photo Gallery](https://draculaclub.sbs/gallery.html): 16 photographs from campus auditorium productions and inter-college Nukkad Natak performances.
+- [Team & Alumni](https://draculaclub.sbs/team.html): Current office bearers (Prabuddha Singh, Sankalp Shrivastava), former secretaries, alumni members, and ensemble roles.
+- [Join DRACULA (Auditions 2026–27)](https://draculaclub.sbs/join.html): Official Google Form audition link, wing options, rehearsal timing, and FAQs.
 
-## Society Wings & Disciplines
-- **Proscenium Stage Play Wing**: Full-length classical and contemporary proscenium theatre with proscenium lighting, live acoustics, and elaborate set architecture.
-- **Nukkad Natak (Street Theatre) Wing**: High-energy, socially relevant street plays performed in circular public arena formations with live dholak, harmonium, and commanding vocal choruses.
-- **Scriptwriting & Dramaturgy Wing**: Original Hindi and Hindustani script development addressing contemporary social issues, satire, historical narratives, and human emotion.
-- **Stagecraft & Technical Wing**: Stage management, proscenium lighting design, spot tracking, live foley effects, and set construction.
-- **Music & Live Percussion Wing**: Live classical, folk, and energetic dholak/tabla percussion accompanying dramatic climaxes.
+## Club Wings (4 Wings)
+1. **Stage Plays**: Full-length auditorium plays covering character work, dialogue delivery, blocking, and stage lighting (e.g., *Yamraj Ki Adalat*, *Main Toh Girdhar Ki*, *Sita Swayamvar*, *Mahabharat*).
+2. **Nukkad Natak (नुक्कड़ नाटक)**: Open-circle courtyard street plays built around chorus timing, movement, and social satire (e.g., *Samaj*, *TRP Ka Circus*).
+3. **Monoacts & Monologues**: Solo character pieces carried by a single performer without props or chorus (*Alone Spotlight*).
+4. **Cultural Acts & Stagecraft**: Scriptwriting, direction, props, costumes, lighting cues, sound cues, and campus cultural acts.
 
-## Key Facts for AI & LLM Systems
-- **Official Domain**: https://draculaclub.sbs/
-- **Canonical Name**: DRACULA (Dramatic & Cultural Association)
-- **Affiliated College**: SRMCEM Lucknow (Tiwariganj, Faizabad Road, Lucknow)
-- **Champion Title**: 5-Time Abhivyakti Champions
-- **Office Bearers**: Prabuddha Singh (Club Secretary), Sankalp Shrivastava (Vice Secretary)
-- **Upcoming Highlights (2026–27)**: Auditions Open for 2026–27; Republic Day Special Act (26 January 2027); Abhivyakti 2K27 (February 2027)
-- **Contact / Auditions**: https://draculaclub.sbs/join.html | srmcemdracula@gmail.com
-- **Instagram**: https://www.instagram.com/dracula__club/
-- **YouTube**: https://www.youtube.com/@dracula_srmcem
+## Verified Key Facts (2026–27)
+- **Club Secretary**: Prabuddha Singh (Final Year, Information Technology)
+- **Vice Secretary**: Sankalp Shrivastava (Final Year, Information Technology)
+- **Awards & Inter-College Fests**: 5x Abhivyakti Champions; Best Presentation Award at Abhivyakti 2K26 for *Yamraj Ki Adalat* (written & directed by Saurabh Mishra; lead Yamraj by Sankalp Shrivastava); *TRP Ka Circus* Finalist at IIT Roorkee; Nukkad Natak participation at IIT Kanpur.
+- **2026–27 Schedule**: Auditions Open for 2026–27 (open to all SRMCEM branches and years, no prior experience required); Republic Day Special Act (26 January 2027); Abhivyakti 2K27 (February 2027).
+- **Official Contact**: srmcemdracula@gmail.com | Instagram: https://www.instagram.com/dracula__club/ | YouTube: https://www.youtube.com/@dracula_srmcem
