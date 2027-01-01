@@ -6889,12 +6889,14 @@ body::after {
 }
 
 .awards-card-title {
-  font-family: Georgia, var(--font-cinzel), serif;
-  font-size: clamp(16px, 1.35vw, 19.5px);
+  font-family: var(--font-cinzel), Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: clamp(14.5px, 1.25vw, 18px);
   font-weight: 600;
-  line-height: 1.32;
+  line-height: 1.35;
   color: #f5efe6;
   margin: 0;
+  padding: 0 4px;
 }
 
 .awards-card-rule {
