@@ -7187,11 +7187,12 @@ body::after {
 
 .playbill-table .schedule-event-title {
   display: block;
-  font-family: Georgia, var(--font-cinzel), serif;
-  font-size: 17px;
+  font-family: var(--font-cinzel), Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: 16px;
   color: #f5efe6;
   margin-bottom: 4px;
-  letter-spacing: 0.2px;
+  letter-spacing: 0.35px;
 }
 
 .playbill-table .schedule-event-badge {
