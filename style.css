@@ -6613,15 +6613,37 @@ body::after {
   z-index: 1;
 }
 
-.leads-bottom-ribbon {
+.leads-bottom-seam {
   position: absolute;
-  left: 0;
-  right: 0;
+  left: 50%;
   bottom: 0;
-  width: 100%;
-  height: clamp(46px, 5.5vw, 76px);
+  transform: translate(-50%, 50%);
+  width: min(860px, 88vw);
+  display: flex;
+  align-items: center;
+  gap: 8px;
   pointer-events: none;
-  z-index: 1;
+  z-index: 4;
+}
+
+.leads-bottom-seam::before,
+.leads-bottom-seam::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+}
+
+.leads-bottom-seam::before {
+  background: linear-gradient(90deg, transparent 0%, rgba(201, 42, 46, 0.72) 100%);
+}
+
+.leads-bottom-seam::after {
+  background: linear-gradient(90deg, rgba(201, 42, 46, 0.72) 0%, transparent 100%);
+}
+
+.leads-bottom-seam svg {
+  flex: 0 0 auto;
+  filter: drop-shadow(0 0 8px rgba(201, 42, 46, 0.6));
 }
 
 .leads-container {
