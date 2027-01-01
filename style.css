@@ -2057,12 +2057,28 @@ html.dracula-skip-intro .intro-overlay {
    Zero Fake Descriptions • Pure Imagery • Cinema Lightbox
    ======================================================== */
 .gallery-section {
+  position: relative;
+  overflow: hidden;
   padding: 80px 48px;
   border-bottom: 1px solid var(--drac-line);
+  background: #050202;
+}
+
+.gallery-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   background:
-    linear-gradient(180deg, rgba(4, 2, 2, 0.72) 0%, rgba(4, 2, 2, 0.36) 30%, rgba(4, 2, 2, 0.38) 74%, rgba(4, 2, 2, 0.78) 100%),
-    url('images/hero/crimson-silk-bg.jpg?v=20270101z') center center / cover no-repeat,
-    #040202;
+    linear-gradient(180deg, rgba(6, 2, 2, 0.78) 0%, rgba(120, 18, 22, 0.28) 45%, rgba(6, 2, 2, 0.82) 100%),
+    url('images/hero/gallery-smoke-bg.jpg?v=20270102i') center center / cover no-repeat;
+  filter: sepia(0.45) hue-rotate(-32deg) saturate(1.75) brightness(0.46) contrast(1.1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gallery-section > * {
+  position: relative;
+  z-index: 1;
 }
 
 .gallery-container {
