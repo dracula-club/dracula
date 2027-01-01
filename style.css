@@ -1568,7 +1568,12 @@ html.dracula-skip-intro .intro-overlay {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center 12%;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.featured-prod-hero:hover .featured-prod-img-wrap img {
+  transform: scale(1.035);
 }
 
 .featured-prod-content {
@@ -1670,8 +1675,12 @@ html.dracula-skip-intro .intro-overlay {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 22%;
-  transition: opacity 0.25s var(--ease-ui);
+  object-position: center 16%;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s var(--ease-ui);
+}
+
+.prod-card:hover .prod-card-img-wrap img {
+  transform: scale(1.045);
 }
 
 .prod-card-body {
@@ -4866,39 +4875,78 @@ html.dracula-skip-intro .intro-overlay {
 }
 
 .highlight-item {
-  background: rgba(22, 15, 28, 0.65);
-  border: 1px solid var(--drac-line);
-  padding: 18px 16px;
-  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(184, 29, 40, 0.24) 0%, transparent 62%),
+    linear-gradient(145deg, #240c16 0%, #150b14 55%, #0e0810 100%);
+  border: 1px solid rgba(223, 185, 111, 0.22);
+  padding: 20px 18px;
+  border-radius: 6px;
   display: flex;
-  gap: 14px;
+  gap: 16px;
   align-items: flex-start;
-  transition: border-color 0.3s ease, transform 0.3s ease;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
+  transition:
+    border-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.highlight-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(223, 185, 111, 0.65) 0%, rgba(184, 29, 40, 0.5) 55%, transparent 100%);
+  pointer-events: none;
 }
 
 .highlight-item:hover {
-  border-color: var(--drac-line-gold);
-  transform: translateY(-2px);
+  border-color: rgba(223, 185, 111, 0.52);
+  transform: translate3d(0, -3px, 0);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(184, 29, 40, 0.18);
 }
 
 .highlight-icon {
-  font-size: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
   flex-shrink: 0;
-  line-height: 1;
+  display: grid;
+  place-items: center;
+  color: #f3d28a;
+  background: linear-gradient(145deg, rgba(184, 29, 40, 0.38) 0%, rgba(62, 18, 34, 0.72) 100%);
+  border: 1px solid rgba(223, 185, 111, 0.38);
+  box-shadow: inset 0 1px 0 rgba(255, 232, 178, 0.22);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+
+.highlight-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+}
+
+.highlight-item:hover .highlight-icon {
+  transform: scale(1.06);
+  border-color: rgba(243, 210, 138, 0.72);
 }
 
 .highlight-item strong {
   display: block;
   font-family: var(--font-cinzel);
-  font-size: 14px;
-  color: var(--drac-gold-bright);
-  margin-bottom: 4px;
-  letter-spacing: 0.5px;
+  font-size: 14.5px;
+  color: #f3d28a;
+  margin-bottom: 5px;
+  letter-spacing: 0.6px;
 }
 
 .highlight-item p {
-  font-size: 12.5px;
-  color: var(--drac-text-secondary);
+  font-size: 13px;
+  color: #d6c8ce;
   line-height: 1.55;
   margin: 0;
 }
@@ -5606,3 +5654,694 @@ html.dracula-skip-intro .intro-overlay {
   0%, 100% { box-shadow: 0 0 10px rgba(229, 185, 105, 0.15); border-color: rgba(229, 185, 105, 0.35); }
   50% { box-shadow: 0 0 20px rgba(217, 31, 43, 0.35); border-color: var(--drac-gold); }
 }
+
+/* ========================================================
+   THEATRICAL CRAFT LAYER (Zero-Bloat • Anti-Slop)
+   1. Cross-document View Transitions (smooth page fades)
+   2. Ultra-subtle 35mm film grain texture
+   3. Accessible keyboard focus-visible gold ring
+   ======================================================== */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.26s;
+  animation-timing-function: var(--ease-ui);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
+  }
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0.024;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--drac-gold-bright);
+  outline-offset: 3px;
+}
+
+/* ========================================================
+   MOTION PRIMITIVES LAYER (Compositor-Only • 60fps • Zero Bloat)
+   - ScrollProgress: cinema reel hairline across top edge
+   - AnimatedBackground: sliding indicator for filter tabs
+   - Tactile detent: crisp press feedback on CTAs & pills
+   - SlidingNumber tick: vintage subtle digit step on countdown
+   ======================================================== */
+.mp-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--drac-crimson) 0%, var(--drac-crimson-vivid) 55%, var(--drac-gold-bright) 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 10001;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.filter-bar,
+.events-filter-bar {
+  position: relative;
+}
+
+.mp-tab-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--drac-crimson);
+  border: 1px solid rgba(223, 185, 111, 0.35);
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  will-change: transform, width, height;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+}
+
+.filter-bar.mp-has-indicator .filter-btn,
+.events-filter-bar.mp-has-indicator .events-filter-pill {
+  position: relative;
+  z-index: 1;
+}
+
+.filter-bar.mp-has-indicator .filter-btn.active,
+.events-filter-bar.mp-has-indicator .events-filter-pill.active {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.events-filter-bar .mp-tab-indicator {
+  border-radius: 24px;
+}
+
+/* Motion Primitives v2: Parallax, Sliding Nav Hairline, Stagger InView */
+.hero-backdrop {
+  will-change: transform;
+  transform-origin: center top;
+}
+
+.hero-copy {
+  will-change: transform, opacity;
+}
+
+.nav.mp-has-underline {
+  position: relative;
+}
+
+.mp-nav-underline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--drac-crimson-vivid), var(--drac-gold-bright));
+  border-radius: 2px;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: left center;
+  will-change: transform, width, opacity;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.2s ease;
+}
+
+.mp-inview {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--mp-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+.mp-inview.is-inview {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.mp-magnetic {
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.18s var(--ease-ui),
+    border-color 0.18s var(--ease-ui),
+    color 0.18s var(--ease-ui);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-inview {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .mp-nav-underline {
+    transition: none !important;
+  }
+  .hero-backdrop,
+  .hero-copy {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ========================================================
+   HIGH-BUDGET CINEMA & PLAYBILL FINISHING LAYER
+   - Architectural proscenium vignette + warm overhead stage wash
+   - Framed brass corner ticks on hero production & stage portal
+   - Smooth theatrical row focus on Events programme schedule
+   - Crisp typographic rendering & balanced display headlines
+   ======================================================== */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse 72% 48% at 50% 0%, rgba(223, 185, 111, 0.09) 0%, transparent 62%),
+    radial-gradient(ellipse 95% 88% at 50% 45%, transparent 48%, rgba(5, 3, 7, 0.68) 100%);
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 3;
+}
+
+.featured-prod-hero,
+.royal-stageportal-card {
+  position: relative;
+}
+
+.featured-prod-hero::before,
+.featured-prod-hero::after,
+.royal-stageportal-card::before,
+.royal-stageportal-card::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  z-index: 4;
+  border-color: rgba(223, 185, 111, 0.42);
+  border-style: solid;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), height 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+}
+
+.featured-prod-hero::before,
+.royal-stageportal-card::before {
+  top: 10px;
+  left: 10px;
+  border-width: 1px 0 0 1px;
+}
+
+.featured-prod-hero::after,
+.royal-stageportal-card::after {
+  bottom: 10px;
+  right: 10px;
+  border-width: 0 1px 1px 0;
+}
+
+.featured-prod-hero:hover::before,
+.featured-prod-hero:hover::after,
+.royal-stageportal-card:hover::before,
+.royal-stageportal-card:hover::after {
+  width: 28px;
+  height: 28px;
+  border-color: rgba(223, 185, 111, 0.85);
+}
+
+.featured-prod-img-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 48px rgba(4, 2, 6, 0.45);
+}
+
+.prod-card-img-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(10, 7, 13, 0.55) 0%, transparent 42%);
+}
+
+/* Events programme schedule row hover refinement */
+.event-schedule-row {
+  transition: background-color 0.25s var(--ease-ui);
+}
+
+.event-schedule-row:hover {
+  background-color: rgba(197, 160, 89, 0.06);
+}
+
+/* Balanced editorial display headings */
+.hero h1,
+.royal-section-title,
+.page-hero h1,
+.section-title {
+  text-wrap: balance;
+}
+
+/* Clean cinema matte rule under major editorial section headers */
+.royal-section-title::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 1px;
+  margin: 14px auto 0;
+  background: linear-gradient(90deg, transparent, var(--drac-gold-bright), rgba(184, 29, 40, 0.7), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-prod-img-wrap img,
+  .prod-card-img-wrap img,
+  .featured-prod-hero::before,
+  .featured-prod-hero::after,
+  .royal-stageportal-card::before,
+  .royal-stageportal-card::after {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* ========================================================
+   MOTION-PRIMITIVES.COM COMPONENT PACK (Vanilla • 60fps)
+   1. TextEffect — clip-mask reveal on display headings
+   2. CurtainWipe — stage-curtain image reveal on scroll
+   3. BorderSpotlight — 1px brass-rim trace on card edges
+   4. MorphingDialog — spring scale polish for lightbox
+   ======================================================== */
+
+/* 1. TextEffect */
+.mp-text-effect {
+  clip-path: inset(0 0 100% 0);
+  transform: translate3d(0, 14px, 0);
+  opacity: 0.25;
+  transition:
+    clip-path 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.52s ease;
+  will-change: clip-path, transform, opacity;
+}
+
+.mp-text-effect.is-revealed {
+  clip-path: inset(0 0 -18% 0);
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+/* 2. CurtainWipe */
+.mp-curtain-wipe {
+  clip-path: inset(4% 0 4% 0);
+  transition: clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mp-curtain-wipe > img {
+  transform: scale(1.06);
+  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mp-curtain-wipe.is-revealed {
+  clip-path: inset(0 0 0 0);
+}
+
+.mp-curtain-wipe.is-revealed > img {
+  transform: scale(1);
+}
+
+/* 3. BorderSpotlight (1px brass rim — never a loud face blob) */
+.mp-border-spot {
+  position: relative;
+}
+
+.mp-border-spot > .mp-spot-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  background: radial-gradient(
+    240px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(223, 185, 111, 0.85),
+    rgba(184, 29, 40, 0.35) 38%,
+    transparent 68%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  transition: opacity 0.28s ease;
+}
+
+.mp-border-spot:hover > .mp-spot-ring {
+  opacity: 1;
+}
+
+/* 4. MorphingDialog polish for lightbox portal */
+.modal-overlay .lightbox-stage-portal {
+  opacity: 0;
+  transform: scale(0.95) translate3d(0, 14px, 0);
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
+}
+
+.modal-overlay.active .lightbox-stage-portal {
+  opacity: 1;
+  transform: scale(1) translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-text-effect,
+  .mp-curtain-wipe,
+  .mp-curtain-wipe > img,
+  .modal-overlay .lightbox-stage-portal {
+    clip-path: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+  .mp-border-spot > .mp-spot-ring {
+    display: none !important;
+  }
+}
+
+/* ========================================================
+   MOTION-PRIMITIVES BUTTON ANIMATION PACK (60fps • Tactile)
+   - Curtain-fill sweep on secondary / outline buttons
+   - Perforated brass-rim lift + spring detent on primary CTAs
+   - Point-origin tactile ripple ring on click / tap
+   - Zero neon glow spam • Zero cheesy SaaS shimmer
+   ======================================================== */
+.btn,
+.replay-btn,
+.topbar-sound-btn,
+.filter-btn,
+.events-filter-pill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Curtain-fill layer for secondary & ghost buttons */
+.btn:not(.primary)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(184, 29, 40, 0.28) 0%, rgba(184, 29, 40, 0.16) 100%);
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn:not(.primary):hover::before {
+  transform: scaleY(1);
+}
+
+.btn:not(.primary):hover {
+  border-color: rgba(223, 185, 111, 0.55);
+  color: #fff6e8;
+}
+
+/* Primary button: velvet press & warm brass inner rim */
+.btn.primary {
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn.primary::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1px solid rgba(255, 232, 178, 0);
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  transition: border-color 0.26s cubic-bezier(0.22, 1, 0.36, 1), transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn.primary:hover {
+  transform: translate3d(0, -1.5px, 0);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+}
+
+.btn.primary:hover::before {
+  border-color: rgba(255, 232, 178, 0.48);
+}
+
+.btn.primary:active,
+.btn:active,
+.replay-btn:active,
+.topbar-sound-btn:active {
+  transform: translate3d(0, 1px, 0) scale(0.975) !important;
+  transition-duration: 0.08s;
+}
+
+/* Point-origin click ripple ring */
+.mp-btn-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(circle, rgba(255, 236, 192, 0.42) 0%, rgba(223, 185, 111, 0.14) 55%, transparent 72%);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0.85;
+  animation: mpBtnRipple 0.54s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes mpBtnRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* Subtle horizontal arrow glide on hover if button contains an inline svg/icon */
+.btn svg,
+.replay-btn svg {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:hover svg {
+  transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+.btn:not(.primary)::before,
+.btn.primary::before,
+.btn svg,
+.replay-btn svg {
+    transition: none !important;
+  }
+  .mp-btn-ripple {
+    display: none !important;
+  }
+  .btn.primary:hover,
+  .btn:active,
+  .replay-btn:active,
+  .topbar-sound-btn:active {
+    transform: none !important;
+  }
+}
+
+/* ========================================================
+   UNIFIED VELVET OXBLOOD & BRASS PALETTE ELEVATION
+   Replaces flat/dry #130e18 & #140e19 surfaces across cards
+   Zero AI-slop • Pure cinema / Broadway playbill richness
+   ======================================================== */
+.royal-stageportal-card,
+.featured-prod-hero,
+.featured-prod-content,
+.prod-card,
+.team-card {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(184, 29, 40, 0.16) 0%, transparent 56%),
+    linear-gradient(150deg, #210b15 0%, #140a13 54%, #0d070f 100%);
+  border-color: rgba(223, 185, 111, 0.2);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+}
+
+.royal-stageportal-card:hover,
+.featured-prod-hero:hover,
+.prod-card:hover,
+.team-card:hover {
+  border-color: rgba(223, 185, 111, 0.48);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.56);
+}
+
+.featured-prod-content {
+  border-left-color: rgba(223, 185, 111, 0.18);
+}
+
+/* Keep STAGE / NUKKAD / MONOACT cleanly balanced inside stage portal card */
+.stageportal-meta-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(223, 185, 111, 0.14);
+  border-bottom: 1px solid rgba(223, 185, 111, 0.14);
+}
+
+.stageportal-meta-row > div {
+  min-width: 0;
+}
+
+.stageportal-meta-row .meta-num {
+  font-size: clamp(14px, 4.1vw, 21px);
+  line-height: 1.15;
+  color: #f3d28a;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.stageportal-meta-row .meta-label {
+  font-size: 11px;
+  color: #cbbbc2;
+  margin-top: 4px;
+  line-height: 1.3;
+}
+
+/* Richer velvet surface for bottom CTA / explore banners */
+.team-explore-banner,
+.cta-band {
+  background:
+    radial-gradient(circle at 12% 0%, rgba(184, 29, 40, 0.22) 0%, transparent 55%),
+    linear-gradient(135deg, #220b16 0%, #140a13 55%, #0c060e 100%);
+  border-color: rgba(223, 185, 111, 0.24);
+}
+
+/* Slightly richer primary text warmth across body descriptions inside cards */
+.royal-stageportal-card p,
+.featured-prod-content p,
+.prod-card-body p {
+  color: #d6c7cd;
+}
+
+/* Eliminate remaining dry/flat surfaces: Team, Badges, Alumni, Join Banner, Modals */
+.hero-badge-item {
+  background: linear-gradient(155deg, rgba(44, 13, 25, 0.72) 0%, rgba(16, 9, 15, 0.82) 100%);
+  border: 1px solid rgba(223, 185, 111, 0.24);
+  border-top: 1px solid rgba(223, 185, 111, 0.45);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.team-person-card,
+.alumni-preview-section,
+.modal-box {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(184, 29, 40, 0.16) 0%, transparent 56%),
+    linear-gradient(150deg, #210b15 0%, #140a13 56%, #0c060e 100%);
+  border-color: rgba(223, 185, 111, 0.22);
+}
+
+.team-person-card:hover {
+  border-color: rgba(223, 185, 111, 0.5);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52);
+}
+
+.join-banner {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 65% 85% at 50% 0%, rgba(184, 29, 40, 0.26) 0%, transparent 65%),
+    linear-gradient(180deg, #1b0912 0%, #11070d 58%, #0a0509 100%);
+  border-top: 1px solid rgba(223, 185, 111, 0.28);
+  border-bottom: 1px solid rgba(223, 185, 111, 0.22);
+}
+
+.join-banner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(560px, 80vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(243, 210, 138, 0.75), transparent);
+  pointer-events: none;
+}
+
+.team-person-bio,
+.alumni-preview-lead,
+.join-banner p {
+  color: #d6c7cd;
+}
+
+.btn:active,
+.filter-btn:active,
+.events-filter-pill:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.mp-digit-tick {
+  display: inline-block;
+  animation: mpDigitTick 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes mpDigitTick {
+  0% {
+    opacity: 0.55;
+    transform: translateY(-5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-scroll-progress,
+  .mp-tab-indicator {
+    transition: none !important;
+  }
+  .mp-digit-tick {
+    animation: none !important;
+  }
+  .btn:active,
+  .filter-btn:active,
+  .events-filter-pill:active {
+    transform: none !important;
+  }
+}
+

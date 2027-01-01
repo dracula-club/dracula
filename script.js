@@ -1797,4 +1797,353 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   initEventsPageDynamics();
+
+  /* ========================================================
+     MOTION PRIMITIVES (Vanilla JS • Compositor-Only • 60fps)
+     1. ScrollProgress — top cinema reel progress hairline
+     2. AnimatedBackground — sliding active tab indicator
+     3. SlidingNumber tick — subtle flip-step on countdown digits
+     ======================================================== */
+  function initMotionPrimitives() {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // 1. ScrollProgress hairline
+    if (!document.querySelector('.mp-scroll-progress')) {
+      const bar = document.createElement('div');
+      bar.className = 'mp-scroll-progress';
+      bar.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(bar);
+
+      let ticking = false;
+      const updateProgress = () => {
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        bar.style.transform = `scaleX(${progress.toFixed(4)})`;
+        ticking = false;
+      };
+
+      updateProgress();
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateProgress);
+        }
+      }, { passive: true });
+      window.addEventListener('resize', updateProgress, { passive: true });
+    }
+
+    // 2. AnimatedBackground sliding indicator for filter bars
+    const initSlidingTabs = (containerSelector, itemSelector) => {
+      document.querySelectorAll(containerSelector).forEach((container) => {
+        const items = container.querySelectorAll(itemSelector);
+        if (!items.length) return;
+
+        const indicator = document.createElement('span');
+        indicator.className = 'mp-tab-indicator';
+        indicator.setAttribute('aria-hidden', 'true');
+        container.prepend(indicator);
+        container.classList.add('mp-has-indicator');
+
+        const moveTo = (el, instant) => {
+          if (!el) {
+            indicator.style.opacity = '0';
+            return;
+          }
+          const cRect = container.getBoundingClientRect();
+          const eRect = el.getBoundingClientRect();
+          const x = eRect.left - cRect.left + container.scrollLeft;
+          const y = eRect.top - cRect.top + container.scrollTop;
+
+          if (instant || prefersReduced) {
+            indicator.style.transition = 'none';
+          }
+          indicator.style.width = `${eRect.width}px`;
+          indicator.style.height = `${eRect.height}px`;
+          indicator.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+          indicator.style.opacity = '1';
+
+          if (instant || prefersReduced) {
+            void indicator.offsetWidth;
+            indicator.style.transition = '';
+          }
+        };
+
+        const syncActive = (instant) => {
+          const active = container.querySelector(`${itemSelector}.active`) || items[0];
+          moveTo(active, instant);
+        };
+
+        syncActive(true);
+        items.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            window.requestAnimationFrame(() => moveTo(btn, false));
+          });
+        });
+        window.addEventListener('resize', () => syncActive(true), { passive: true });
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => syncActive(true));
+        }
+      });
+    };
+
+    initSlidingTabs('.filter-bar', '.filter-btn');
+    initSlidingTabs('.events-filter-bar', '.events-filter-pill');
+
+    // 3. Subtle digit-tick animation on events countdown values
+    if (!prefersReduced) {
+      ['evDays', 'evHours', 'evMins', 'evSecs'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el || typeof MutationObserver === 'undefined') return;
+        let lastVal = el.textContent;
+        const obs = new MutationObserver(() => {
+          if (el.textContent !== lastVal) {
+            lastVal = el.textContent;
+            el.classList.remove('mp-digit-tick');
+            void el.offsetWidth;
+            el.classList.add('mp-digit-tick');
+          }
+        });
+        obs.observe(el, { childList: true, characterData: true, subtree: true });
+      });
+    }
+
+    // 4. useScroll + useTransform Hero Parallax (desktop & mobile safe)
+    const heroSection = document.querySelector('.hero');
+    const heroBackdrop = document.querySelector('.hero-backdrop');
+    const heroCopy = document.querySelector('.hero-copy');
+    if (heroSection && heroBackdrop && !prefersReduced) {
+      let heroTick = false;
+      const updateHeroParallax = () => {
+        const y = window.scrollY;
+        const h = Math.max(1, heroSection.offsetHeight);
+        const ratio = Math.min(1.2, Math.max(0, y / h));
+        const bgY = ratio * 46;
+        const bgScale = 1.03 + ratio * 0.04;
+        heroBackdrop.style.transform = `translate3d(0, ${bgY.toFixed(1)}px, 0) scale(${bgScale.toFixed(3)})`;
+        if (heroCopy && ratio <= 1) {
+          heroCopy.style.transform = `translate3d(0, ${(ratio * 24).toFixed(1)}px, 0)`;
+          heroCopy.style.opacity = `${Math.max(0.28, 1 - ratio * 0.65).toFixed(3)}`;
+        }
+        heroTick = false;
+      };
+      updateHeroParallax();
+      window.addEventListener('scroll', () => {
+        if (!heroTick) {
+          heroTick = true;
+          window.requestAnimationFrame(updateHeroParallax);
+        }
+      }, { passive: true });
+    }
+
+    // 5. AnimatedBackground sliding underline on top navbar links
+    const navEl = document.querySelector('header.topbar nav.nav');
+    if (navEl && window.matchMedia('(min-width: 860px)').matches) {
+      const navLinks = Array.from(navEl.querySelectorAll('a')).filter(
+        (a) => !a.classList.contains('btn') && !a.classList.contains('replay-btn')
+      );
+      if (navLinks.length > 0) {
+        const underline = document.createElement('span');
+        underline.className = 'mp-nav-underline';
+        underline.setAttribute('aria-hidden', 'true');
+        navEl.classList.add('mp-has-underline');
+        navEl.appendChild(underline);
+
+        const placeUnderline = (link, instant) => {
+          if (!link) {
+            underline.style.opacity = '0';
+            return;
+          }
+          const nRect = navEl.getBoundingClientRect();
+          const lRect = link.getBoundingClientRect();
+          if (instant || prefersReduced) underline.style.transition = 'none';
+          underline.style.width = `${lRect.width}px`;
+          underline.style.transform = `translate3d(${(lRect.left - nRect.left).toFixed(1)}px, 0, 0)`;
+          underline.style.opacity = '1';
+          if (instant || prefersReduced) {
+            void underline.offsetWidth;
+            underline.style.transition = '';
+          }
+        };
+
+        const activeLink = navLinks.find((a) => a.classList.contains('active'));
+        placeUnderline(activeLink || null, true);
+
+        navLinks.forEach((link) => {
+          link.addEventListener('mouseenter', () => placeUnderline(link, false));
+          link.addEventListener('focus', () => placeUnderline(link, false));
+        });
+        navEl.addEventListener('mouseleave', () => placeUnderline(activeLink || null, false));
+        window.addEventListener('resize', () => placeUnderline(activeLink || null, true), { passive: true });
+      }
+    }
+
+    // 6. InView Stagger Group for cards & editorial blocks
+    if (!prefersReduced && typeof IntersectionObserver !== 'undefined') {
+      const staggerTargets = [
+        '.hero-badge-row .hero-badge-item',
+        '.prod-card',
+        '.gallery-theatre-card',
+        '.royal-stageportal-card',
+        '.featured-prod-hero',
+        '.event-schedule-row'
+      ];
+      const seen = new Set();
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-inview');
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+      );
+
+      staggerTargets.forEach((sel) => {
+        document.querySelectorAll(sel).forEach((el, idx) => {
+          if (seen.has(el)) return;
+          seen.add(el);
+          // Skip elements already inside hidden containers or already animated
+          if (el.classList.contains('is-hidden') || el.classList.contains('reveal')) return;
+          const delay = Math.min(idx % 6, 5) * 55;
+          el.style.setProperty('--mp-delay', `${delay}ms`);
+          el.classList.add('mp-inview');
+          io.observe(el);
+        });
+      });
+
+      // Safety fallback: ensure nothing stays hidden after initial reveal pass
+      setTimeout(() => {
+        document.querySelectorAll('.mp-inview:not(.is-inview)').forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 1.15) {
+            el.classList.add('is-inview');
+            io.unobserve(el);
+          }
+        });
+      }, 650);
+    }
+
+    // 7. Restrained Magnetic tactile pull on primary CTAs (desktop fine pointer only)
+    if (!prefersReduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const maxPull = 3.5;
+      document.querySelectorAll('.hero-actions .btn, .cta-band .btn, .btn.primary').forEach((btn) => {
+        btn.classList.add('mp-magnetic');
+        btn.addEventListener('pointermove', (e) => {
+          const r = btn.getBoundingClientRect();
+          const dx = ((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * maxPull;
+          const dy = ((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * maxPull;
+          btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        });
+        btn.addEventListener('pointerleave', () => {
+          btn.style.transform = '';
+        });
+      });
+    }
+
+    // 8. TextEffect (clip-mask reveal on major editorial headings)
+    if (!prefersReduced && typeof IntersectionObserver !== 'undefined') {
+      const textTargets = document.querySelectorAll(
+        '.royal-section-title, .section-title, .page-hero h1'
+      );
+      const textIO = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              textIO.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -16px 0px' }
+      );
+      textTargets.forEach((el) => {
+        el.classList.add('mp-text-effect');
+        textIO.observe(el);
+      });
+
+      // Safety reveal for headings already inside initial viewport
+      setTimeout(() => {
+        document.querySelectorAll('.mp-text-effect:not(.is-revealed)').forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight * 1.1) {
+            el.classList.add('is-revealed');
+            textIO.unobserve(el);
+          }
+        });
+      }, 450);
+
+      // 9. CurtainWipe (stage-curtain clip reveal on playbill & gallery frames)
+      const curtainTargets = document.querySelectorAll(
+        '.featured-prod-img-wrap, .royal-stageportal-media'
+      );
+      const curtainIO = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              curtainIO.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      curtainTargets.forEach((el) => {
+        el.classList.add('mp-curtain-wipe');
+        curtainIO.observe(el);
+      });
+
+      setTimeout(() => {
+        document.querySelectorAll('.mp-curtain-wipe:not(.is-revealed)').forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight * 1.1) {
+            el.classList.add('is-revealed');
+            curtainIO.unobserve(el);
+          }
+        });
+      }, 550);
+    }
+
+    // 10. BorderSpotlight (subtle 1px brass-rim trace on card hover, desktop only)
+    if (!prefersReduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      document.querySelectorAll('.prod-card, .featured-prod-hero, .royal-stageportal-card').forEach((card) => {
+        if (card.querySelector(':scope > .mp-spot-ring')) return;
+        card.classList.add('mp-border-spot');
+        const ring = document.createElement('span');
+        ring.className = 'mp-spot-ring';
+        ring.setAttribute('aria-hidden', 'true');
+        card.appendChild(ring);
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          ring.style.setProperty('--spot-x', `${(e.clientX - rect.left).toFixed(1)}px`);
+          ring.style.setProperty('--spot-y', `${(e.clientY - rect.top).toFixed(1)}px`);
+        });
+      });
+    }
+
+    // 11. Point-origin tactile ripple on buttons & filter pills
+    if (!prefersReduced) {
+      const rippleSel = '.btn, .filter-btn, .events-filter-pill, .replay-btn, .topbar-sound-btn';
+      document.addEventListener('pointerdown', (e) => {
+        const target = e.target.closest(rippleSel);
+        if (!target || target.disabled) return;
+        const rect = target.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const ripple = document.createElement('span');
+        ripple.className = 'mp-btn-ripple';
+        ripple.setAttribute('aria-hidden', 'true');
+        ripple.style.width = `${size}px`;
+        ripple.style.height = `${size}px`;
+        ripple.style.left = `${e.clientX - rect.left}px`;
+        ripple.style.top = `${e.clientY - rect.top}px`;
+        target.appendChild(ripple);
+        ripple.addEventListener('animationend', () => ripple.remove(), { once: true });
+        setTimeout(() => { if (ripple.parentNode) ripple.remove(); }, 650);
+      }, { passive: true });
+    }
+  }
+
+  initMotionPrimitives();
 });
