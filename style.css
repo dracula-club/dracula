@@ -7013,6 +7013,221 @@ body::after {
   }
 }
 
+/* ========================================================
+   EVENT SCHEDULE — OBSIDIAN PLAYBILL & CRIMSON GLOW
+   ======================================================== */
+.ev-schedule-header {
+  position: relative;
+  margin-bottom: 24px;
+  padding-top: 8px;
+}
+
+.ev-watermark {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-cinzel);
+  font-size: clamp(46px, 8vw, 110px);
+  font-weight: 700;
+  letter-spacing: 12px;
+  color: rgba(255, 255, 255, 0.03);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.ev-schedule-title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-cinzel);
+  font-size: clamp(28px, 4.2vw, 50px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.8px;
+  color: #f5efe6;
+  margin: 0 0 12px;
+}
+
+.ev-divider {
+  position: relative;
+  z-index: 1;
+  max-width: min(500px, 100%);
+}
+
+/* Upgraded countdown mini pills */
+.next-show-countdown .cd-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(16, 8, 9, 0.92);
+  border: 1px solid rgba(201, 42, 46, 0.38);
+  color: #f5efe6;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Filter pills dark obsidian + active crimson glow */
+.events-filter-pill {
+  background: rgba(14, 9, 9, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #d6cec6;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 13px;
+  transition: border-color 0.24s ease, box-shadow 0.24s ease, color 0.24s ease, background-color 0.24s ease;
+}
+
+.events-filter-pill:hover {
+  border-color: rgba(201, 42, 46, 0.55);
+  color: #f5efe6;
+}
+
+.events-filter-pill.active {
+  background: linear-gradient(135deg, rgba(165, 22, 26, 0.42) 0%, rgba(28, 7, 9, 0.96) 100%);
+  border-color: #c92a2e;
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(201, 42, 46, 0.32);
+}
+
+/* Rounded obsidian playbill table */
+.playbill-table-wrap {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background:
+    radial-gradient(ellipse 52% 45% at 50% 100%, rgba(155, 20, 24, 0.2) 0%, transparent 72%),
+    linear-gradient(180deg, #0c0808 0%, #070505 100%);
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.65);
+}
+
+.playbill-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.playbill-table thead th {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #b5aba2;
+  background: rgba(16, 10, 10, 0.9);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 16px 24px;
+}
+
+.playbill-table tbody tr.event-schedule-row {
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background 0.24s ease;
+}
+
+.playbill-table tbody tr.event-schedule-row:last-child {
+  border-bottom: none;
+}
+
+.playbill-table tbody tr.event-schedule-row td {
+  padding: 20px 24px;
+  vertical-align: middle;
+}
+
+.playbill-table tbody tr.event-schedule-row:hover {
+  background: linear-gradient(90deg, rgba(165, 22, 26, 0.2) 0%, rgba(18, 9, 10, 0.4) 55%, transparent 100%);
+}
+
+/* Row 01 featured crimson spotlight */
+.playbill-table tbody tr.event-schedule-row.highlight-upcoming {
+  background: linear-gradient(90deg, rgba(185, 24, 28, 0.36) 0%, rgba(92, 12, 16, 0.26) 44%, rgba(12, 5, 6, 0.92) 100%);
+  box-shadow: inset 4px 0 0 #d9262b;
+  border-bottom: 1px solid rgba(201, 42, 46, 0.32);
+}
+
+.playbill-table tbody tr.event-schedule-row.highlight-upcoming .schedule-sno {
+  color: #ff474c;
+  font-weight: 700;
+}
+
+.playbill-table .schedule-sno {
+  position: relative;
+  font-family: var(--font-cinzel);
+  font-size: 20px;
+  color: #efe6d4;
+  font-variant-numeric: lining-nums tabular-nums;
+  padding-right: 18px;
+}
+
+.playbill-table .schedule-sno::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 1.5px;
+  background: linear-gradient(180deg, transparent, #c92a2e 50%, transparent);
+}
+
+.playbill-table .schedule-event-title {
+  display: block;
+  font-family: Georgia, var(--font-cinzel), serif;
+  font-size: 17px;
+  color: #f5efe6;
+  margin-bottom: 4px;
+  letter-spacing: 0.2px;
+}
+
+.playbill-table .schedule-event-badge {
+  display: block;
+  font-size: 12.5px;
+  color: #a49b93;
+  letter-spacing: 0.25px;
+}
+
+/* Date pill with calendar icon + chevron */
+.ev-date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(16, 10, 10, 0.72);
+  color: #efe6d4;
+  font-size: 13px;
+  white-space: nowrap;
+  transition: border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.ev-date-pill svg {
+  color: #e8c26c;
+  flex-shrink: 0;
+}
+
+.ev-chev {
+  color: #c92a2e;
+  font-size: 17px;
+  line-height: 1;
+  margin-left: 2px;
+  transition: transform 0.2s ease;
+}
+
+.event-schedule-row:hover .ev-date-pill {
+  border-color: rgba(201, 42, 46, 0.55);
+  background: rgba(165, 22, 26, 0.16);
+}
+
+.event-schedule-row:hover .ev-chev {
+  transform: translateX(3px);
+}
+
+@media (max-width: 768px) {
+  .ev-watermark {
+    display: none;
+  }
+}
+
 /* 4. MorphingDialog polish for lightbox portal */
 .modal-overlay .lightbox-stage-portal {
   opacity: 0;
