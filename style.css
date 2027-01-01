@@ -8,37 +8,37 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
-  /* Core Theatrical Palette */
-  --drac-black: #060507;
-  --drac-deep: #0a080d;
-  --drac-bg: #0e0b11;
-  --drac-surface: #140f18;
-  --drac-surface-card: #18121d;
-  --drac-surface-card-hover: #221829;
+  /* Core Theatrical Palette — Pitch Black, Velvet Theatre Red & Antique Gold */
+  --drac-black: #040202;
+  --drac-deep: #070203;
+  --drac-bg: #080303;
+  --drac-surface: #110506;
+  --drac-surface-card: #130607;
+  --drac-surface-card-hover: #1d090b;
   
-  /* Burgundy & Crimson Theatrical Tones (Used with Restraint) */
-  --drac-burgundy: #220c18;
-  --drac-burgundy-light: #361326;
-  --drac-crimson: #b81d28;
-  --drac-crimson-vivid: #d91f2b;
-  --drac-crimson-subtle: rgba(184, 29, 40, 0.14);
-  --drac-crimson-glow: rgba(217, 31, 43, 0.32);
+  /* Deep Velvet Theatre Red & Sharp Crimson */
+  --drac-burgundy: #280709;
+  --drac-burgundy-light: #4a0d11;
+  --drac-crimson: #b91c1c;
+  --drac-crimson-vivid: #d42127;
+  --drac-crimson-subtle: rgba(185, 28, 28, 0.16);
+  --drac-crimson-glow: rgba(185, 28, 28, 0.34);
 
-  /* Warm Ivory Typography */
-  --drac-text-primary: #f5ede4;
-  --drac-text-secondary: #c2b5bc;
-  --drac-text-muted: #8c8087;
-  --drac-text-faint: #5a5156;
+  /* Crisp Ivory & Soft Warm Silver Typography */
+  --drac-text-primary: #f5efe6;
+  --drac-text-secondary: #c2bbb4;
+  --drac-text-muted: #8a827b;
+  --drac-text-faint: #554e48;
 
-  /* Theatrical Stage Gold Accent */
-  --drac-gold: #c5a059;
-  --drac-gold-bright: #dfb96f;
-  --drac-gold-subtle: rgba(197, 160, 89, 0.12);
+  /* Warm Antique Gold Accent */
+  --drac-gold: #d9a84e;
+  --drac-gold-bright: #e8c26c;
+  --drac-gold-subtle: rgba(217, 168, 78, 0.12);
 
-  /* Structural Hairlines */
-  --drac-line: #221722;
-  --drac-line-accent: rgba(184, 29, 40, 0.28);
-  --drac-line-gold: rgba(197, 160, 89, 0.22);
+  /* Structural Crimson-Tinted Hairlines */
+  --drac-line: #281213;
+  --drac-line-accent: rgba(185, 28, 28, 0.36);
+  --drac-line-gold: rgba(217, 168, 78, 0.28);
 
   /* Fonts */
   --font-cinzel: 'Cinzel', Georgia, serif;
@@ -1139,11 +1139,27 @@ html.dracula-skip-intro .intro-overlay {
    ======================================================== */
 .royal-about-showcase {
   position: relative;
-  background: #0c0810;
+  background:
+    linear-gradient(180deg, rgba(2, 2, 2, 0.72) 0%, rgba(2, 2, 2, 0.24) 24%, rgba(2, 2, 2, 0.28) 76%, rgba(2, 2, 2, 0.88) 100%),
+    url('images/hero/crimson-smoke-bg.jpg?v=20270101s') center center / cover no-repeat,
+    #020202;
   border-top: 1px solid var(--drac-line-gold);
-  border-bottom: 1px solid var(--drac-line);
-  padding: 88px 48px;
+  border-bottom: 1px solid rgba(185, 28, 28, 0.24);
+  padding: 58px 48px 72px;
   overflow: hidden;
+}
+
+.royal-about-showcase::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, 85vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(243, 210, 138, 0.8), transparent);
+  pointer-events: none;
+  z-index: 2;
 }
 
 .royal-section-watermark {
@@ -1159,8 +1175,8 @@ html.dracula-skip-intro .intro-overlay {
 
 .royal-section-header {
   text-align: center;
-  max-width: 860px;
-  margin: 0 auto 64px;
+  max-width: 1040px;
+  margin: 0 auto 42px;
 }
 
 .royal-crest-pill {
@@ -1196,8 +1212,14 @@ html.dracula-skip-intro .intro-overlay {
   font-size: clamp(14px, 1.8vw, 16.5px);
   color: var(--drac-text-secondary);
   line-height: 1.8;
-  max-width: 720px;
+  max-width: 980px;
   margin: 0 auto;
+}
+
+@media (min-width: 960px) {
+  .royal-section-subtitle {
+    white-space: nowrap;
+  }
 }
 
 .royal-about-split {
@@ -1209,7 +1231,7 @@ html.dracula-skip-intro .intro-overlay {
 
 /* LEFT: PROSCENIUM STAGEPORTAL CARD */
 .royal-stageportal-card {
-  background: #140e19;
+  background: #121212;
   border: 1px solid var(--drac-line);
   border-radius: 6px;
   overflow: hidden;
@@ -1241,7 +1263,7 @@ html.dracula-skip-intro .intro-overlay {
 .stageportal-vignette {
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, #140e19 0%, rgba(20, 14, 25, 0.35) 45%, transparent 100%);
+  background: linear-gradient(0deg, #121212 0%, rgba(18, 18, 18, 0.35) 45%, transparent 100%);
   pointer-events: none;
 }
 
@@ -1402,7 +1424,7 @@ html.dracula-skip-intro .intro-overlay {
 
 .royal-wing-card {
   position: relative;
-  background: #120c16;
+  background: #080303;
   border: 1px solid var(--drac-line);
   border-radius: 5px;
   overflow: hidden;
@@ -1414,7 +1436,7 @@ html.dracula-skip-intro .intro-overlay {
 
 .royal-wing-card:hover {
   border-color: var(--drac-gold);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9), 0 0 25px rgba(197, 160, 89, 0.22);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.9), 0 0 22px rgba(217, 168, 78, 0.2);
 }
 
 .wing-card-bg {
@@ -1422,23 +1444,23 @@ html.dracula-skip-intro .intro-overlay {
   inset: 0;
   background-size: cover;
   background-position: center;
-  opacity: 0.22;
+  opacity: 0.44;
   transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
-  filter: saturate(0.8) contrast(1.1);
+  filter: saturate(0.95) contrast(1.08);
 }
 
 .royal-wing-card:hover .wing-card-bg {
-  transform: scale(1.08);
-  opacity: 0.38;
-  filter: saturate(1.1) contrast(1.15);
+  transform: scale(1.06);
+  opacity: 0.58;
+  filter: saturate(1.1) contrast(1.12);
 }
 
 .wing-card-overlay {
   position: absolute;
   inset: 0;
   background: 
-    linear-gradient(180deg, rgba(14, 8, 16, 0.8) 0%, rgba(14, 8, 16, 0.95) 75%, #0e0810 100%),
-    radial-gradient(circle at 100% 0%, rgba(184, 29, 40, 0.25) 0%, transparent 60%);
+    linear-gradient(180deg, rgba(6, 2, 2, 0.56) 0%, rgba(6, 2, 2, 0.78) 68%, rgba(4, 2, 2, 0.92) 100%),
+    radial-gradient(circle at 100% 0%, rgba(185, 28, 28, 0.2) 0%, transparent 60%);
   pointer-events: none;
 }
 
@@ -1524,7 +1546,10 @@ html.dracula-skip-intro .intro-overlay {
 .portfolio-section {
   padding: 80px 48px;
   border-bottom: 1px solid var(--drac-line);
-  background: var(--drac-bg);
+  background:
+    linear-gradient(180deg, rgba(4, 2, 2, 0.72) 0%, rgba(4, 2, 2, 0.34) 30%, rgba(4, 2, 2, 0.38) 74%, rgba(4, 2, 2, 0.78) 100%),
+    url('images/hero/crimson-silk-bg.jpg?v=20270101z') center center / cover no-repeat,
+    #040202;
 }
 
 .portfolio-container {
@@ -1543,7 +1568,7 @@ html.dracula-skip-intro .intro-overlay {
 .featured-prod-hero {
   display: grid;
   grid-template-columns: 1.25fr 0.85fr;
-  background: #130e18;
+  background: #121212;
   border: 1px solid var(--drac-line);
   border-radius: 4px;
   overflow: hidden;
@@ -1644,7 +1669,7 @@ html.dracula-skip-intro .intro-overlay {
 }
 
 .prod-card {
-  background: #130e18;
+  background: #121212;
   border: 1px solid var(--drac-line);
   border-radius: 4px;
   overflow: hidden;
@@ -1712,7 +1737,10 @@ html.dracula-skip-intro .intro-overlay {
 .team-section {
   padding: 80px 48px;
   border-bottom: 1px solid var(--drac-line);
-  background: var(--drac-surface);
+  background:
+    linear-gradient(180deg, rgba(4, 2, 2, 0.74) 0%, rgba(4, 2, 2, 0.36) 28%, rgba(4, 2, 2, 0.4) 74%, rgba(4, 2, 2, 0.8) 100%),
+    url('images/hero/crimson-silk-bg.jpg?v=20270101z') center bottom / cover no-repeat,
+    #040202;
   position: relative;
 }
 
@@ -2031,7 +2059,10 @@ html.dracula-skip-intro .intro-overlay {
 .gallery-section {
   padding: 80px 48px;
   border-bottom: 1px solid var(--drac-line);
-  background: var(--drac-bg);
+  background:
+    linear-gradient(180deg, rgba(4, 2, 2, 0.72) 0%, rgba(4, 2, 2, 0.36) 30%, rgba(4, 2, 2, 0.38) 74%, rgba(4, 2, 2, 0.78) 100%),
+    url('images/hero/crimson-silk-bg.jpg?v=20270101z') center center / cover no-repeat,
+    #040202;
 }
 
 .gallery-container {
@@ -2623,7 +2654,10 @@ html.dracula-skip-intro .intro-overlay {
 .milestones-section {
   padding: 72px 48px;
   border-bottom: 1px solid var(--drac-line);
-  background: var(--drac-surface);
+  background:
+    linear-gradient(180deg, rgba(4, 2, 2, 0.72) 0%, rgba(4, 2, 2, 0.36) 30%, rgba(4, 2, 2, 0.4) 74%, rgba(4, 2, 2, 0.8) 100%),
+    url('images/hero/crimson-silk-bg.jpg?v=20270101z') center top / cover no-repeat,
+    #040202;
 }
 
 .milestones-grid {
@@ -4878,8 +4912,8 @@ html.dracula-skip-intro .intro-overlay {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(circle at 0% 0%, rgba(184, 29, 40, 0.24) 0%, transparent 62%),
-    linear-gradient(145deg, #240c16 0%, #150b14 55%, #0e0810 100%);
+    radial-gradient(circle at 96% 96%, rgba(143, 17, 22, 0.26) 0%, transparent 64%),
+    linear-gradient(155deg, #110506 0%, #090304 58%, #050202 100%);
   border: 1px solid rgba(223, 185, 111, 0.22);
   padding: 20px 18px;
   border-radius: 6px;
@@ -5956,20 +5990,17 @@ body::after {
    4. MorphingDialog — spring scale polish for lightbox
    ======================================================== */
 
-/* 1. TextEffect */
+/* 1. TextEffect (visible-safe subtle lift — never hides headings in a blank gap) */
 .mp-text-effect {
-  clip-path: inset(0 0 100% 0);
-  transform: translate3d(0, 14px, 0);
-  opacity: 0.25;
+  transform: translate3d(0, 10px, 0);
+  opacity: 0.9;
   transition:
-    clip-path 0.68s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.52s ease;
-  will-change: clip-path, transform, opacity;
+    transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease;
+  will-change: transform, opacity;
 }
 
 .mp-text-effect.is-revealed {
-  clip-path: inset(0 0 -18% 0);
   transform: translate3d(0, 0, 0);
   opacity: 1;
 }
@@ -6025,6 +6056,959 @@ body::after {
 
 .mp-border-spot:hover > .mp-spot-ring {
   opacity: 1;
+}
+
+/* 3b. BorderTrail (motion-primitives port • vanilla CSS 60fps • brass & crimson) */
+.mp-border-trail {
+  position: relative;
+}
+
+.mp-border-trail > .mp-trail-mask {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 6;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.mp-border-trail > .mp-trail-mask::before {
+  content: "";
+  position: absolute;
+  width: var(--mp-trail-size, 130px);
+  aspect-ratio: 1 / 1;
+  offset-path: rect(0 auto auto 0 round 6px);
+  offset-distance: 0%;
+  background: radial-gradient(
+    circle,
+    #f6dca0 0%,
+    rgba(223, 185, 111, 0.85) 26%,
+    rgba(184, 29, 40, 0.55) 54%,
+    transparent 74%
+  );
+  animation: mpBorderTrailOrbit var(--mp-trail-dur, 7.5s) linear infinite;
+  animation-delay: var(--mp-trail-delay, 0s);
+  opacity: 0.78;
+  will-change: offset-distance;
+  transition: opacity 0.3s ease;
+}
+
+.mp-border-trail:hover > .mp-trail-mask::before {
+  opacity: 1;
+}
+
+.mp-border-trail.is-subtle > .mp-trail-mask::before {
+  opacity: 0.42;
+}
+
+.mp-border-trail.is-subtle:hover > .mp-trail-mask::before {
+  opacity: 0.92;
+}
+
+@keyframes mpBorderTrailOrbit {
+  0% {
+    offset-distance: 0%;
+  }
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+@supports not (offset-path: rect(0 auto auto 0)) {
+  .mp-border-trail > .mp-trail-mask {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-border-trail > .mp-trail-mask {
+    display: none !important;
+  }
+}
+
+/* 5. InfiniteSlider — Productions Reel (60fps • smooth hover slowdown via WAAPI) */
+.mp-infinite-prod-wrap {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.mp-infinite-prod-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.mp-infinite-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--drac-gold-bright);
+}
+
+.mp-infinite-hint {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.6px;
+  color: var(--drac-text-muted);
+}
+
+.mp-infinite-viewport {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.mp-infinite-track {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  width: max-content;
+  will-change: transform;
+  padding: 4px 0;
+}
+
+.mp-infinite-item {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(190px, 22vw, 310px);
+  aspect-ratio: 4 / 3;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0d0a0a;
+  text-decoration: none;
+  transition: border-color 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mp-infinite-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+  filter: brightness(0.88) contrast(1.04);
+}
+
+.mp-infinite-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 24px 10px 8px;
+  font-family: var(--font-cinzel);
+  font-size: 11.5px;
+  letter-spacing: 0.4px;
+  color: #f5f5f5;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.45) 55%, transparent 100%);
+  opacity: 0.9;
+  transition: opacity 0.25s ease, color 0.25s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mp-infinite-item:hover {
+  border-color: rgba(212, 175, 55, 0.62);
+  transform: translateY(-2px);
+}
+
+.mp-infinite-item:hover img {
+  transform: scale(1.07);
+  filter: brightness(1) contrast(1.06);
+}
+
+.mp-infinite-item:hover .mp-infinite-caption {
+  opacity: 1;
+  color: var(--drac-gold-bright);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-infinite-viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* 6. SlidingNumber Live Backstage Clock (motion-primitives port • vanilla 60fps) */
+.mp-stage-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  background: rgba(12, 10, 10, 0.85);
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  color: var(--drac-text-secondary);
+}
+
+.mp-clock-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #dc2626;
+  box-shadow: 0 0 8px rgba(220, 38, 38, 0.7);
+  animation: mpClockPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes mpClockPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.mp-clock-label {
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  color: var(--drac-text-muted);
+}
+
+.mp-clock-digits {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  color: var(--drac-gold-bright);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-clock-sep {
+  color: var(--drac-text-muted);
+  margin: 0 1px;
+  line-height: 1.2em;
+}
+
+.mp-digit-slot {
+  display: inline-block;
+  height: 1.2em;
+  width: 0.68em;
+  overflow: hidden;
+  line-height: 1.2em;
+  text-align: center;
+  position: relative;
+}
+
+.mp-digit-strip {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mp-digit-strip > span {
+  display: block;
+  height: 1.2em;
+  line-height: 1.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-clock-dot {
+    animation: none;
+  }
+  .mp-digit-strip {
+    transition: none;
+  }
+}
+
+/* ========================================================
+   OUR VISION & MISSION — CINEMATIC OBSIDIAN & CRIMSON REDESIGN
+   ======================================================== */
+.vm-section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(48px, 6.5vw, 84px) clamp(16px, 4vw, 48px);
+  background:
+    radial-gradient(ellipse 38% 60% at 2% 2%, rgba(155, 22, 26, 0.34) 0%, transparent 62%),
+    radial-gradient(ellipse 36% 58% at 98% 96%, rgba(145, 20, 24, 0.28) 0%, transparent 62%),
+    linear-gradient(180deg, #070404 0%, #050303 55%, #040202 100%);
+  border-top: 1px solid rgba(185, 28, 28, 0.24);
+  border-bottom: 1px solid rgba(185, 28, 28, 0.2);
+}
+
+.vm-masks-watermark {
+  position: absolute;
+  top: 6px;
+  right: clamp(16px, 6vw, 96px);
+  width: clamp(180px, 24vw, 310px);
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.vm-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.vm-header {
+  margin-bottom: clamp(28px, 3.6vw, 42px);
+}
+
+.vm-eyebrow-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.vm-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  color: #b5aba2;
+}
+
+.vm-eyebrow-line {
+  width: clamp(56px, 8vw, 110px);
+  height: 1px;
+  background: linear-gradient(90deg, rgba(185, 170, 160, 0.45), transparent);
+}
+
+.vm-title {
+  font-family: var(--font-cinzel);
+  font-size: clamp(28px, 4.2vw, 52px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: 0.8px;
+  color: #f5efe6;
+  margin: 0 0 14px;
+}
+
+.vm-accent {
+  color: #c92a2e;
+}
+
+.vm-title-divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(760px, 100%);
+}
+
+.vm-title-divider::before,
+.vm-title-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+}
+
+.vm-title-divider::before {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.24) 0%, rgba(201, 42, 46, 0.65) 100%);
+}
+
+.vm-title-divider::after {
+  background: linear-gradient(90deg, rgba(201, 42, 46, 0.65) 0%, rgba(255, 255, 255, 0.08) 100%);
+}
+
+.vm-title-divider svg {
+  flex: 0 0 auto;
+  filter: drop-shadow(0 0 8px rgba(201, 42, 46, 0.55));
+}
+
+.vm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 28px);
+}
+
+.vm-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  padding: clamp(24px, 3vw, 34px) clamp(22px, 3vw, 36px);
+  background:
+    radial-gradient(ellipse 60% 60% at 14% 16%, rgba(165, 22, 26, 0.22) 0%, transparent 62%),
+    radial-gradient(ellipse 52% 48% at 96% 8%, rgba(135, 18, 22, 0.16) 0%, transparent 66%),
+    linear-gradient(155deg, #130b0b 0%, #0b0707 58%, #070505 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);
+  transition: border-color 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vm-card::before {
+  content: "";
+  position: absolute;
+  bottom: -48px;
+  left: -48px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(165, 22, 26, 0.28) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+.vm-card:hover {
+  border-color: rgba(201, 42, 46, 0.45);
+  transform: translateY(-2px);
+}
+
+.vm-card-head {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.8vw, 22px);
+  margin-bottom: clamp(18px, 2.2vw, 24px);
+}
+
+.vm-icon-wrap {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 12px rgba(201, 42, 46, 0.28));
+}
+
+.vm-head-sep {
+  flex: 0 0 auto;
+  width: 1.5px;
+  height: 52px;
+  background: linear-gradient(180deg, rgba(201, 42, 46, 0.2), #c92a2e 50%, rgba(201, 42, 46, 0.2));
+}
+
+.vm-head-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.vm-card-kicker {
+  font-size: 13px;
+  letter-spacing: 0.4px;
+  color: #a89f97;
+}
+
+.vm-card-title {
+  font-family: var(--font-cinzel);
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 600;
+  color: #f5efe6;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.vm-card-text {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(14px, 1.15vw, 16px);
+  line-height: 1.75;
+  color: #e4ddd4;
+  margin: 0;
+  max-width: 52ch;
+}
+
+.vm-mission-list {
+  position: relative;
+  z-index: 2;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.vm-mission-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: clamp(13.5px, 1.05vw, 15px);
+  line-height: 1.55;
+  color: #e4ddd4;
+}
+
+.vm-check-ring {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 50%;
+  border: 1.3px solid rgba(212, 47, 51, 0.85);
+  background: rgba(185, 28, 28, 0.14);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 860px) {
+  .vm-grid {
+    grid-template-columns: 1fr;
+  }
+  .vm-masks-watermark {
+    width: 170px;
+    opacity: 0.65;
+  }
+}
+
+/* ========================================================
+   CURRENT LEADS — SPOTLIGHT & ORBITAL CRIMSON SHOWCASE
+   ======================================================== */
+.team-section.leads-showcase {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 36% 52% at 2% 6%, rgba(165, 22, 26, 0.28) 0%, transparent 62%),
+    radial-gradient(ellipse 40% 48% at 96% 8%, rgba(255, 240, 225, 0.08) 0%, transparent 58%),
+    linear-gradient(180deg, #070404 0%, #050303 55%, #040202 100%);
+  border-top: 1px solid rgba(185, 28, 28, 0.22);
+  border-bottom: 1px solid rgba(185, 28, 28, 0.24);
+  padding: clamp(54px, 6.5vw, 88px) clamp(16px, 4vw, 48px) clamp(68px, 7.5vw, 102px);
+}
+
+.leads-spotlight-beam {
+  position: absolute;
+  top: -80px;
+  right: -60px;
+  width: min(560px, 65vw);
+  height: min(560px, 65vw);
+  background: conic-gradient(from 208deg at 88% 8%, transparent 0deg, rgba(255, 236, 215, 0.14) 16deg, rgba(255, 236, 215, 0.04) 28deg, transparent 42deg);
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.leads-masks-watermark {
+  position: absolute;
+  top: 42%;
+  left: clamp(8px, 3vw, 44px);
+  transform: translateY(-50%);
+  width: clamp(160px, 20vw, 250px);
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.leads-bottom-ribbon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(46px, 5.5vw, 76px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.leads-container {
+  position: relative;
+  z-index: 2;
+}
+
+.leads-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.leads-header-left {
+  flex: 1 1 320px;
+}
+
+.leads-title {
+  font-family: var(--font-cinzel);
+  font-size: clamp(28px, 4.2vw, 50px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.8px;
+  color: #f5efe6;
+  margin: 0 0 12px;
+}
+
+.leads-divider {
+  max-width: min(460px, 100%);
+}
+
+.leads-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 15px;
+  color: #dfd6cc;
+  text-decoration: none;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  transition: color 0.22s ease, border-color 0.22s ease;
+}
+
+.leads-link-arrow {
+  color: #c92a2e;
+  font-style: normal;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.leads-link:hover {
+  color: #f5efe6;
+  border-bottom-color: rgba(201, 42, 46, 0.72);
+}
+
+.leads-link:hover .leads-link-arrow {
+  transform: translateX(4px);
+}
+
+/* Framed crimson portrait cards + subtle orbital ring & sparkle */
+.leads-showcase .team-executive-grid {
+  gap: clamp(28px, 4vw, 54px);
+}
+
+.leads-showcase .team-person-card {
+  position: relative;
+  overflow: visible;
+  border-radius: 16px;
+  border: 1.5px solid rgba(201, 42, 46, 0.48);
+  background:
+    radial-gradient(ellipse 68% 68% at 96% 96%, rgba(143, 17, 22, 0.28) 0%, transparent 68%),
+    linear-gradient(155deg, #100506 0%, #090304 58%, #040202 100%);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.68);
+  transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.leads-showcase .team-person-card::before {
+  content: "";
+  position: absolute;
+  top: 20%;
+  right: -34px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 1px solid rgba(239, 230, 212, 0.26);
+  transform: rotate(-18deg) scaleY(0.56);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.leads-showcase .team-person-card::after {
+  content: "\2726";
+  position: absolute;
+  top: 12%;
+  right: -22px;
+  font-size: 16px;
+  line-height: 1;
+  color: #efe6d4;
+  text-shadow: 0 0 10px rgba(239, 230, 212, 0.45);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.leads-showcase .team-person-card:hover {
+  border-color: rgba(201, 42, 46, 0.85);
+  transform: translateY(-3px);
+}
+
+.leads-showcase .team-person-img-wrap {
+  border-radius: 14px 14px 0 0;
+  overflow: hidden;
+}
+
+.leads-showcase .team-person-details {
+  border-radius: 0 0 14px 14px;
+}
+
+@media (max-width: 768px) {
+  .leads-showcase .team-person-card::before,
+  .leads-showcase .team-person-card::after,
+  .leads-masks-watermark {
+    display: none;
+  }
+}
+
+/* ========================================================
+   AWARDS & RECOGNITION — DUAL SPOTLIGHT & GOLD MEDALLIONS
+   ======================================================== */
+.awards-stage-section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(54px, 7vw, 92px) clamp(16px, 4vw, 48px) clamp(46px, 5.5vw, 72px);
+  background:
+    radial-gradient(ellipse 34% 68% at 0% 18%, rgba(155, 20, 24, 0.34) 0%, transparent 62%),
+    radial-gradient(ellipse 34% 68% at 100% 18%, rgba(155, 20, 24, 0.34) 0%, transparent 62%),
+    radial-gradient(ellipse 64% 48% at 50% 98%, rgba(217, 168, 78, 0.14) 0%, transparent 66%),
+    linear-gradient(180deg, #070404 0%, #050303 58%, #090604 100%);
+  border-top: 1px solid rgba(217, 168, 78, 0.2);
+  border-bottom: 1px solid rgba(217, 168, 78, 0.24);
+}
+
+.awards-beam {
+  position: absolute;
+  top: -120px;
+  width: min(520px, 56vw);
+  height: min(520px, 56vw);
+  pointer-events: none;
+  filter: blur(22px);
+  z-index: 1;
+}
+
+.awards-beam-left {
+  left: 6%;
+  background: conic-gradient(from 132deg at 14% 6%, transparent 0deg, rgba(246, 220, 160, 0.16) 16deg, rgba(246, 220, 160, 0.04) 30deg, transparent 44deg);
+}
+
+.awards-beam-right {
+  right: 6%;
+  background: conic-gradient(from 186deg at 86% 6%, transparent 0deg, rgba(246, 220, 160, 0.16) 16deg, rgba(246, 220, 160, 0.04) 30deg, transparent 44deg);
+}
+
+.awards-stage-container {
+  position: relative;
+  z-index: 2;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.awards-header {
+  text-align: center;
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.awards-crest-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.awards-crest-line {
+  width: clamp(54px, 10vw, 130px);
+  height: 1px;
+  position: relative;
+}
+
+.awards-crest-line-l {
+  background: linear-gradient(90deg, transparent 0%, rgba(217, 168, 78, 0.72) 100%);
+}
+
+.awards-crest-line-r {
+  background: linear-gradient(90deg, rgba(217, 168, 78, 0.72) 0%, transparent 100%);
+}
+
+.awards-title {
+  font-family: Georgia, var(--font-cinzel), serif;
+  font-size: clamp(30px, 4.8vw, 60px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: #f5efe6;
+  margin: 0 0 8px;
+  letter-spacing: 0.4px;
+}
+
+.awards-title-script {
+  font-family: 'Great Vibes', Georgia, serif;
+  font-weight: 400;
+  font-size: 1.24em;
+  color: #e8c26c;
+  letter-spacing: 0.2px;
+  padding-left: 6px;
+}
+
+.awards-subtitle {
+  font-family: Georgia, serif;
+  font-size: clamp(14px, 1.3vw, 17px);
+  color: #cfc6bc;
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.awards-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(26px, 3vw, 34px) 20px 28px;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse 75% 58% at 50% 100%, rgba(155, 22, 26, 0.28) 0%, transparent 66%),
+    radial-gradient(ellipse 68% 48% at 50% 0%, rgba(217, 168, 78, 0.08) 0%, transparent 65%),
+    linear-gradient(180deg, #120c0b 0%, #0b0707 62%, #110607 100%);
+  border: 1px solid rgba(217, 168, 78, 0.36);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.62);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+}
+
+/* GlowEffectCardBackground (motion-primitives port • DRACULA crimson & antique gold) */
+.awards-card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 18px;
+  z-index: -1;
+  background: linear-gradient(135deg, rgba(185, 28, 28, 0.65) 0%, rgba(217, 168, 78, 0.48) 50%, rgba(122, 14, 19, 0.65) 100%);
+  filter: blur(16px);
+  opacity: 0.24;
+  pointer-events: none;
+  transition: opacity 0.32s ease;
+}
+
+.awards-card:hover::before {
+  opacity: 0.56;
+}
+
+.awards-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(232, 194, 108, 0.72);
+}
+
+.awards-card-icon {
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  filter: drop-shadow(0 0 14px rgba(217, 168, 78, 0.28));
+}
+
+.awards-card-title {
+  font-family: Georgia, var(--font-cinzel), serif;
+  font-size: clamp(16px, 1.35vw, 19.5px);
+  font-weight: 600;
+  line-height: 1.32;
+  color: #f5efe6;
+  margin: 0;
+}
+
+.awards-card-rule {
+  display: block;
+  width: 56px;
+  height: 1px;
+  margin: 14px auto;
+  background: linear-gradient(90deg, transparent, #d9a84e, transparent);
+}
+
+.awards-card-desc {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #c8bfb5;
+  margin: 0;
+}
+
+.awards-footer-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: clamp(32px, 4vw, 44px);
+}
+
+.awards-cta-line {
+  width: clamp(44px, 10vw, 130px);
+  height: 1px;
+}
+
+.awards-cta-line-l {
+  background: linear-gradient(90deg, transparent 0%, rgba(217, 168, 78, 0.58) 100%);
+}
+
+.awards-cta-line-r {
+  background: linear-gradient(90deg, rgba(217, 168, 78, 0.58) 0%, transparent 100%);
+}
+
+.awards-cta-star {
+  color: #e8c26c;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.awards-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 168, 78, 0.55);
+  background: rgba(14, 9, 8, 0.78);
+  color: #f5efe6;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.24s ease, border-color 0.24s ease, transform 0.24s ease;
+}
+
+.awards-more-btn:hover {
+  background: rgba(185, 28, 28, 0.28);
+  border-color: #e8c26c;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 1024px) {
+  .awards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .awards-grid {
+    grid-template-columns: 1fr;
+  }
+  .awards-crest-line,
+  .awards-cta-line {
+    width: clamp(22px, 10vw, 48px);
+  }
+  .awards-title-script {
+    display: inline-block;
+    padding-left: 0;
+  }
+  .awards-more-btn {
+    padding: 9px 20px;
+    font-size: 13px;
+  }
+  .mp-infinite-item {
+    width: clamp(156px, 46vw, 210px);
+  }
+  .mp-infinite-prod-head {
+    gap: 6px;
+  }
+  .vm-card-head {
+    gap: 12px;
+  }
+  .vm-head-sep {
+    height: 40px;
+  }
+  .vm-icon-wrap svg {
+    width: 36px;
+    height: 36px;
+  }
+  .stageportal-body {
+    padding: 20px 14px 22px;
+  }
+  .mp-stage-clock {
+    font-size: 11px;
+    padding: 6px 10px;
+    max-width: 100%;
+  }
+  .leads-header {
+    align-items: flex-start;
+  }
 }
 
 /* 4. MorphingDialog polish for lightbox portal */
@@ -6195,10 +7179,10 @@ body::after {
 .prod-card,
 .team-card {
   background:
-    radial-gradient(circle at 0% 0%, rgba(184, 29, 40, 0.16) 0%, transparent 56%),
-    linear-gradient(150deg, #210b15 0%, #140a13 54%, #0d070f 100%);
-  border-color: rgba(223, 185, 111, 0.2);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    radial-gradient(ellipse 68% 72% at 96% 96%, rgba(143, 17, 22, 0.28) 0%, rgba(74, 13, 17, 0.14) 42%, transparent 72%),
+    linear-gradient(155deg, #100506 0%, #090304 58%, #040202 100%);
+  border-color: rgba(217, 168, 78, 0.26);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.56);
 }
 
 .royal-stageportal-card:hover,
@@ -6213,59 +7197,120 @@ body::after {
   border-left-color: rgba(223, 185, 111, 0.18);
 }
 
-/* Keep STAGE / NUKKAD / MONOACT cleanly balanced inside stage portal card */
+/* Keep STAGE / NUKKAD / MONOACT matching pitch-black + crimson smoke + ivory reference */
+.stageportal-body {
+  position: relative;
+  padding: 24px 20px 26px;
+  background:
+    radial-gradient(ellipse 72% 70% at 50% 48%, rgba(2, 2, 2, 0.94) 0%, rgba(2, 2, 2, 0.65) 62%, rgba(2, 2, 2, 0.25) 100%),
+    url('images/hero/crimson-smoke-bg.jpg?v=20270101s') center center / cover no-repeat,
+    #020202;
+}
+
 .stageportal-meta-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0;
-  padding: 18px 0;
-  border-top: 1px solid rgba(223, 185, 111, 0.16);
-  border-bottom: 1px solid rgba(223, 185, 111, 0.16);
+  padding: 8px 0 18px;
+  border-top: none;
+  border-bottom: none;
+  position: relative;
 }
 
 .stageportal-meta-row .meta-item {
   min-width: 0;
   text-align: center;
-  padding: 2px 8px;
+  padding: 4px 10px;
+  position: relative;
 }
 
 .stageportal-meta-row .meta-item + .meta-item {
-  border-left: 1px solid rgba(223, 185, 111, 0.16);
+  border-left: none;
+}
+
+.stageportal-meta-row .meta-item + .meta-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent 0%, #b91c1c 48%, transparent 100%);
+  box-shadow: 0 0 8px rgba(185, 28, 28, 0.45);
 }
 
 .stageportal-meta-row .meta-num {
   display: block;
-  font-size: clamp(13px, 1.35vw, 16.5px);
+  font-family: var(--font-cinzel);
+  font-size: clamp(14px, 1.4vw, 18px);
+  font-weight: 600;
   line-height: 1.2;
-  color: #f3d28a;
-  letter-spacing: 0.6px;
+  color: #efe6d4;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
 .stageportal-meta-row .meta-lbl {
   display: block;
-  font-size: clamp(9.5px, 0.88vw, 11.5px);
-  color: #cbbbc2;
-  margin-top: 5px;
+  font-size: clamp(10px, 0.9vw, 12px);
+  color: #a49f99;
+  margin-top: 6px;
   line-height: 1.3;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.6px;
   white-space: nowrap;
 }
 
-.stageportal-desc {
+.stageportal-crimson-divider {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 4px 0 18px;
+  position: relative;
+}
+
+.stageportal-crimson-divider::before,
+.stageportal-crimson-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+}
+
+.stageportal-crimson-divider::before {
+  background: linear-gradient(90deg, transparent 0%, #8f1717 65%, #b91c1c 100%);
+}
+
+.stageportal-crimson-divider::after {
+  background: linear-gradient(90deg, #b91c1c 0%, #8f1717 35%, transparent 100%);
+}
+
+.stageportal-crimson-divider svg {
+  flex: 0 0 auto;
+  margin: 0 -2px;
+  filter: drop-shadow(0 0 6px rgba(185, 28, 28, 0.55));
+}
+
+.royal-stageportal-card .stageportal-body .stageportal-desc {
   text-align: center;
-  margin-top: 16px;
-  font-size: 13px;
+  margin-top: 0;
+  font-size: 13.5px;
   line-height: 1.65;
-  color: #d6c7cd;
+  color: #aba69f;
+  letter-spacing: 0.25px;
+}
+
+.royal-stageportal-card .stageportal-body .stageportal-desc .crimson-accent {
+  color: #b91c1c;
+  font-weight: 600;
+  letter-spacing: 0.6px;
 }
 
 /* Richer velvet surface for bottom CTA / explore banners */
 .team-explore-banner,
 .cta-band {
   background:
-    radial-gradient(circle at 12% 0%, rgba(184, 29, 40, 0.22) 0%, transparent 55%),
-    linear-gradient(135deg, #220b16 0%, #140a13 55%, #0c060e 100%);
+    radial-gradient(circle at 12% 0%, rgba(185, 28, 28, 0.14) 0%, transparent 55%),
+    linear-gradient(135deg, #141414 0%, #0e0e0e 58%, #090909 100%);
   border-color: rgba(223, 185, 111, 0.24);
 }
 
@@ -6273,12 +7318,12 @@ body::after {
 .royal-stageportal-card p,
 .featured-prod-content p,
 .prod-card-body p {
-  color: #d6c7cd;
+  color: #c8c8c8;
 }
 
 /* Eliminate remaining dry/flat surfaces: Team, Badges, Alumni, Join Banner, Modals */
 .hero-badge-item {
-  background: linear-gradient(155deg, rgba(44, 13, 25, 0.72) 0%, rgba(16, 9, 15, 0.82) 100%);
+  background: linear-gradient(160deg, rgba(24, 24, 24, 0.9) 0%, rgba(12, 12, 12, 0.94) 100%);
   border: 1px solid rgba(223, 185, 111, 0.24);
   border-top: 1px solid rgba(223, 185, 111, 0.45);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
@@ -6288,9 +7333,9 @@ body::after {
 .alumni-preview-section,
 .modal-box {
   background:
-    radial-gradient(circle at 0% 0%, rgba(184, 29, 40, 0.16) 0%, transparent 56%),
-    linear-gradient(150deg, #210b15 0%, #140a13 56%, #0c060e 100%);
-  border-color: rgba(223, 185, 111, 0.22);
+    radial-gradient(ellipse 65% 65% at 94% 94%, rgba(143, 17, 22, 0.24) 0%, transparent 68%),
+    linear-gradient(155deg, #100506 0%, #090304 58%, #040202 100%);
+  border-color: rgba(217, 168, 78, 0.24);
 }
 
 .team-person-card:hover {
@@ -6323,7 +7368,7 @@ body::after {
 .team-person-bio,
 .alumni-preview-lead,
 .join-banner p {
-  color: #d6c7cd;
+  color: #c8c8c8;
 }
 
 .stageportal-quote-strip p {

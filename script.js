@@ -1887,6 +1887,29 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     };
 
+    // Productions archive filter buttons (All / Stage Plays / Nukkad Natak / Monoacts)
+    document.querySelectorAll('.filter-bar').forEach((bar) => {
+      const buttons = Array.from(bar.querySelectorAll('.filter-btn[data-filter]'));
+      if (!buttons.length) return;
+      const cards = Array.from(document.querySelectorAll('.featured-prod-hero[data-category], .prod-card[data-category]'));
+      if (!cards.length) return;
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = (btn.getAttribute('data-filter') || 'all').toLowerCase();
+          buttons.forEach((b) => {
+            b.classList.toggle('active', b === btn);
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          cards.forEach((card) => {
+            const cats = (card.getAttribute('data-category') || '').toLowerCase().split(/\s+/);
+            const show = filter === 'all' || cats.includes(filter);
+            card.style.display = show ? '' : 'none';
+          });
+        });
+      });
+    });
+
     initSlidingTabs('.filter-bar', '.filter-btn');
     initSlidingTabs('.events-filter-bar', '.events-filter-pill');
 
@@ -2043,11 +2066,20 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // 8. TextEffect (clip-mask reveal on major editorial headings)
+    // 8. TextEffect (visible-safe reveal on major editorial headings)
     if (!prefersReduced && typeof IntersectionObserver !== 'undefined') {
-      const textTargets = document.querySelectorAll(
-        '.royal-section-title, .section-title, .page-hero h1'
+      const textTargets = Array.from(
+        document.querySelectorAll('.royal-section-title, .section-title, .page-hero h1')
       );
+      const revealVisibleText = () => {
+        textTargets.forEach((el) => {
+          if (el.classList.contains('is-revealed')) return;
+          const r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight * 1.15) {
+            el.classList.add('is-revealed');
+          }
+        });
+      };
       const textIO = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -2057,23 +2089,17 @@ document.addEventListener('DOMContentLoaded', () => {
             }
           });
         },
-        { threshold: 0.12, rootMargin: '0px 0px -16px 0px' }
+        { threshold: 0, rootMargin: '0px 0px 80px 0px' }
       );
       textTargets.forEach((el) => {
         el.classList.add('mp-text-effect');
         textIO.observe(el);
       });
 
-      // Safety reveal for headings already inside initial viewport
-      setTimeout(() => {
-        document.querySelectorAll('.mp-text-effect:not(.is-revealed)').forEach((el) => {
-          const r = el.getBoundingClientRect();
-          if (r.top < window.innerHeight * 1.1) {
-            el.classList.add('is-revealed');
-            textIO.unobserve(el);
-          }
-        });
-      }, 450);
+      // Immediate + scroll safety reveal so headings never stall on fast desktop scroll
+      revealVisibleText();
+      window.addEventListener('scroll', revealVisibleText, { passive: true });
+      setTimeout(revealVisibleText, 300);
 
       // 9. CurtainWipe (stage-curtain clip reveal on playbill & gallery frames)
       const curtainTargets = document.querySelectorAll(
@@ -2122,6 +2148,120 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       });
     }
+
+    // 10b. BorderTrail (motion-primitives orbiting brass/crimson edge light)
+    if (!prefersReduced) {
+      const trailTargets = [
+        { sel: '.royal-stageportal-card', size: '150px', dur: '7.5s', delay: '0s', subtle: false },
+        { sel: '.featured-prod-hero', size: '160px', dur: '8.5s', delay: '-2.6s', subtle: false },
+        { sel: '.highlight-item', size: '110px', dur: '6.8s', delay: '-1.4s', subtle: true },
+        { sel: '.vm-card', size: '150px', dur: '8.2s', delay: '-1.2s', subtle: false },
+        { sel: '.royal-wing-card', size: '130px', dur: '7.8s', delay: '-2.0s', subtle: true },
+        { sel: '.awards-card', size: '125px', dur: '7.2s', delay: '-0.8s', subtle: true }
+      ];
+      trailTargets.forEach((cfg) => {
+        document.querySelectorAll(cfg.sel).forEach((el, idx) => {
+          if (el.querySelector(':scope > .mp-trail-mask')) return;
+          el.classList.add('mp-border-trail');
+          if (cfg.subtle) el.classList.add('is-subtle');
+          el.style.setProperty('--mp-trail-size', cfg.size);
+          el.style.setProperty('--mp-trail-dur', cfg.dur);
+          el.style.setProperty('--mp-trail-delay', idx > 0 ? `-${(idx * 2.4).toFixed(1)}s` : cfg.delay);
+          const mask = document.createElement('span');
+          mask.className = 'mp-trail-mask';
+          mask.setAttribute('aria-hidden', 'true');
+          el.appendChild(mask);
+        });
+      });
+    }
+
+    // 10c. InfiniteSlider — Productions Reel (seamless loop + smooth hover slowdown via WAAPI)
+    if (!prefersReduced) {
+      document.querySelectorAll('[data-infinite-slider]').forEach((viewport) => {
+        const track = viewport.querySelector('.mp-infinite-track');
+        if (!track || track.dataset.cloned) return;
+        const originals = Array.from(track.children);
+        originals.forEach((node) => {
+          const clone = node.cloneNode(true);
+          clone.setAttribute('aria-hidden', 'true');
+          clone.tabIndex = -1;
+          track.appendChild(clone);
+        });
+        track.dataset.cloned = '1';
+
+        const anim = track.animate(
+          [{ transform: 'translate3d(0, 0, 0)' }, { transform: 'translate3d(-50%, 0, 0)' }],
+          { duration: 30000, iterations: Infinity, easing: 'linear' }
+        );
+        viewport.addEventListener('pointerenter', () => {
+          anim.playbackRate = 0.25;
+        });
+        viewport.addEventListener('pointerleave', () => {
+          anim.playbackRate = 1;
+        });
+      });
+    }
+
+    // 10d. SlidingNumber Live Backstage Clock (IST HH:MM:SS)
+    document.querySelectorAll('[data-sliding-clock]').forEach((clockEl) => {
+      const container = clockEl.querySelector('.mp-clock-digits');
+      if (!container || container.dataset.ready) return;
+      container.dataset.ready = '1';
+
+      const makeDigitSlot = () => {
+        const slot = document.createElement('span');
+        slot.className = 'mp-digit-slot';
+        const strip = document.createElement('span');
+        strip.className = 'mp-digit-strip';
+        for (let d = 0; d <= 9; d++) {
+          const cell = document.createElement('span');
+          cell.textContent = String(d);
+          strip.appendChild(cell);
+        }
+        slot.appendChild(strip);
+        return { slot, strip, val: -1 };
+      };
+
+      const makeSep = () => {
+        const sep = document.createElement('span');
+        sep.className = 'mp-clock-sep';
+        sep.textContent = ':';
+        return sep;
+      };
+
+      const slots = [
+        makeDigitSlot(), makeDigitSlot(),
+        makeDigitSlot(), makeDigitSlot(),
+        makeDigitSlot(), makeDigitSlot()
+      ];
+
+      container.append(
+        slots[0].slot, slots[1].slot, makeSep(),
+        slots[2].slot, slots[3].slot, makeSep(),
+        slots[4].slot, slots[5].slot
+      );
+
+      const fmt = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+
+      const tick = () => {
+        const str = fmt.format(new Date()).replace(/:/g, '');
+        for (let i = 0; i < 6; i++) {
+          const d = Number(str[i]);
+          if (Number.isNaN(d) || slots[i].val === d) continue;
+          slots[i].val = d;
+          slots[i].strip.style.transform = `translate3d(0, ${-d * 1.2}em, 0)`;
+        }
+      };
+
+      tick();
+      setInterval(tick, 1000);
+    });
 
     // 11. Point-origin tactile ripple on buttons & filter pills
     if (!prefersReduced) {
